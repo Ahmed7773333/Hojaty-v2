@@ -156,17 +156,17 @@ class HifzSettingsSheet extends StatelessWidget {
                               label: Center(
                                 child: Text(
                                   _paceLabel(context, mode),
-                                  style:
-                                      context.textTheme.labelMedium?.copyWith(
-                                    color: settings.paceMode == mode
-                                        ? (isDark
-                                            ? AppColors.primaryDarkHeader
-                                            : AppColors.white)
-                                        : (isDark
-                                            ? AppColors.darkTextPrimary
-                                            : AppColors.lightTextPrimary),
-                                    fontWeight: FontWeight.w700,
-                                  ),
+                                  style: context.textTheme.labelMedium
+                                      ?.copyWith(
+                                        color: settings.paceMode == mode
+                                            ? (isDark
+                                                  ? AppColors.primaryDarkHeader
+                                                  : AppColors.white)
+                                            : (isDark
+                                                  ? AppColors.darkTextPrimary
+                                                  : AppColors.lightTextPrimary),
+                                        fontWeight: FontWeight.w700,
+                                      ),
                                 ),
                               ),
                             ),
@@ -178,7 +178,7 @@ class HifzSettingsSheet extends StatelessWidget {
                   const Divider(),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    activeThumbColor: AppColors.accentGold,
+                    activeThumbColor: AppColors.accentGoldExtraLight,
                     title: Text(context.strings.hifzDailyReminderTitle),
                     subtitle: Text(context.strings.hifzDailyReminderSubtitle),
                     value: settings.dailyReminderEnabled,
@@ -215,8 +215,8 @@ class HifzSettingsSheet extends StatelessWidget {
                                 color: settings.reminderMode == mode
                                     ? AppColors.primaryDarkHeader
                                     : (isDark
-                                        ? AppColors.darkTextPrimary
-                                        : AppColors.lightTextPrimary),
+                                          ? AppColors.darkTextPrimary
+                                          : AppColors.lightTextPrimary),
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -251,7 +251,7 @@ class HifzSettingsSheet extends StatelessWidget {
                   ],
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    activeThumbColor: AppColors.accentGold,
+                    activeThumbColor: AppColors.white,
                     title: Text(context.strings.hifzReviewAlertTitle),
                     subtitle: Text(context.strings.hifzReviewAlertSubtitle),
                     value: settings.reviewAlertEnabled,
@@ -261,7 +261,7 @@ class HifzSettingsSheet extends StatelessWidget {
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    activeThumbColor: AppColors.accentGold,
+                    activeThumbColor: AppColors.white,
                     title: Text(context.strings.hifzStreakSaverTitle),
                     subtitle: Text(context.strings.hifzStreakSaverSubtitle),
                     value: settings.streakSaverEnabled,
@@ -316,4 +316,3 @@ class HifzSettingsSheet extends StatelessWidget {
     );
   }
 }
-

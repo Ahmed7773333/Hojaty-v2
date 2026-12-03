@@ -62,19 +62,11 @@ class HomeBottomNavBarWidget extends StatelessWidget {
               onSelected: onTabSelected,
             ),
           ),
+       
           Flexible(
             child: HomeNavItemWidget(
               index: 4,
               isSelected: currentIndex == 4,
-              iconPath: Assets.occasionsNavBarIcon,
-              label: context.strings.navOccasions,
-              onSelected: onTabSelected,
-            ),
-          ),
-          Flexible(
-            child: HomeNavItemWidget(
-              index: 5,
-              isSelected: currentIndex == 5,
               iconPath: Assets.moreNavBarIcon,
               label: context.strings.navMore,
               onSelected: onTabSelected,

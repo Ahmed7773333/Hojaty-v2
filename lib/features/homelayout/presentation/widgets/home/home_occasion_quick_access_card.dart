@@ -1,7 +1,7 @@
+import 'package:hojaty/features/homelayout/presentation/widgets/occasions/occasions_tab_view.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:hojaty/config/routes/app_router.dart';
 import 'package:hojaty/config/theme/liquid_glass_surface_variant.dart';
 import 'package:hojaty/core/utils/app_colors.dart';
 import 'package:hojaty/core/utils/assets.dart';
@@ -49,7 +49,7 @@ class HomeOccasionQuickAccessCard extends StatelessWidget {
             color: AppColors.transparent,
             child: InkWell(
               onTap: () {
-                context.pushNamed(AppRoutes.occasionDetail, extra: occasion);
+                context.push(const OccasionsTabView());
               },
               borderRadius: BorderRadius.circular(20.r),
               child: Padding(

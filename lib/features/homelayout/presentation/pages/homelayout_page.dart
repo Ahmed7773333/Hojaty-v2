@@ -23,7 +23,6 @@ import 'package:hojaty/features/homelayout/presentation/widgets/home/home_dashbo
 import 'package:hojaty/hojaty_app.dart';
 import 'package:hojaty/shared/widgets/app_mini_player_widget.dart';
 import 'package:hojaty/features/hifz/presentation/screens/hifz_hub_screen.dart';
-import 'package:hojaty/features/homelayout/presentation/widgets/occasions/occasions_tab_view.dart';
 import 'package:hojaty/features/homelayout/presentation/widgets/quran/quran_tab_view.dart';
 import 'package:hojaty/features/homelayout/presentation/widgets/settings/settings_tab_view.dart';
 
@@ -133,7 +132,7 @@ class _HomelayoutPageState extends State<HomelayoutPage>
           const QuranTabView(),
           const HifzHubScreen(),
           const AthkarGridView(),
-          const OccasionsTabView(),
+          // const OccasionsTabView(),
           const SettingsTabView(),
         ];
 
