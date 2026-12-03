@@ -7,7 +7,9 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:hojaty/features/hojaty_ai/data/datasources/gemini_key_pool.dart';
 import 'package:hojaty/features/hojaty_ai/data/datasources/hojaty_tool_registry.dart';
 import 'package:hojaty/features/hojaty_ai/data/datasources/rag_database_service.dart';
+import 'package:hojaty/features/hojaty_ai/data/models/ai_route_decision_model.dart';
 import 'package:hojaty/features/hojaty_ai/data/models/ai_tool_call_model.dart';
+import 'package:hojaty/features/hojaty_ai/data/models/chat_message_model.dart';
 import 'package:hojaty/features/hojaty_ai/data/models/hojaty_ai_stream_chunk.dart';
 import 'package:hojaty/features/hojaty_ai/data/models/rag_chunk_model.dart';
 import 'package:hojaty/features/hojaty_ai/domain/services/hojaty_query_router.dart';
@@ -55,6 +57,13 @@ class HojatyAiRepository {
 1. استدعِ الأداة المناسبة فوراً لتنفيذ أمر المستخدم بالمعاملات الدقيقة.
 2. لا تكتب شروحات طويلة ولا تذكر نصوصاً شرعية غير مطلوبة؛ اكتفِ بجملة تأكيد قصيرة وواضحة بعد تنفيذ الأمر.
 3. إذا كان الأمر غير مدعوم بالأدوات المتاحة، أخبر المستخدم بذلك باختصار في سطر واحد.
+''';
+
+  static const String _routerSystemInstruction = '''
+أنت "موجّه مساعد حجتي الذكي" (تطبيق إسلامي). مهمتك تحديد الإجراء الصحيح لكل رسالة من المستخدم بدقة:
+1. إذا طلب المستخدم تنفيذ أمر داخل التطبيق (تشغيل سورة، مواقيت الصلاة، فتح المصحف/القبلة/الأذكار/السبحة/الحديث، تعديل التنبيهات أو الإعدادات أو العلامات المرجعية) -> استدعِ أداة التطبيق المناسبة فوراً بالمعاملات الدقيقة.
+2. إذا سأل المستخدم أي سؤال إسلامي أو ديني أو روحاني أو عن آية أو تفسير أو حديث أو حكم فقهي أو دعاء أو ذكر أو نصيحة شرعية (بما في ذلك أسئلة المتابعة مثل "اشرحها أكثر" أو "هات الدليل") -> يُمنع منعاً باتاً الإجابة من ذاكرتك؛ يجب عليك استدعاء الأداة `search_islamic_knowledge` مع صياغة `standalone_query` عربية واضحة ومستقلة (توضح أي ضمير بالرجوع لسياق المحادثة) وتحديد `lookup_type` ("single" للبحث عن آية/حديث/دعاء/معنى محدد، و"multi" للأسئلة العامة أو الموضوعية أو الشخصية/العاطفية).
+3. فقط إذا كانت الرسالة تحية، شكراً، دردشة عامة، أو سؤالاً عن قدرات التطبيق (مثل "السلام عليكم"، "شكراً"، "تقدر تعمل إيه؟") -> رد مباشرةً بنص طبيعي لطيف ومختصر جداً (سطر إلى سطرين) بدون استدعاء أي أداة.
 ''';
 
   /// Models available in Free Tier, ordered by speed and quota friendliness
@@ -122,6 +131,203 @@ class HojatyAiRepository {
     }
 
     return buffer.toString().trim();
+  }
+
+  /// Stage 2 AI Router: decides in a single LLM call whether the user's prompt is
+  /// (1) a direct conversational reply (greeting/chitchat/app help),
+  /// (2) one or more in-app tool calls, or
+  /// (3) an Islamic knowledge question requiring RAG (`search_islamic_knowledge`).
+  Future<AiRouteDecisionModel> routeWithAi(
+    String userMessage, {
+    List<ChatMessageModel> recentHistory = const [],
+    CancelToken? cancelToken,
+  }) async {
+    final contents = _buildRouterContents(userMessage, recentHistory);
+    bool networkUnreachable = false;
+
+    for (final model in _fallbackRestModels) {
+      if (networkUnreachable) break;
+
+      final totalKeys = _keyPool.totalKeys;
+      final maxAttempts = totalKeys > 0 ? totalKeys : 1;
+
+      for (int attempt = 0; attempt < maxAttempts; attempt++) {
+        if (cancelToken?.isCancelled ?? false) {
+          return const AiRouteDecisionModel.fallback();
+        }
+
+        final activeKey = _keyPool.getNextKey();
+        if (activeKey == null || activeKey.isEmpty) break;
+
+        final url =
+            'https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=$activeKey';
+
+        try {
+          debugPrint('HojatyAiRepository: routeWithAi ($model, attempt ${attempt + 1})');
+          final response = await _dio.post(
+            url,
+            data: {
+              'systemInstruction': {
+                'parts': [
+                  {'text': _routerSystemInstruction}
+                ]
+              },
+              'contents': contents,
+              'tools': HojatyToolRegistry.getRouterToolsDeclaration(),
+              'toolConfig': {
+                'functionCallingConfig': {'mode': 'AUTO'},
+              },
+              'generationConfig': {
+                'temperature': 0.0,
+                'maxOutputTokens': 256,
+              },
+            },
+            options: Options(
+              sendTimeout: const Duration(seconds: 4),
+              receiveTimeout: const Duration(seconds: 8),
+            ),
+            cancelToken: cancelToken,
+          );
+
+          if (response.statusCode == 200 && response.data is Map<String, dynamic>) {
+            final decision = parseRouteResponse(
+              response.data as Map<String, dynamic>,
+              fallbackQuery: userMessage,
+            );
+            if (decision.type != AiRouteDecisionType.fallback) {
+              return decision;
+            }
+          }
+        } on DioException catch (e) {
+          if (e.type == DioExceptionType.cancel) {
+            return const AiRouteDecisionModel.fallback();
+          }
+          final code = e.response?.statusCode;
+          debugPrint('HojatyAiRepository: routeWithAi failed ($model, $code): ${e.message}');
+          if (e.type == DioExceptionType.connectionError ||
+              e.type == DioExceptionType.connectionTimeout ||
+              e.error is SocketException) {
+            networkUnreachable = true;
+            break;
+          }
+          if (code == 429 || code == 503 || code == 400 || code == 401) {
+            _keyPool.markCooldown(activeKey);
+            continue;
+          }
+          break;
+        } catch (e) {
+          debugPrint('HojatyAiRepository: routeWithAi unexpected error ($model): $e');
+          break;
+        }
+      }
+    }
+
+    return const AiRouteDecisionModel.fallback();
+  }
+
+  /// Builds structured multi-turn `contents` (last 4 messages, truncated to 300 chars each)
+  /// followed by the current [userMessage] for context-aware routing and query rewriting.
+  List<Map<String, dynamic>> _buildRouterContents(
+    String userMessage,
+    List<ChatMessageModel> recentHistory,
+  ) {
+    final contents = <Map<String, dynamic>>[];
+
+    final historyWindow = recentHistory.length > 4
+        ? recentHistory.sublist(recentHistory.length - 4)
+        : recentHistory;
+
+    for (final msg in historyWindow) {
+      final raw = msg.text.trim();
+      if (raw.isEmpty) continue;
+      final truncated = raw.length > 300 ? '${raw.substring(0, 300)}…' : raw;
+      contents.add({
+        'role': msg.sender == MessageSender.user ? 'user' : 'model',
+        'parts': [
+          {'text': truncated}
+        ],
+      });
+    }
+
+    contents.add({
+      'role': 'user',
+      'parts': [
+        {'text': userMessage}
+      ],
+    });
+
+    return contents;
+  }
+
+  /// Pure parser for Gemini `generateContent` routing responses (exposed for unit testing).
+  @visibleForTesting
+  static AiRouteDecisionModel parseRouteResponse(
+    Map<String, dynamic> data, {
+    required String fallbackQuery,
+  }) {
+    final candidates = data['candidates'] as List?;
+    if (candidates == null || candidates.isEmpty) {
+      return const AiRouteDecisionModel.fallback();
+    }
+
+    final content = candidates[0]['content'];
+    final parts = content?['parts'] as List?;
+    if (parts == null || parts.isEmpty) {
+      return const AiRouteDecisionModel.fallback();
+    }
+
+    final textBuffer = StringBuffer();
+    final appToolCalls = <AiToolCallModel>[];
+
+    for (final part in parts) {
+      if (part is! Map) continue;
+
+      final functionCall = part['functionCall'] as Map?;
+      if (functionCall != null) {
+        final name = functionCall['name'] as String? ?? '';
+        final args = (functionCall['args'] as Map?)?.map(
+              (k, v) => MapEntry(k.toString(), v),
+            ) ??
+            const <String, dynamic>{};
+
+        if (name == HojatyToolRegistry.toolSearchIslamicKnowledge) {
+          final rawQuery = (args['standalone_query'] as String?)?.trim() ?? '';
+          final effectiveQuery = rawQuery.isNotEmpty ? rawQuery : fallbackQuery;
+          final lookupType = (args['lookup_type'] as String?)?.trim().toLowerCase() ?? 'multi';
+          return AiRouteDecisionModel.ragSearch(
+            query: effectiveQuery,
+            isSingleSource: lookupType == 'single',
+          );
+        }
+
+        if (name.isNotEmpty) {
+          appToolCalls.add(
+            AiToolCallModel(
+              id: '${DateTime.now().microsecondsSinceEpoch}_${appToolCalls.length}',
+              name: name,
+              arguments: args,
+            ),
+          );
+        }
+      }
+
+      final text = part['text'] as String?;
+      if (text != null && text.trim().isNotEmpty) {
+        if (textBuffer.isNotEmpty) textBuffer.writeln();
+        textBuffer.write(text.trim());
+      }
+    }
+
+    if (appToolCalls.isNotEmpty) {
+      return AiRouteDecisionModel.toolCalls(appToolCalls);
+    }
+
+    final directText = textBuffer.toString().trim();
+    if (directText.isNotEmpty) {
+      return AiRouteDecisionModel.directReply(directText);
+    }
+
+    return const AiRouteDecisionModel.fallback();
   }
 
   /// Step A: Query Embedding via Dio (1 Request)

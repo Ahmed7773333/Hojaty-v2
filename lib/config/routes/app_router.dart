@@ -145,11 +145,7 @@ class AppRouter {
           ),
           settings: settings,
         );
-      case AppRoutes.notifications:
-        return MaterialPageRoute(
-          builder: (_) => const NotificationsPage(),
-          settings: settings,
-        );
+     
       case AppRoutes.athkarDetail:
         if (settings.arguments is AthkarDetailArgs) {
           final args = settings.arguments as AthkarDetailArgs;

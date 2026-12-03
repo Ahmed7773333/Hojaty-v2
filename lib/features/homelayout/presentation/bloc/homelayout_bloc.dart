@@ -325,6 +325,9 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
           prayerProgress: prayerData.progress,
           notifications: HomeMockData.notifications,
           adhanSettings: HomeMockData.defaultAdhanSettings.copyWith(
+            isFullAdhan: UserHiveHelper.getIsFullAdhan(
+              defaultValue: HomeMockData.defaultAdhanSettings.isFullAdhan,
+            ),
             isAnaOsalyEnabled: UserHiveHelper.getAnaOsalyEnabled(
               defaultValue: HomeMockData.defaultAdhanSettings.isAnaOsalyEnabled,
             ),
@@ -384,6 +387,9 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
           prayerProgress: prayerData.progress,
           notifications: HomeMockData.notifications,
           adhanSettings: HomeMockData.defaultAdhanSettings.copyWith(
+            isFullAdhan: UserHiveHelper.getIsFullAdhan(
+              defaultValue: HomeMockData.defaultAdhanSettings.isFullAdhan,
+            ),
             isAnaOsalyEnabled: UserHiveHelper.getAnaOsalyEnabled(
               defaultValue: HomeMockData.defaultAdhanSettings.isAnaOsalyEnabled,
             ),
@@ -1050,6 +1056,7 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
     ChangeAdhanTypeEvent event,
     Emitter<HomelayoutState> emit,
   ) {
+    UserHiveHelper.setIsFullAdhan(event.isFullAdhan);
     emit(
       state.copyWith(
         adhanSettings: state.adhanSettings.copyWith(

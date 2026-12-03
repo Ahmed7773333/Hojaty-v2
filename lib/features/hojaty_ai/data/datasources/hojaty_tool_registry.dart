@@ -10,6 +10,7 @@ class HojatyToolRegistry {
   static const String toolOpenHadithReader = 'open_hadith_reader';
   static const String toolOpenQiblaCompass = 'open_qibla_compass';
   static const String toolUpdateAppPreferences = 'update_app_preferences';
+  static const String toolSearchIslamicKnowledge = 'search_islamic_knowledge';
 
   /// Standard Gemini Tools list containing all function declarations
   static List<Map<String, dynamic>> getGeminiToolsDeclaration() {
@@ -238,6 +239,43 @@ class HojatyToolRegistry {
             },
           },
         ],
+      }
+    ];
+  }
+
+  /// Router tool declarations: all 10 app tools plus the virtual RAG lookup tool.
+  /// Used by Stage 2 AI routing so the model decides in a single call between
+  /// an app action, Islamic knowledge retrieval, or a direct conversational reply.
+  static List<Map<String, dynamic>> getRouterToolsDeclaration() {
+    final appDeclarations = List<Map<String, dynamic>>.from(
+      getGeminiToolsDeclaration().first['functionDeclarations'] as List,
+    );
+
+    appDeclarations.add({
+      'name': toolSearchIslamicKnowledge,
+      'description':
+          'Searches the verified Islamic knowledge base (Quran, Tafsir, Hadith, Fiqh, Athkar, Dua) to answer ANY religious, spiritual, textual, or informational Islamic question. MUST be called for every Islamic question instead of answering from memory.',
+      'parameters': {
+        'type': 'OBJECT',
+        'properties': {
+          'standalone_query': {
+            'type': 'STRING',
+            'description':
+                'A clean, standalone Arabic search query optimized for semantic vector retrieval, resolving any pronouns or references from recent chat history.',
+          },
+          'lookup_type': {
+            'type': 'STRING',
+            'description':
+                'Use "single" for a specific ayah, hadith, dua, or term meaning; use "multi" for broad, thematic, multi-angle, or personal/emotional spiritual questions.',
+          },
+        },
+        'required': ['standalone_query', 'lookup_type'],
+      },
+    });
+
+    return [
+      {
+        'functionDeclarations': appDeclarations,
       }
     ];
   }

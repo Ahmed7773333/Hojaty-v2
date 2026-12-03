@@ -375,6 +375,21 @@ class UserHiveHelper {
     } catch (_) {}
   }
 
+  static bool getIsFullAdhan({bool defaultValue = true}) {
+    try {
+      return prayersBox.get('is_full_adhan', defaultValue: defaultValue)
+          as bool;
+    } catch (_) {
+      return defaultValue;
+    }
+  }
+
+  static void setIsFullAdhan(bool isFullAdhan) {
+    try {
+      prayersBox.put('is_full_adhan', isFullAdhan);
+    } catch (_) {}
+  }
+
   static String getSelectedAdhanSound({String defaultValue = 'makkah'}) {
     try {
       return prayersBox.get('selected_adhan_sound', defaultValue: defaultValue)

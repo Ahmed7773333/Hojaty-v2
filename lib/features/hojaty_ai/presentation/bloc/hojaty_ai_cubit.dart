@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hojaty/core/utils/play_asset_delivery_service.dart';
 import 'package:hojaty/features/hojaty_ai/data/datasources/hojaty_chat_history_local_data_source.dart';
+import 'package:hojaty/features/hojaty_ai/data/models/ai_route_decision_model.dart';
 import 'package:hojaty/features/hojaty_ai/data/models/ai_tool_call_model.dart';
 import 'package:hojaty/features/hojaty_ai/data/models/chat_message_model.dart';
 import 'package:hojaty/features/hojaty_ai/data/models/chat_session_model.dart';
@@ -21,6 +23,7 @@ class HojatyAiCubit extends Cubit<HojatyAiState> {
   final HojatyQueryRouter _router;
   StreamSubscription<HojatyAiStreamChunk>? _generationSubscription;
   StreamSubscription<AssetPackInfo>? _downloadSubscription;
+  CancelToken? _activeCancelToken;
 
   HojatyAiCubit(
     this._repository,
@@ -188,9 +191,18 @@ class HojatyAiCubit extends Cubit<HojatyAiState> {
     );
   }
 
+  void _cancelActiveRequest() {
+    if (_activeCancelToken != null && !_activeCancelToken!.isCancelled) {
+      _activeCancelToken!.cancel('Cancelled by user action');
+    }
+    _activeCancelToken = null;
+  }
+
   Future<void> sendMessage(String text, {String localeCode = 'ar'}) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty || state.isStreaming) return;
+
+    final previousMessages = List<ChatMessageModel>.from(state.messages);
 
     final userMessage = ChatMessageModel(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
@@ -199,17 +211,12 @@ class HojatyAiCubit extends Cubit<HojatyAiState> {
       timestamp: DateTime.now(),
     );
 
-    // 0. Pre-execution 3-way intent gate (synchronous, zero API cost)
-    final routeResult = _router.classify(trimmed, localeCode: localeCode);
-    debugPrint(
-      'HojatyAiCubit: Intent=${routeResult.intent}, Route=${routeResult.route}',
-    );
-
-    // Route A: NO_OP (Gibberish / Chitchat / Off-topic) -> Instant reply with zero loader delay
-    if (routeResult.intent == HojatyIntent.noOp) {
+    // Stage 1 (Always Local): Filter out empty/gibberish noise only (0 API cost).
+    final localRoute = _router.classify(trimmed, localeCode: localeCode);
+    if (localRoute.route == HojatyQueryRoute.invalidOrNoise) {
       final botMessage = ChatMessageModel(
         id: '${DateTime.now().microsecondsSinceEpoch}_bot',
-        text: (routeResult.instantReply ?? 'كيف يمكنني مساعدتك اليوم؟').trim(),
+        text: (localRoute.instantReply ?? 'كيف يمكنني مساعدتك اليوم؟').trim(),
         sender: MessageSender.ai,
         timestamp: DateTime.now(),
       );
@@ -227,9 +234,9 @@ class HojatyAiCubit extends Cubit<HojatyAiState> {
       return;
     }
 
-    final initialStage = routeResult.intent == HojatyIntent.actionTool
-        ? HojatyAiProcessingStage.executingTool
-        : HojatyAiProcessingStage.searchingSources;
+    _cancelActiveRequest();
+    final cancelToken = CancelToken();
+    _activeCancelToken = cancelToken;
 
     final updatedMessages = [...state.messages, userMessage];
     emit(state.copyWith(
@@ -237,7 +244,7 @@ class HojatyAiCubit extends Cubit<HojatyAiState> {
       messages: updatedMessages,
       clearErrorMessage: true,
       isStreaming: true,
-      processingStage: initialStage,
+      processingStage: HojatyAiProcessingStage.generating,
       currentStreamingText: '',
       currentSources: const [],
     ));
@@ -247,131 +254,139 @@ class HojatyAiCubit extends Cubit<HojatyAiState> {
     List<RagChunkModel> currentWorkingSources = const [];
 
     try {
-      // Route B: ACTION_TOOL -> Execute Tool ONLY (0 RAG, 0 Embeddings)
-      if (routeResult.intent == HojatyIntent.actionTool) {
-        if (routeResult.route == HojatyQueryRoute.directToolCommand &&
-            routeResult.directToolCall != null) {
-          final actionResult = await _actionDispatcher.dispatch(
-            routeResult.directToolCall!,
-          );
-          if (isClosed) return;
-          final replyText = (actionResult.displayText != null &&
-                  actionResult.displayText!.trim().isNotEmpty)
-              ? actionResult.displayText!
-              : 'تم تنفيذ طلبك بنجاح.';
-          _finalizeBotMessage(
-            text: replyText,
-            sources: const [],
-            isOffline: false,
-            actionResults: [actionResult],
-          );
-          return;
-        }
-
-        final canUseOnline = await _repository.canUseOnlineAi();
-        if (!canUseOnline) {
-          if (isClosed) return;
-          _finalizeBotMessage(
-            text:
-                'هذا الأمر المتقدم يحتاج إلى اتصال بالإنترنت لتنفيذه. يمكنك تنفيذ الأوامر السريعة مثل مواقيت الصلاة أو تشغيل السور أو الأذكار مباشرة.',
-            sources: const [],
-            isOffline: true,
-          );
-          return;
-        }
-
-        await _runAiStream(
-          query: routeResult.cleanedQuery,
-          sources: const [],
-          mode: HojatyAiGenerationMode.toolOnly,
-        );
-        return;
-      }
-
-      // Route C: KNOWLEDGE_RAG -> RAG retrieval ONLY (0 Tool Calling)
       final canUseOnline = await _repository.canUseOnlineAi();
+      if (isClosed || cancelToken.isCancelled) return;
       debugPrint('HojatyAiCubit: canUseOnline=$canUseOnline');
 
-      final isSingleSource =
-          routeResult.route == HojatyQueryRoute.ragSingleSource;
-      final maxSources = isSingleSource ? 1 : 3;
-      final ragQuery = routeResult.cleanedQuery;
-
+      // Offline Path: fall back to local router (chitchat, direct tools, SQLite keyword RAG)
       if (!canUseOnline) {
-        final localSources = await _repository.retrieveSources(
-          ragQuery,
-          maxSources: maxSources,
-          singleSource: isSingleSource,
-        );
-        if (isClosed) return;
+        await _handleOfflineFallback(localRoute, cancelToken: cancelToken);
+        return;
+      }
 
-        if (localSources.isEmpty) {
+      // Stage 2 (Online AI Router): AI decides between direct reply, app tools, or RAG lookup
+      final decision = await _repository.routeWithAi(
+        trimmed,
+        recentHistory: previousMessages,
+        cancelToken: cancelToken,
+      );
+      if (isClosed || cancelToken.isCancelled) return;
+
+      debugPrint('HojatyAiCubit: AI route decision=${decision.type}');
+
+      switch (decision.type) {
+        case AiRouteDecisionType.directReply:
           _finalizeBotMessage(
-            text: _repository.formatNoMatchResponse(),
+            text: (decision.replyText ?? '').trim().isNotEmpty
+                ? decision.replyText!.trim()
+                : 'كيف يمكنني مساعدتك اليوم؟',
             sources: const [],
-            isOffline: true,
+            isOffline: false,
           );
           return;
-        }
 
-        _finalizeBotMessage(
-          text: _repository.formatOfflineResponse(localSources),
-          sources: localSources,
-          isOffline: true,
-        );
-        return;
+        case AiRouteDecisionType.toolCalls:
+          emit(state.copyWith(
+            processingStage: HojatyAiProcessingStage.executingTool,
+          ));
+          final actionResults = <AiToolActionResultModel>[];
+          final replyParts = <String>[];
+
+          for (final call in decision.toolCalls) {
+            if (isClosed || cancelToken.isCancelled) return;
+            debugPrint('HojatyAiCubit: executing AI-routed tool ${call.name}');
+            final result = await _actionDispatcher.dispatch(call);
+            actionResults.add(result);
+            final display = result.displayText?.trim();
+            if (display != null && display.isNotEmpty) {
+              replyParts.add(display);
+            }
+          }
+
+          if (isClosed || cancelToken.isCancelled) return;
+          _finalizeBotMessage(
+            text: replyParts.isNotEmpty
+                ? replyParts.join('\n')
+                : 'تم تنفيذ طلبك بنجاح.',
+            sources: const [],
+            isOffline: false,
+            actionResults: actionResults,
+          );
+          return;
+
+        case AiRouteDecisionType.ragSearch:
+          final ragQuery = (decision.standaloneQuery ?? trimmed).trim();
+          final isSingleSource = decision.isSingleSource;
+          final maxSources = isSingleSource ? 1 : 3;
+
+          emit(state.copyWith(
+            processingStage: HojatyAiProcessingStage.searchingSources,
+          ));
+
+          debugPrint(
+            'HojatyAiCubit: Getting embedding (singleSource=$isSingleSource, query="$ragQuery")...',
+          );
+          final queryVector = await _repository.getEmbedding(
+            ragQuery,
+            cancelToken: cancelToken,
+          );
+          if (isClosed || cancelToken.isCancelled) return;
+
+          List<RagChunkModel> effectiveSources;
+          if (queryVector != null && queryVector.length == 512) {
+            effectiveSources = await _repository.retrieveSources(
+              ragQuery,
+              queryVector: queryVector,
+              maxSources: maxSources,
+              singleSource: isSingleSource,
+              allowKeywordFallback: false,
+            );
+          } else {
+            effectiveSources = await _repository.retrieveSources(
+              ragQuery,
+              maxSources: maxSources,
+              singleSource: isSingleSource,
+            );
+          }
+
+          if (isClosed || cancelToken.isCancelled) return;
+
+          // Relevance Gate: if no source met the threshold, skip LLM call and reply concisely
+          if (effectiveSources.isEmpty) {
+            debugPrint(
+              'HojatyAiCubit: No relevant sources passed threshold -> skipping LLM',
+            );
+            _finalizeBotMessage(
+              text: _repository.formatNoMatchResponse(),
+              sources: const [],
+              isOffline: false,
+            );
+            return;
+          }
+
+          currentWorkingSources = effectiveSources;
+          emit(state.copyWith(
+            currentSources: effectiveSources,
+            processingStage: HojatyAiProcessingStage.generating,
+          ));
+
+          await _runAiStream(
+            query: ragQuery,
+            sources: effectiveSources,
+            mode: isSingleSource
+                ? HojatyAiGenerationMode.ragSingleSource
+                : HojatyAiGenerationMode.ragMultiSource,
+            cancelToken: cancelToken,
+          );
+          return;
+
+        case AiRouteDecisionType.fallback:
+          await _handleOfflineFallback(localRoute, cancelToken: cancelToken);
+          return;
       }
-
-      // Online RAG Path: Semantic embedding first -> strict relevance gate
-      debugPrint('HojatyAiCubit: Getting embedding (singleSource=$isSingleSource)...');
-      final queryVector = await _repository.getEmbedding(ragQuery);
-      List<RagChunkModel> effectiveSources;
-
-      if (queryVector != null && queryVector.length == 512) {
-        effectiveSources = await _repository.retrieveSources(
-          ragQuery,
-          queryVector: queryVector,
-          maxSources: maxSources,
-          singleSource: isSingleSource,
-          allowKeywordFallback: false,
-        );
-      } else {
-        effectiveSources = await _repository.retrieveSources(
-          ragQuery,
-          maxSources: maxSources,
-          singleSource: isSingleSource,
-        );
-      }
-
-      if (isClosed) return;
-
-      // Relevance Gate: if no source met the threshold, skip LLM call and reply concisely
-      if (effectiveSources.isEmpty) {
-        debugPrint('HojatyAiCubit: No relevant sources passed threshold -> skipping LLM');
-        _finalizeBotMessage(
-          text: _repository.formatNoMatchResponse(),
-          sources: const [],
-          isOffline: false,
-        );
-        return;
-      }
-
-      currentWorkingSources = effectiveSources;
-      emit(state.copyWith(
-        currentSources: effectiveSources,
-        processingStage: HojatyAiProcessingStage.generating,
-      ));
-
-      await _runAiStream(
-        query: ragQuery,
-        sources: effectiveSources,
-        mode: isSingleSource
-            ? HojatyAiGenerationMode.ragSingleSource
-            : HojatyAiGenerationMode.ragMultiSource,
-      );
     } catch (e, st) {
       debugPrint('HojatyAiCubit: sendMessage error: $e\n$st');
-      if (!isClosed) {
+      if (!isClosed && !cancelToken.isCancelled) {
         final fallbackSources = state.currentSources.isNotEmpty
             ? state.currentSources
             : currentWorkingSources;
@@ -386,10 +401,86 @@ class HojatyAiCubit extends Cubit<HojatyAiState> {
     }
   }
 
+  /// Handles requests when offline or when the online routing API fails/times out.
+  Future<void> _handleOfflineFallback(
+    HojatyRouteResult localRoute, {
+    required CancelToken cancelToken,
+  }) async {
+    if (localRoute.intent == HojatyIntent.noOp) {
+      _finalizeBotMessage(
+        text: (localRoute.instantReply ?? 'كيف يمكنني مساعدتك اليوم؟').trim(),
+        sources: const [],
+        isOffline: true,
+      );
+      return;
+    }
+
+    if (localRoute.intent == HojatyIntent.actionTool) {
+      if (localRoute.route == HojatyQueryRoute.directToolCommand &&
+          localRoute.directToolCall != null) {
+        emit(state.copyWith(
+          processingStage: HojatyAiProcessingStage.executingTool,
+        ));
+        final actionResult = await _actionDispatcher.dispatch(
+          localRoute.directToolCall!,
+        );
+        if (isClosed || cancelToken.isCancelled) return;
+        final replyText = (actionResult.displayText != null &&
+                actionResult.displayText!.trim().isNotEmpty)
+            ? actionResult.displayText!
+            : 'تم تنفيذ طلبك بنجاح.';
+        _finalizeBotMessage(
+          text: replyText,
+          sources: const [],
+          isOffline: true,
+          actionResults: [actionResult],
+        );
+        return;
+      }
+
+      _finalizeBotMessage(
+        text:
+            'هذا الأمر المتقدم يحتاج إلى اتصال بالإنترنت لتنفيذه. يمكنك تنفيذ الأوامر السريعة مثل مواقيت الصلاة أو تشغيل السور أو الأذكار مباشرة.',
+        sources: const [],
+        isOffline: true,
+      );
+      return;
+    }
+
+    emit(state.copyWith(
+      processingStage: HojatyAiProcessingStage.searchingSources,
+    ));
+    final isSingleSource =
+        localRoute.route == HojatyQueryRoute.ragSingleSource;
+    final maxSources = isSingleSource ? 1 : 3;
+    final localSources = await _repository.retrieveSources(
+      localRoute.cleanedQuery,
+      maxSources: maxSources,
+      singleSource: isSingleSource,
+    );
+    if (isClosed || cancelToken.isCancelled) return;
+
+    if (localSources.isEmpty) {
+      _finalizeBotMessage(
+        text: _repository.formatNoMatchResponse(),
+        sources: const [],
+        isOffline: true,
+      );
+      return;
+    }
+
+    _finalizeBotMessage(
+      text: _repository.formatOfflineResponse(localSources),
+      sources: localSources,
+      isOffline: true,
+    );
+  }
+
   Future<void> _runAiStream({
     required String query,
     required List<RagChunkModel> sources,
     required HojatyAiGenerationMode mode,
+    CancelToken? cancelToken,
   }) async {
     final textBuffer = StringBuffer();
     final List<AiToolActionResultModel> executedActions = [];
@@ -403,6 +494,7 @@ class HojatyAiCubit extends Cubit<HojatyAiState> {
           userMessage: query,
           sources: sources,
           mode: mode,
+          cancelToken: cancelToken,
         )
         .listen(
       (chunk) {
@@ -566,6 +658,7 @@ class HojatyAiCubit extends Cubit<HojatyAiState> {
 
   /// Starts a fresh chat session while keeping older conversations saved in history.
   Future<void> startNewChat() async {
+    _cancelActiveRequest();
     await _generationSubscription?.cancel();
     await _historyDataSource.setActiveSessionId(null);
 
@@ -584,6 +677,7 @@ class HojatyAiCubit extends Cubit<HojatyAiState> {
 
   /// Loads a previous conversation from local history.
   Future<void> selectSession(String sessionId) async {
+    _cancelActiveRequest();
     await _generationSubscription?.cancel();
 
     ChatSessionModel? target;
@@ -636,6 +730,7 @@ class HojatyAiCubit extends Cubit<HojatyAiState> {
 
   /// Deletes all saved chat history.
   Future<void> clearAllHistory() async {
+    _cancelActiveRequest();
     await _generationSubscription?.cancel();
     await _historyDataSource.clearAllSessions();
 
@@ -674,6 +769,7 @@ class HojatyAiCubit extends Cubit<HojatyAiState> {
       );
       _persistMessages([...state.messages, botMessage]);
     }
+    _cancelActiveRequest();
     _generationSubscription?.cancel();
     _downloadSubscription?.cancel();
     return super.close();

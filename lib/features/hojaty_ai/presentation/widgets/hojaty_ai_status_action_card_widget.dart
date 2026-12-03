@@ -70,7 +70,7 @@ class HojatyAiStatusActionCardWidget extends StatelessWidget {
             (args['themeMode'] as String? ?? '').isEmpty) {
           iconData = Icons.notifications_paused_outlined;
           buttonText = strings.hojatyAiActionSettings;
-          targetRoute = AppRoutes.notifications;
+          targetRoute = AppRoutes.salawatSettings;
         } else {
           iconData = Icons.palette_outlined;
           buttonText = strings.hojatyAiActionTheme;

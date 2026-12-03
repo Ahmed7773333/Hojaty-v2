@@ -41,7 +41,7 @@ class _PrayerCalculationSettingsPageState
     } catch (_) {
       final lang = Localizations.localeOf(context).languageCode;
       LocalNotificationService.showTestNotification(
-        isFullAdhan: true,
+        isFullAdhan: UserHiveHelper.getIsFullAdhan(),
         language: lang,
         soundId: soundId,
       );
