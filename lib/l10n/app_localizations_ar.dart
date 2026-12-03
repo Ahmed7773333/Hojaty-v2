@@ -2107,4 +2107,249 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get hifzNoCachedSurahs => 'لا توجد سور محملة بعد';
+
+  @override
+  String get hifzSearchSurahHint => 'ابحث عن سورة بالاسم أو الرقم...';
+
+  @override
+  String get hifzFilterAll => 'الكل (١١٤)';
+
+  @override
+  String get hifzFilterInProgress => 'قيد الحفظ';
+
+  @override
+  String get hifzFilterCompleted => 'مكتملة';
+
+  @override
+  String get hifzFilterFeatured => 'سور مختارة';
+
+  @override
+  String get hifzFilterJuzAmma => 'جزء عمّ';
+
+  @override
+  String get hifzFilterJuzTabarak => 'جزء تبارك';
+
+  @override
+  String get hifzActiveJourneyBadge => 'رحلتك الحالية';
+
+  @override
+  String get hifzContinueMemorizing => 'تابع الحفظ';
+
+  @override
+  String get hifzStartSurahAction => 'ابدأ حفظ السورة';
+
+  @override
+  String hifzContinueDayAction(int day) {
+    return 'تابع حفظ اليوم $day';
+  }
+
+  @override
+  String get hifzListenFullSurah => 'استماع للسورة كاملة';
+
+  @override
+  String get hifzStopFullSurah => 'إيقاف التلاوة الكاملة';
+
+  @override
+  String hifzReciterPrefix(String name) {
+    return 'القارئ: $name';
+  }
+
+  @override
+  String get hifzPlanProgressLabel => 'التقدم في الخطة';
+
+  @override
+  String hifzRetentionLabel(int percent) {
+    return 'ثبات الحفظ $percent%';
+  }
+
+  @override
+  String get hifzCompletedDaysLabel => 'أيام مكتملة';
+
+  @override
+  String get hifzPlanDurationLabel => 'مدة الخطة';
+
+  @override
+  String get hifzStationsLabel => 'محطات';
+
+  @override
+  String hifzDaysUnit(int count) {
+    return '$count يوماً';
+  }
+
+  @override
+  String hifzStationsAndDays(int stations, int days) {
+    return '$stations محطات • $days أيام';
+  }
+
+  @override
+  String hifzSurahPlanSubtitle(int days) {
+    return 'خطة متكاملة في $days يوماً';
+  }
+
+  @override
+  String get hifzTodayReviewTitle => 'مراجعة اليوم';
+
+  @override
+  String get hifzNoDueReviewsToday => 'لا توجد مراجعات مستحقة اليوم 🎉';
+
+  @override
+  String get hifzReviewCompletedAction => 'تمت المراجعة';
+
+  @override
+  String hifzStationHeaderTitle(int index, String title) {
+    return 'المحطة $index: $title';
+  }
+
+  @override
+  String hifzStationSubtitle(int start, int end, int dayStart, int dayEnd) {
+    return 'الآيات $start–$end • الأيام $dayStart–$dayEnd';
+  }
+
+  @override
+  String hifzStationDaysProgress(int done, int total) {
+    return '$done/$total أيام';
+  }
+
+  @override
+  String get hifzTabAyahs => 'الآيات';
+
+  @override
+  String get hifzTabMushaf => 'المصحف';
+
+  @override
+  String get hifzTabDays => 'الأيام';
+
+  @override
+  String hifzDayTitle(int day) {
+    return 'اليوم $day';
+  }
+
+  @override
+  String hifzDayRangeSummary(int start, int end, int count) {
+    return 'الآيات $start–$end ($count آيات)';
+  }
+
+  @override
+  String get hifzMarkStationComplete => 'تحديد المحطة كاملة';
+
+  @override
+  String get hifzUnmarkStationComplete => 'إلغاء تحديد المحطة';
+
+  @override
+  String get hifzTafsirButton => 'التفسير';
+
+  @override
+  String get hifzTafsirUnavailable => 'التفسير غير متوفر لهذه الآية حالياً.';
+
+  @override
+  String get hifzMyRecordingsTitle => 'تسجيلاتي';
+
+  @override
+  String get hifzMyRecordingsSubtitle =>
+      'سجّل تلاوتك من حفظك، ثم استمع لنفسك وقارن مع القارئ.';
+
+  @override
+  String get hifzStartRecording => 'ابدأ التسجيل';
+
+  @override
+  String get hifzStopRecording => 'إيقاف التسجيل';
+
+  @override
+  String get hifzRecordingInProgress => 'جارٍ التسجيل...';
+
+  @override
+  String get hifzNoRecordingsYet => 'لا توجد تسجيلات لهذا اليوم بعد';
+
+  @override
+  String hifzRecordingClipLabel(int index) {
+    return 'تسجيل $index';
+  }
+
+  @override
+  String get hifzCompareWithReciter => 'قارن مع القارئ';
+
+  @override
+  String get hifzMicPermissionDenied =>
+      'يرجى السماح بإذن الميكروفون لتسجيل تلاوتك.';
+
+  @override
+  String get hifzSettingsTitle => 'إعدادات الحفظ والتذكير';
+
+  @override
+  String get hifzDailyReminderTitle => 'التذكير اليومي';
+
+  @override
+  String get hifzDailyReminderSubtitle =>
+      'ننبهك كل يوم في الوقت الذي تختاره لوردك';
+
+  @override
+  String get hifzReminderTimeLabel => 'وقت التذكير';
+
+  @override
+  String get hifzReminderAnchorLabel => 'موعد التذكير';
+
+  @override
+  String get hifzAnchorFixed => 'وقت محدد';
+
+  @override
+  String get hifzAnchorFajr => 'بعد الفجر';
+
+  @override
+  String get hifzAnchorMaghrib => 'بعد المغرب';
+
+  @override
+  String get hifzAnchorIsha => 'بعد العشاء';
+
+  @override
+  String get hifzReviewAlertTitle => 'تذكير مراجعة التثبيت';
+
+  @override
+  String get hifzReviewAlertSubtitle =>
+      'إشعار فقط عند وجود مراجعات مستحقة اليوم';
+
+  @override
+  String get hifzStreakSaverTitle => 'حماية السلسلة اليومية';
+
+  @override
+  String get hifzStreakSaverSubtitle =>
+      'تذكير مسائي لطيف إذا لم تُتم ورد اليوم';
+
+  @override
+  String get hifzPaceTitle => 'تغيير سرعة المسار';
+
+  @override
+  String get hifzPaceSubtitle =>
+      'تعديل عدد الآيات اليومية مع الحفاظ على المحطات';
+
+  @override
+  String get hifzPaceRelaxed => 'هادئ';
+
+  @override
+  String get hifzPaceBalanced => 'متوازن';
+
+  @override
+  String get hifzPaceIntensive => 'مكثف';
+
+  @override
+  String get hifzShareProgress => 'شارك تقدمك';
+
+  @override
+  String get hifzAudioStorageTitle => 'إدارة التحميلات الصوتية';
+
+  @override
+  String get hifzLoopOff => '١×';
+
+  @override
+  String get hifzLoopThree => '٣×';
+
+  @override
+  String get hifzLoopFive => '٥×';
+
+  @override
+  String get hifzLoopInfinity => '∞';
+
+  @override
+  String hifzMemorizeSurahHeading(String name) {
+    return 'حفظ سورة $name';
+  }
 }

@@ -34,6 +34,8 @@ class MainActivity : AudioServiceActivity() {
     private var hifzPlatformChannel: MethodChannel? = null
     private var sensorManager: SensorManager? = null
     private var compassListener: SensorEventListener? = null
+    private var hifzRecorder: android.media.MediaRecorder? = null
+    private var hifzRecordingPath: String? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -364,6 +366,21 @@ class MainActivity : AudioServiceActivity() {
                         HojatyAlarmScheduler.cancelAllOccasions(applicationContext)
                         result.success(true)
                     }
+                    "scheduleHifz" -> {
+                        val id = call.argument<Int>("id") ?: 401
+                        val triggerTimeMillis = (call.argument<Number>("triggerTimeMillis"))?.toLong() ?: 0L
+                        val title = call.argument<String>("title") ?: ""
+                        val body = call.argument<String>("body") ?: ""
+                        val surahId = call.argument<Int>("surahId") ?: 0
+                        HojatyAlarmScheduler.scheduleHifz(
+                            applicationContext, id, triggerTimeMillis, title, body, surahId
+                        )
+                        result.success(true)
+                    }
+                    "cancelAllHifz" -> {
+                        HojatyAlarmScheduler.cancelAllHifz(applicationContext)
+                        result.success(true)
+                    }
                     "showTestNotification" -> {
                         val soundId = call.argument<String>("soundId")
                         val soundPath = call.argument<String>("soundPath")
@@ -466,13 +483,92 @@ class MainActivity : AudioServiceActivity() {
                     "excludeFromBackup" -> {
                         result.success(true)
                     }
+                    "requestMicPermission" -> {
+                        val granted = androidx.core.content.ContextCompat.checkSelfPermission(
+                            this@MainActivity,
+                            android.Manifest.permission.RECORD_AUDIO
+                        ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+                        if (!granted) {
+                            requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), 102)
+                        }
+                        result.success(granted)
+                    }
+                    "startRecording" -> {
+                        val outputPath = call.argument<String>("outputPath")
+                        if (outputPath.isNullOrBlank()) {
+                            result.error("INVALID_PATH", "outputPath is required", null)
+                            return@setMethodCallHandler
+                        }
+                        val granted = androidx.core.content.ContextCompat.checkSelfPermission(
+                            this@MainActivity,
+                            android.Manifest.permission.RECORD_AUDIO
+                        ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+                        if (!granted) {
+                            requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO), 102)
+                            result.success(false)
+                            return@setMethodCallHandler
+                        }
+                        try {
+                            stopHifzRecorderInternal()
+                            val file = java.io.File(outputPath)
+                            file.parentFile?.mkdirs()
+                            val recorder = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+                                android.media.MediaRecorder(applicationContext)
+                            } else {
+                                @Suppress("DEPRECATION")
+                                android.media.MediaRecorder()
+                            }
+                            recorder.setAudioSource(android.media.MediaRecorder.AudioSource.MIC)
+                            recorder.setOutputFormat(android.media.MediaRecorder.OutputFormat.MPEG_4)
+                            recorder.setAudioEncoder(android.media.MediaRecorder.AudioEncoder.AAC)
+                            recorder.setAudioEncodingBitRate(96000)
+                            recorder.setAudioSamplingRate(44100)
+                            recorder.setOutputFile(outputPath)
+                            recorder.prepare()
+                            recorder.start()
+                            hifzRecorder = recorder
+                            hifzRecordingPath = outputPath
+                            result.success(true)
+                        } catch (e: Exception) {
+                            stopHifzRecorderInternal()
+                            result.error("RECORD_START_FAILED", e.message ?: "Failed to start recording", null)
+                        }
+                    }
+                    "stopRecording" -> {
+                        val path = hifzRecordingPath
+                        stopHifzRecorderInternal()
+                        result.success(path)
+                    }
+                    "getAmplitude" -> {
+                        val amp = try {
+                            hifzRecorder?.maxAmplitude ?: 0
+                        } catch (_: Exception) {
+                            0
+                        }
+                        val normalized = (amp.toDouble() / 32767.0).coerceIn(0.0, 1.0)
+                        result.success(normalized)
+                    }
                     else -> result.notImplemented()
                 }
             }
         }
     }
 
+    private fun stopHifzRecorderInternal() {
+        try {
+            hifzRecorder?.stop()
+        } catch (_: Exception) {
+        }
+        try {
+            hifzRecorder?.release()
+        } catch (_: Exception) {
+        }
+        hifzRecorder = null
+        hifzRecordingPath = null
+    }
+
     override fun onDestroy() {
+        stopHifzRecorderInternal()
         AzanFlipDetector.onAzanStoppedCallback = null
         AzanFlipDetector.stop()
         AzanNativePlayer.stop()

@@ -800,5 +800,134 @@
   "hifzPlanTitleLabel": "Plan Title",
   "hifzCreatePlanAction": "Create Plan",
   "hifzStartQuickLoopAction": "Start Quick Loop",
-  "hifzNoCachedSurahs": "No downloaded surahs yet"
+  "hifzNoCachedSurahs": "No downloaded surahs yet",
+  "hifzSearchSurahHint": "Search surah by name or number...",
+  "hifzFilterAll": "All (114)",
+  "hifzFilterInProgress": "In Progress",
+  "hifzFilterCompleted": "Completed",
+  "hifzFilterFeatured": "Featured",
+  "hifzFilterJuzAmma": "Juz Amma",
+  "hifzFilterJuzTabarak": "Juz Tabarak",
+  "hifzActiveJourneyBadge": "Active Journey",
+  "hifzContinueMemorizing": "Continue",
+  "hifzStartSurahAction": "Start Memorizing Surah",
+  "hifzContinueDayAction": "Continue Day {day}",
+  "@hifzContinueDayAction": {
+    "placeholders": { "day": { "type": "int" } }
+  },
+  "hifzListenFullSurah": "Listen to Full Surah",
+  "hifzStopFullSurah": "Stop Full Recitation",
+  "hifzReciterPrefix": "Reciter: {name}",
+  "@hifzReciterPrefix": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "hifzPlanProgressLabel": "Plan Progress",
+  "hifzRetentionLabel": "Retention {percent}%",
+  "@hifzRetentionLabel": {
+    "placeholders": { "percent": { "type": "int" } }
+  },
+  "hifzCompletedDaysLabel": "Completed Days",
+  "hifzPlanDurationLabel": "Plan Duration",
+  "hifzStationsLabel": "Stations",
+  "hifzDaysUnit": "{count} days",
+  "@hifzDaysUnit": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "hifzStationsAndDays": "{stations} stations • {days} days",
+  "@hifzStationsAndDays": {
+    "placeholders": {
+      "stations": { "type": "int" },
+      "days": { "type": "int" }
+    }
+  },
+  "hifzSurahPlanSubtitle": "Complete roadmap in {days} days",
+  "@hifzSurahPlanSubtitle": {
+    "placeholders": { "days": { "type": "int" } }
+  },
+  "hifzTodayReviewTitle": "Today's Review",
+  "hifzNoDueReviewsToday": "No reviews due today 🎉",
+  "hifzReviewCompletedAction": "Reviewed",
+  "hifzStationHeaderTitle": "Station {index}: {title}",
+  "@hifzStationHeaderTitle": {
+    "placeholders": {
+      "index": { "type": "int" },
+      "title": { "type": "String" }
+    }
+  },
+  "hifzStationSubtitle": "Ayahs {start}–{end} • Days {dayStart}–{dayEnd}",
+  "@hifzStationSubtitle": {
+    "placeholders": {
+      "start": { "type": "int" },
+      "end": { "type": "int" },
+      "dayStart": { "type": "int" },
+      "dayEnd": { "type": "int" }
+    }
+  },
+  "hifzStationDaysProgress": "{done}/{total} days",
+  "@hifzStationDaysProgress": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "hifzTabAyahs": "Ayahs",
+  "hifzTabMushaf": "Mushaf",
+  "hifzTabDays": "Days",
+  "hifzDayTitle": "Day {day}",
+  "@hifzDayTitle": {
+    "placeholders": { "day": { "type": "int" } }
+  },
+  "hifzDayRangeSummary": "Ayahs {start}–{end} ({count} ayahs)",
+  "@hifzDayRangeSummary": {
+    "placeholders": {
+      "start": { "type": "int" },
+      "end": { "type": "int" },
+      "count": { "type": "int" }
+    }
+  },
+  "hifzMarkStationComplete": "Mark Entire Station Complete",
+  "hifzUnmarkStationComplete": "Unmark Entire Station",
+  "hifzTafsirButton": "Tafsir",
+  "hifzTafsirUnavailable": "Tafsir is not available for this ayah yet.",
+  "hifzMyRecordingsTitle": "My Recordings",
+  "hifzMyRecordingsSubtitle": "Record your recitation from memory, then listen and compare with the reciter.",
+  "hifzStartRecording": "Start Recording",
+  "hifzStopRecording": "Stop Recording",
+  "hifzRecordingInProgress": "Recording...",
+  "hifzNoRecordingsYet": "No recordings for this day yet",
+  "hifzRecordingClipLabel": "Recording {index}",
+  "@hifzRecordingClipLabel": {
+    "placeholders": { "index": { "type": "int" } }
+  },
+  "hifzCompareWithReciter": "Compare with Reciter",
+  "hifzMicPermissionDenied": "Please grant microphone permission to record your recitation.",
+  "hifzSettingsTitle": "Hifz & Reminder Settings",
+  "hifzDailyReminderTitle": "Daily Reminder",
+  "hifzDailyReminderSubtitle": "We remind you every day at your chosen time",
+  "hifzReminderTimeLabel": "Reminder Time",
+  "hifzReminderAnchorLabel": "Reminder Schedule",
+  "hifzAnchorFixed": "Custom Time",
+  "hifzAnchorFajr": "After Fajr",
+  "hifzAnchorMaghrib": "After Maghrib",
+  "hifzAnchorIsha": "After Isha",
+  "hifzReviewAlertTitle": "Spaced Review Alerts",
+  "hifzReviewAlertSubtitle": "Only notify when reviews are due today",
+  "hifzStreakSaverTitle": "Streak Saver",
+  "hifzStreakSaverSubtitle": "Gentle evening reminder if today's wird isn't done",
+  "hifzPaceTitle": "Memorization Pace",
+  "hifzPaceSubtitle": "Adjust daily ayah load while keeping thematic stations",
+  "hifzPaceRelaxed": "Relaxed",
+  "hifzPaceBalanced": "Balanced",
+  "hifzPaceIntensive": "Intensive",
+  "hifzShareProgress": "Share Progress",
+  "hifzAudioStorageTitle": "Offline Audio Storage",
+  "hifzLoopOff": "1×",
+  "hifzLoopThree": "3×",
+  "hifzLoopFive": "5×",
+  "hifzLoopInfinity": "∞",
+  "hifzTapToReveal": "Tap to reveal ayah",
+  "hifzMemorizeSurahHeading": "Memorize Surah {name}",
+  "@hifzMemorizeSurahHeading": {
+    "placeholders": { "name": { "type": "String" } }
+  }
 }

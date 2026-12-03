@@ -6,9 +6,8 @@ import 'package:hojaty/features/quran/data/datasources/quran_local_data_source.d
 import 'package:hojaty/features/quran/data/models/page_data_model.dart';
 import 'package:hojaty/features/quran/presentation/bloc/quran_bloc.dart';
 
-/// Resolves Quranic text, page numbers, and Mushaf bounding boxes for Hifz ayahs
-/// directly from Hojaty's existing `QuranBloc` / `QuranLocalDataSource` without
-/// duplicating the Quran dataset.
+/// Resolves Quranic text, Imla'i text, offline Tafsir, page numbers, and Mushaf
+/// bounding boxes directly from Hojaty's existing `QuranBloc` / `quran_pages.json`.
 class HifzQuranTextResolver {
   final QuranBloc quranBloc;
   final QuranLocalDataSource quranLocalDataSource;
@@ -36,6 +35,19 @@ class HifzQuranTextResolver {
     return _fallbackPages!;
   }
 
+  /// Resolves a list of [HifzAyahContent] for a contiguous surah ayah range.
+  Future<List<HifzAyahContent>> resolveSurahRange({
+    required int surahId,
+    required int startAyah,
+    required int endAyah,
+  }) async {
+    final ids = <int>[
+      for (int a = startAyah; a <= endAyah; a++)
+        GlobalAyahMapper.toGlobalAyahId(surahId, a),
+    ];
+    return resolveAyahs(ids);
+  }
+
   /// Resolves a list of [HifzAyahContent] for all [globalAyahIds].
   Future<List<HifzAyahContent>> resolveAyahs(List<int> globalAyahIds) async {
     if (globalAyahIds.isEmpty) return const [];
@@ -53,6 +65,8 @@ class HifzQuranTextResolver {
       final pageData = pagesMap[pageNumber];
 
       String uthmaniText = '';
+      String emalyText = '';
+      String tafseerText = '';
       int verseIndexOnPage = -1;
       List<List<double>> bounds = const [];
 
@@ -60,6 +74,8 @@ class HifzQuranTextResolver {
         final versesNumbers = pageData.versesNumbers ?? const <int>[];
         final surahsNumber = pageData.surahsNumber ?? const <int>[];
         final versesContent = pageData.versesContent ?? const <String>[];
+        final versesEmaly = pageData.versesContentEmaly ?? const <String>[];
+        final tafseers = pageData.tafseer ?? const <String>[];
         final versesBounds =
             pageData.versesBounds ?? const <List<List<double>>>[];
 
@@ -70,6 +86,12 @@ class HifzQuranTextResolver {
             verseIndexOnPage = i;
             if (i < versesContent.length) {
               uthmaniText = versesContent[i];
+            }
+            if (i < versesEmaly.length) {
+              emalyText = versesEmaly[i];
+            }
+            if (i < tafseers.length) {
+              tafseerText = tafseers[i];
             }
             if (i < versesBounds.length) {
               bounds = versesBounds[i];
@@ -89,6 +111,8 @@ class HifzQuranTextResolver {
           pageNumber: pageNumber,
           verseIndexOnPage: verseIndexOnPage,
           uthmaniText: uthmaniText,
+          emalyText: emalyText,
+          tafseer: tafseerText,
           bounds: bounds,
         ),
       );
@@ -97,4 +121,3 @@ class HifzQuranTextResolver {
     return results;
   }
 }
-

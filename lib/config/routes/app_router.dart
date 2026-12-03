@@ -9,7 +9,9 @@ import 'package:hojaty/features/books/presentation/pages/book_hadiths_page.dart'
 import 'package:hojaty/features/books/presentation/pages/book_reader_page.dart';
 import 'package:hojaty/features/books/presentation/pages/books_page.dart';
 import 'package:hojaty/features/daily_story/presentation/pages/daily_story_preview_page.dart';
-import 'package:hojaty/features/hifz/presentation/screens/hifz_studio_screen.dart';
+import 'package:hojaty/features/hifz/domain/entities/hifz_station_route_args.dart';
+import 'package:hojaty/features/hifz/presentation/screens/hifz_station_screen.dart';
+import 'package:hojaty/features/hifz/presentation/screens/hifz_surah_road_screen.dart';
 import 'package:hojaty/features/hojaty_ai/presentation/pages/hojaty_ai_page.dart';
 import 'package:hojaty/features/homelayout/data/models/athkar_category_model.dart';
 import 'package:hojaty/features/homelayout/data/models/athkar_detail_args.dart';
@@ -27,7 +29,6 @@ import 'package:hojaty/features/homelayout/presentation/pages/istikhara_page.dar
 import 'package:hojaty/features/homelayout/presentation/pages/language_settings_page.dart';
 import 'package:hojaty/features/homelayout/presentation/pages/theme_settings_page.dart';
 import 'package:hojaty/features/homelayout/presentation/pages/location_settings_page.dart';
-import 'package:hojaty/features/homelayout/presentation/pages/notifications_page.dart';
 import 'package:hojaty/features/homelayout/presentation/pages/occasion_detail_page.dart';
 import 'package:hojaty/features/homelayout/presentation/pages/prayer_calculation_settings_page.dart';
 import 'package:hojaty/features/homelayout/presentation/pages/prayer_times_page.dart';
@@ -97,7 +98,8 @@ class AppRoutes {
   static const String adhanSoundsLibrary = '/adhan-sounds-library';
   static const String salawatSettings = '/salawat-settings';
   static const String dailyStory = '/daily-story';
-  static const String hifzStudio = '/hifz-studio';
+  static const String hifzSurahRoad = '/hifz-surah-road';
+  static const String hifzStation = '/hifz-station';
 }
 
 class AppRouter {
@@ -409,9 +411,16 @@ class AppRouter {
           builder: (_) => const DailyStoryPreviewPage(),
           settings: settings,
         );
-      case AppRoutes.hifzStudio:
+      case AppRoutes.hifzSurahRoad:
+        final surahId = (settings.arguments as int?) ?? 2;
         return MaterialPageRoute(
-          builder: (_) => const HifzStudioScreen(),
+          builder: (_) => HifzSurahRoadScreen(surahId: surahId),
+          settings: settings,
+        );
+      case AppRoutes.hifzStation:
+        final args = settings.arguments as HifzStationRouteArgs;
+        return MaterialPageRoute(
+          builder: (_) => HifzStationScreen(args: args),
           settings: settings,
         );
       default:

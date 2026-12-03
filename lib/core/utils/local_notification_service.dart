@@ -421,11 +421,49 @@ class LocalNotificationService {
     }
   }
 
+  /// Schedules a Hifz memorization or review reminder notification (IDs 401..409).
+  static Future<void> scheduleHifzNotification({
+    required int id,
+    required DateTime triggerTime,
+    required String title,
+    required String body,
+    int surahId = 0,
+  }) async {
+    if (!isSupportedPlatform) return;
+    if (!triggerTime.isAfter(DateTime.now())) return;
+    try {
+      if (Platform.isAndroid || Platform.isIOS) {
+        await _notifChannel.invokeMethod('scheduleHifz', {
+          'id': id,
+          'triggerTimeMillis': triggerTime.millisecondsSinceEpoch,
+          'title': title,
+          'body': body,
+          'surahId': surahId,
+        });
+      }
+    } catch (e, st) {
+      log('Error scheduling Hifz notification: $e\n$st');
+    }
+  }
+
+  /// Cancels all Hifz memorization and review notifications.
+  static Future<void> cancelHifzNotifications() async {
+    if (!isSupportedPlatform) return;
+    try {
+      if (Platform.isAndroid || Platform.isIOS) {
+        await _notifChannel.invokeMethod('cancelAllHifz');
+      }
+    } catch (e) {
+      log('Error cancelling Hifz notifications: $e');
+    }
+  }
+
   /// Cancels all notifications across all categories
   static Future<void> cancelAll() async {
     await cancelPrayerNotifications();
     await cancelSalawatNotification();
     await cancelOccasionNotifications();
+    await cancelHifzNotifications();
     await stopAllAudio();
   }
 }

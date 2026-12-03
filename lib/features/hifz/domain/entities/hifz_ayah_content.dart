@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-/// Resolved Quran ayah text, page location, and Mushaf bounding boxes for Hifz Studio.
+/// Resolved Quran ayah text, Imla'i text, offline Tafsir, page location, and Mushaf bounds.
 class HifzAyahContent extends Equatable {
   final int globalAyahId;
   final int surahId;
@@ -10,6 +10,8 @@ class HifzAyahContent extends Equatable {
   final int pageNumber;
   final int verseIndexOnPage;
   final String uthmaniText;
+  final String emalyText;
+  final String tafseer;
   final List<List<double>> bounds;
 
   const HifzAyahContent({
@@ -21,17 +23,22 @@ class HifzAyahContent extends Equatable {
     required this.pageNumber,
     required this.verseIndexOnPage,
     required this.uthmaniText,
+    this.emalyText = '',
+    this.tafseer = '',
     required this.bounds,
   });
 
   static final RegExp _whitespaceRegex = RegExp(r'\s+');
 
+  /// Clean plain-Arabic text for sharing, copying, and previews.
+  String get shareableText => emalyText.isNotEmpty ? emalyText : uthmaniText;
+
   /// Returns the first [count] words of the ayah for First-Word Hint mode.
   String firstWords([int count = 2]) {
-    final trimmed = uthmaniText.trim();
-    if (trimmed.isEmpty) return '';
-    final words = trimmed.split(_whitespaceRegex);
-    if (words.length <= count) return trimmed;
+    final source = shareableText.trim();
+    if (source.isEmpty) return '';
+    final words = source.split(_whitespaceRegex);
+    if (words.length <= count) return source;
     return '${words.take(count).join(' ')} ...';
   }
 
@@ -45,7 +52,8 @@ class HifzAyahContent extends Equatable {
         pageNumber,
         verseIndexOnPage,
         uthmaniText,
+        emalyText,
+        tafseer,
         bounds,
       ];
 }
-

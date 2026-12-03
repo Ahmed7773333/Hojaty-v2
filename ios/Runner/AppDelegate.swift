@@ -15,6 +15,8 @@ import AVFoundation
     private var flipMethodChannel: FlutterMethodChannel?
     private var notificationMethodChannel: FlutterMethodChannel?
     private var hifzPlatformChannel: FlutterMethodChannel?
+    private var hifzAudioRecorder: AVAudioRecorder?
+    private var hifzRecordingPath: String?
     private var channelsConfigured = false
 
     override func application(
@@ -137,6 +139,25 @@ import AVFoundation
                 HojatyNotificationManager.shared.cancelAllOccasions()
                 result(true)
 
+            case "scheduleHifz":
+                let id = args?["id"] as? Int ?? 401
+                let triggerTimeMillis = (args?["triggerTimeMillis"] as? NSNumber)?.int64Value ?? 0
+                let title = args?["title"] as? String ?? ""
+                let body = args?["body"] as? String ?? ""
+                let surahId = args?["surahId"] as? Int ?? 0
+                HojatyNotificationManager.shared.scheduleHifz(
+                    id: id,
+                    triggerTimeMillis: triggerTimeMillis,
+                    title: title,
+                    body: body,
+                    surahId: surahId
+                )
+                result(true)
+
+            case "cancelAllHifz":
+                HojatyNotificationManager.shared.cancelAllHifz()
+                result(true)
+
             case "showTestNotification":
                 let soundId = args?["soundId"] as? String
                 let soundPath = args?["soundPath"] as? String
@@ -248,6 +269,57 @@ import AVFoundation
                     }
                 }
                 result(true)
+            case "requestMicPermission":
+                AVAudioSession.sharedInstance().requestRecordPermission { granted in
+                    DispatchQueue.main.async {
+                        result(granted)
+                    }
+                }
+            case "startRecording":
+                guard let outputPath = args?["outputPath"] as? String, !outputPath.isEmpty else {
+                    result(FlutterError(code: "INVALID_PATH", message: "outputPath is required", details: nil))
+                    return
+                }
+                let url = URL(fileURLWithPath: outputPath)
+                let parent = url.deletingLastPathComponent()
+                try? FileManager.default.createDirectory(at: parent, withIntermediateDirectories: true)
+                do {
+                    let session = AVAudioSession.sharedInstance()
+                    try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
+                    try session.setActive(true)
+                    let settings: [String: Any] = [
+                        AVFormatIDKey: Int(kAudioFormatMPEG4AAC),
+                        AVSampleRateKey: 44100,
+                        AVNumberOfChannelsKey: 1,
+                        AVEncoderAudioQualityKey: AVAudioQuality.high.rawValue
+                    ]
+                    self.hifzAudioRecorder?.stop()
+                    let recorder = try AVAudioRecorder(url: url, settings: settings)
+                    recorder.isMeteringEnabled = true
+                    recorder.prepareToRecord()
+                    let started = recorder.record()
+                    self.hifzAudioRecorder = recorder
+                    self.hifzRecordingPath = outputPath
+                    result(started)
+                } catch {
+                    result(FlutterError(code: "RECORD_START_FAILED", message: error.localizedDescription, details: nil))
+                }
+            case "stopRecording":
+                let path = self.hifzRecordingPath
+                self.hifzAudioRecorder?.stop()
+                self.hifzAudioRecorder = nil
+                self.hifzRecordingPath = nil
+                try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [])
+                result(path)
+            case "getAmplitude":
+                if let recorder = self.hifzAudioRecorder, recorder.isRecording {
+                    recorder.updateMeters()
+                    let db = recorder.averagePower(forChannel: 0)
+                    let normalized = max(0.0, min(1.0, Double((db + 55.0) / 55.0)))
+                    result(normalized)
+                } else {
+                    result(0.0)
+                }
             default:
                 result(FlutterMethodNotImplemented)
             }

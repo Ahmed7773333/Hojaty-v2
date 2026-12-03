@@ -1,18 +1,24 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:hojaty/features/hifz/domain/entities/ayah_mastery.dart';
 import 'package:hojaty/features/hifz/domain/entities/cached_audio_entry.dart';
+import 'package:hojaty/features/hifz/domain/entities/completed_day_entry.dart';
+import 'package:hojaty/features/hifz/domain/entities/day_recording.dart';
+import 'package:hojaty/features/hifz/domain/entities/hifz_pace_mode.dart';
 import 'package:hojaty/features/hifz/domain/entities/hifz_plan.dart';
+import 'package:hojaty/features/hifz/domain/entities/hifz_reminder_settings.dart';
 import 'package:hojaty/features/hifz/domain/entities/hifz_session_config.dart';
 import 'package:hojaty/features/hifz/domain/entities/reciter.dart';
 import 'package:hojaty/features/hifz/domain/entities/surah_cache_summary.dart';
+import 'package:hojaty/features/hifz/domain/usecases/calculate_spaced_review.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
 /// Offline-first SQLite DAO for all Hifz persistence tables (`hifz.db`).
 class HifzLocalDao {
   static const String _dbName = 'hifz.db';
-  static const int _dbVersion = 1;
+  static const int _dbVersion = 2;
 
   Database? _db;
   final StreamController<void> _changesController =
@@ -108,14 +114,474 @@ class HifzLocalDao {
         pref_value TEXT NOT NULL
       )
     ''');
+
+    await _createV2RoadTables(db);
   }
 
   Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
-    // Reserved for future schema migrations.
+    if (oldVersion < 2) {
+      await _createV2RoadTables(db);
+    }
+  }
+
+  Future<void> _createV2RoadTables(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS surah_journeys (
+        surah_id INTEGER PRIMARY KEY,
+        is_active INTEGER NOT NULL DEFAULT 0,
+        started_at INTEGER NOT NULL,
+        last_opened_at INTEGER NOT NULL,
+        completed_at INTEGER
+      )
+    ''');
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS completed_days (
+        surah_id INTEGER NOT NULL,
+        day_number INTEGER NOT NULL,
+        station_index INTEGER NOT NULL,
+        completed_at INTEGER NOT NULL,
+        mastery_box INTEGER NOT NULL DEFAULT 1,
+        last_reviewed_at INTEGER NOT NULL,
+        next_review_at INTEGER NOT NULL,
+        PRIMARY KEY (surah_id, day_number)
+      )
+    ''');
+    await db.execute(
+      'CREATE INDEX IF NOT EXISTS idx_completed_days_next_review ON completed_days (next_review_at)',
+    );
+    await db.execute(
+      'CREATE INDEX IF NOT EXISTS idx_completed_days_surah ON completed_days (surah_id)',
+    );
+
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS day_recordings (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        surah_id INTEGER NOT NULL,
+        day_number INTEGER NOT NULL,
+        file_path TEXT NOT NULL,
+        duration_ms INTEGER NOT NULL,
+        created_at INTEGER NOT NULL
+      )
+    ''');
+    await db.execute(
+      'CREATE INDEX IF NOT EXISTS idx_day_recordings_surah_day ON day_recordings (surah_id, day_number)',
+    );
   }
 
   // ---------------------------------------------------------------------------
-  // Plans
+  // 114-Surah Journeys & Completed Days (v2 Road Model)
+  // ---------------------------------------------------------------------------
+
+  Future<void> setActiveSurahJourney(int surahId) async {
+    final db = await _database;
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    await db.transaction((txn) async {
+      await txn.update('surah_journeys', {'is_active': 0});
+      final existing = await txn.query(
+        'surah_journeys',
+        where: 'surah_id = ?',
+        whereArgs: [surahId],
+        limit: 1,
+      );
+      if (existing.isEmpty) {
+        await txn.insert('surah_journeys', {
+          'surah_id': surahId,
+          'is_active': 1,
+          'started_at': nowMs,
+          'last_opened_at': nowMs,
+        });
+      } else {
+        await txn.update(
+          'surah_journeys',
+          {'is_active': 1, 'last_opened_at': nowMs},
+          where: 'surah_id = ?',
+          whereArgs: [surahId],
+        );
+      }
+    });
+    _notifyChanged();
+  }
+
+  Future<int?> getActiveSurahId() async {
+    final db = await _database;
+    final rows = await db.query(
+      'surah_journeys',
+      columns: ['surah_id'],
+      where: 'is_active = ?',
+      whereArgs: [1],
+      orderBy: 'last_opened_at DESC',
+      limit: 1,
+    );
+    if (rows.isEmpty) return null;
+    return (rows.first['surah_id'] as num).toInt();
+  }
+
+  Future<Map<int, DateTime>> getLastOpenedSurahs() async {
+    final db = await _database;
+    final rows = await db.query(
+      'surah_journeys',
+      columns: ['surah_id', 'last_opened_at'],
+    );
+    return <int, DateTime>{
+      for (final row in rows)
+        (row['surah_id'] as num).toInt(): DateTime.fromMillisecondsSinceEpoch(
+          (row['last_opened_at'] as num).toInt(),
+        ),
+    };
+  }
+
+  CompletedDayEntry _completedDayFromRow(Map<String, Object?> row) {
+    return CompletedDayEntry(
+      surahId: (row['surah_id'] as num).toInt(),
+      dayNumber: (row['day_number'] as num).toInt(),
+      stationIndex: (row['station_index'] as num).toInt(),
+      completedAt: DateTime.fromMillisecondsSinceEpoch(
+        (row['completed_at'] as num).toInt(),
+      ),
+      masteryBox: (row['mastery_box'] as num).toInt(),
+      lastReviewedAt: DateTime.fromMillisecondsSinceEpoch(
+        (row['last_reviewed_at'] as num).toInt(),
+      ),
+      nextReviewAt: DateTime.fromMillisecondsSinceEpoch(
+        (row['next_review_at'] as num).toInt(),
+      ),
+    );
+  }
+
+  Future<List<CompletedDayEntry>> getAllCompletedDays() async {
+    final db = await _database;
+    final rows = await db.query(
+      'completed_days',
+      orderBy: 'surah_id ASC, day_number ASC',
+    );
+    return rows.map(_completedDayFromRow).toList(growable: false);
+  }
+
+  Future<Map<int, CompletedDayEntry>> getCompletedDaysForSurah(
+    int surahId,
+  ) async {
+    final db = await _database;
+    final rows = await db.query(
+      'completed_days',
+      where: 'surah_id = ?',
+      whereArgs: [surahId],
+      orderBy: 'day_number ASC',
+    );
+    return <int, CompletedDayEntry>{
+      for (final row in rows)
+        (row['day_number'] as num).toInt(): _completedDayFromRow(row),
+    };
+  }
+
+  Future<void> markDayCompleted({
+    required int surahId,
+    required int stationIndex,
+    required int dayNumber,
+    required int ayahCount,
+    DateTime? now,
+  }) async {
+    final db = await _database;
+    final timestamp = now ?? DateTime.now();
+    final nowMs = timestamp.millisecondsSinceEpoch;
+    final nextReviewMs = timestamp
+        .add(Duration(days: CalculateSpacedReview.leitnerIntervalDays[0]))
+        .millisecondsSinceEpoch;
+
+    await db.transaction((txn) async {
+      await txn.insert(
+        'completed_days',
+        {
+          'surah_id': surahId,
+          'day_number': dayNumber,
+          'station_index': stationIndex,
+          'completed_at': nowMs,
+          'mastery_box': 1,
+          'last_reviewed_at': nowMs,
+          'next_review_at': nextReviewMs,
+        },
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+      await _touchJourneyInTxn(txn, surahId, nowMs);
+    });
+
+    await logActivity(
+      planId: surahId,
+      dateYmd: formatYmd(timestamp),
+      ayahsMemorizedDelta: ayahCount,
+    );
+  }
+
+  Future<void> unmarkDayCompleted({
+    required int surahId,
+    required int dayNumber,
+  }) async {
+    final db = await _database;
+    await db.delete(
+      'completed_days',
+      where: 'surah_id = ? AND day_number = ?',
+      whereArgs: [surahId, dayNumber],
+    );
+    _notifyChanged();
+  }
+
+  Future<void> markStationCompleted({
+    required int surahId,
+    required int stationIndex,
+    required List<int> dayNumbers,
+    required int totalAyahCount,
+    required bool markComplete,
+    DateTime? now,
+  }) async {
+    if (dayNumbers.isEmpty) return;
+    final db = await _database;
+    final timestamp = now ?? DateTime.now();
+    final nowMs = timestamp.millisecondsSinceEpoch;
+    final nextReviewMs = timestamp
+        .add(Duration(days: CalculateSpacedReview.leitnerIntervalDays[0]))
+        .millisecondsSinceEpoch;
+
+    await db.transaction((txn) async {
+      final batch = txn.batch();
+      if (markComplete) {
+        for (final dayNum in dayNumbers) {
+          batch.insert(
+            'completed_days',
+            {
+              'surah_id': surahId,
+              'day_number': dayNum,
+              'station_index': stationIndex,
+              'completed_at': nowMs,
+              'mastery_box': 1,
+              'last_reviewed_at': nowMs,
+              'next_review_at': nextReviewMs,
+            },
+            conflictAlgorithm: ConflictAlgorithm.ignore,
+          );
+        }
+        await batch.commit(noResult: true);
+        await _touchJourneyInTxn(txn, surahId, nowMs);
+      } else {
+        for (final dayNum in dayNumbers) {
+          batch.delete(
+            'completed_days',
+            where: 'surah_id = ? AND day_number = ?',
+            whereArgs: [surahId, dayNum],
+          );
+        }
+        await batch.commit(noResult: true);
+      }
+    });
+
+    if (markComplete) {
+      await logActivity(
+        planId: surahId,
+        dateYmd: formatYmd(timestamp),
+        ayahsMemorizedDelta: totalAyahCount,
+      );
+    } else {
+      _notifyChanged();
+    }
+  }
+
+  Future<void> recordDayReviewResult({
+    required int surahId,
+    required int dayNumber,
+    required bool recalled,
+    int ayahCount = 5,
+    DateTime? now,
+  }) async {
+    final db = await _database;
+    final timestamp = now ?? DateTime.now();
+    final rows = await db.query(
+      'completed_days',
+      where: 'surah_id = ? AND day_number = ?',
+      whereArgs: [surahId, dayNumber],
+      limit: 1,
+    );
+    if (rows.isEmpty) return;
+
+    final currentBox = ((rows.first['mastery_box'] as num?)?.toInt() ?? 1)
+        .clamp(1, 5);
+    final newBox =
+        recalled ? math.min(5, currentBox + 1) : math.max(1, currentBox - 1);
+    final intervalDays = CalculateSpacedReview.leitnerIntervalDays[newBox - 1];
+    final nextReview = timestamp.add(Duration(days: intervalDays));
+
+    await db.update(
+      'completed_days',
+      {
+        'mastery_box': newBox,
+        'last_reviewed_at': timestamp.millisecondsSinceEpoch,
+        'next_review_at': nextReview.millisecondsSinceEpoch,
+      },
+      where: 'surah_id = ? AND day_number = ?',
+      whereArgs: [surahId, dayNumber],
+    );
+
+    await logActivity(
+      planId: surahId,
+      dateYmd: formatYmd(timestamp),
+      ayahsReviewedDelta: ayahCount,
+    );
+  }
+
+  Future<void> _touchJourneyInTxn(
+    Transaction txn,
+    int surahId,
+    int nowMs,
+  ) async {
+    await txn.update('surah_journeys', {'is_active': 0});
+    final existing = await txn.query(
+      'surah_journeys',
+      where: 'surah_id = ?',
+      whereArgs: [surahId],
+      limit: 1,
+    );
+    if (existing.isEmpty) {
+      await txn.insert('surah_journeys', {
+        'surah_id': surahId,
+        'is_active': 1,
+        'started_at': nowMs,
+        'last_opened_at': nowMs,
+      });
+    } else {
+      await txn.update(
+        'surah_journeys',
+        {'is_active': 1, 'last_opened_at': nowMs},
+        where: 'surah_id = ?',
+        whereArgs: [surahId],
+      );
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Voice Self-Recordings ("تسجيلاتي")
+  // ---------------------------------------------------------------------------
+
+  DayRecording _recordingFromRow(Map<String, Object?> row) {
+    return DayRecording(
+      id: (row['id'] as num).toInt(),
+      surahId: (row['surah_id'] as num).toInt(),
+      dayNumber: (row['day_number'] as num).toInt(),
+      filePath: row['file_path'] as String,
+      durationMs: (row['duration_ms'] as num).toInt(),
+      createdAt: DateTime.fromMillisecondsSinceEpoch(
+        (row['created_at'] as num).toInt(),
+      ),
+    );
+  }
+
+  Future<List<DayRecording>> getRecordingsForDay({
+    required int surahId,
+    required int dayNumber,
+  }) async {
+    final db = await _database;
+    final rows = await db.query(
+      'day_recordings',
+      where: 'surah_id = ? AND day_number = ?',
+      whereArgs: [surahId, dayNumber],
+      orderBy: 'created_at DESC',
+    );
+    return rows.map(_recordingFromRow).toList(growable: false);
+  }
+
+  Future<Map<int, int>> getRecordingCountsForSurah(int surahId) async {
+    final db = await _database;
+    final rows = await db.rawQuery(
+      'SELECT day_number, COUNT(*) AS cnt FROM day_recordings WHERE surah_id = ? GROUP BY day_number',
+      [surahId],
+    );
+    return <int, int>{
+      for (final row in rows)
+        (row['day_number'] as num).toInt(): (row['cnt'] as num).toInt(),
+    };
+  }
+
+  Future<DayRecording> insertRecording(DayRecording recording) async {
+    final db = await _database;
+    final id = await db.insert('day_recordings', {
+      'surah_id': recording.surahId,
+      'day_number': recording.dayNumber,
+      'file_path': recording.filePath,
+      'duration_ms': recording.durationMs,
+      'created_at': recording.createdAt.millisecondsSinceEpoch,
+    });
+    _notifyChanged();
+    return DayRecording(
+      id: id,
+      surahId: recording.surahId,
+      dayNumber: recording.dayNumber,
+      filePath: recording.filePath,
+      durationMs: recording.durationMs,
+      createdAt: recording.createdAt,
+    );
+  }
+
+  Future<void> deleteRecording(int id) async {
+    final db = await _database;
+    await db.delete('day_recordings', where: 'id = ?', whereArgs: [id]);
+    _notifyChanged();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Reminder & Pace Settings
+  // ---------------------------------------------------------------------------
+
+  Future<HifzReminderSettings> loadReminderSettings() async {
+    final db = await _database;
+    final rows = await db.query('hifz_preferences');
+    final map = <String, String>{
+      for (final row in rows)
+        row['pref_key'] as String: row['pref_value'] as String,
+    };
+    const defaults = HifzReminderSettings();
+    return HifzReminderSettings(
+      dailyReminderEnabled: map['reminder_enabled'] != null
+          ? map['reminder_enabled'] == '1'
+          : defaults.dailyReminderEnabled,
+      reminderHour:
+          int.tryParse(map['reminder_hour'] ?? '') ?? defaults.reminderHour,
+      reminderMinute:
+          int.tryParse(map['reminder_minute'] ?? '') ?? defaults.reminderMinute,
+      reminderMode: HifzReminderMode.fromName(map['reminder_mode']),
+      reviewAlertEnabled: map['review_alert_enabled'] != null
+          ? map['review_alert_enabled'] == '1'
+          : defaults.reviewAlertEnabled,
+      streakSaverEnabled: map['streak_saver_enabled'] != null
+          ? map['streak_saver_enabled'] == '1'
+          : defaults.streakSaverEnabled,
+      paceMode: HifzPaceMode.fromName(map['pace_mode']),
+    );
+  }
+
+  Future<void> saveReminderSettings(HifzReminderSettings settings) async {
+    final db = await _database;
+    final pairs = <String, String>{
+      'reminder_enabled': settings.dailyReminderEnabled ? '1' : '0',
+      'reminder_hour': settings.reminderHour.toString(),
+      'reminder_minute': settings.reminderMinute.toString(),
+      'reminder_mode': settings.reminderMode.name,
+      'review_alert_enabled': settings.reviewAlertEnabled ? '1' : '0',
+      'streak_saver_enabled': settings.streakSaverEnabled ? '1' : '0',
+      'pace_mode': settings.paceMode.name,
+    };
+    await db.transaction((txn) async {
+      final batch = txn.batch();
+      for (final entry in pairs.entries) {
+        batch.insert(
+          'hifz_preferences',
+          {'pref_key': entry.key, 'pref_value': entry.value},
+          conflictAlgorithm: ConflictAlgorithm.replace,
+        );
+      }
+      await batch.commit(noResult: true);
+    });
+    _notifyChanged();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Legacy Plans & Mastery (retained for safe v1 compatibility)
   // ---------------------------------------------------------------------------
 
   HifzPlan _planFromRow(Map<String, Object?> row) {
@@ -208,10 +674,6 @@ class HifzLocalDao {
     await db.delete('hifz_plans', where: 'id = ?', whereArgs: [planId]);
     _notifyChanged();
   }
-
-  // ---------------------------------------------------------------------------
-  // Ayah Mastery (Leitner 5-Box)
-  // ---------------------------------------------------------------------------
 
   AyahMastery _masteryFromRow(Map<String, Object?> row) {
     return AyahMastery(
@@ -349,6 +811,18 @@ class HifzLocalDao {
     return '$y-$m-$d';
   }
 
+  Future<bool> hasActivityOnDate(DateTime date) async {
+    final db = await _database;
+    final rows = await db.query(
+      'hifz_activity_logs',
+      columns: ['id'],
+      where: 'date_ymd = ? AND (ayahs_memorized > 0 OR ayahs_reviewed > 0)',
+      whereArgs: [formatYmd(date)],
+      limit: 1,
+    );
+    return rows.isNotEmpty;
+  }
+
   Future<int> getStreakDays({DateTime? asOf}) async {
     final db = await _database;
     final rows = await db.query(
@@ -359,9 +833,7 @@ class HifzLocalDao {
     );
     if (rows.isEmpty) return 0;
 
-    final activeDates = rows
-        .map((r) => r['date_ymd'] as String)
-        .toSet();
+    final activeDates = rows.map((r) => r['date_ymd'] as String).toSet();
 
     final today = asOf ?? DateTime.now();
     final todayDay = DateTime(today.year, today.month, today.day);
@@ -530,7 +1002,7 @@ class HifzLocalDao {
         row['pref_key'] as String: row['pref_value'] as String,
     };
 
-    const defaults = HifzSessionConfig();
+    const defaults = HifzSessionConfig(reciterId: 'maher_128');
     return HifzSessionConfig(
       reciterId: map['reciter_id'] ?? defaults.reciterId,
       audioQuality: map['audio_quality'] == AudioQuality.kbps64.name
@@ -585,6 +1057,7 @@ class HifzLocalDao {
       }
       await batch.commit(noResult: true);
     });
+    _notifyChanged();
   }
 
   Future<void> dispose() async {
@@ -593,4 +1066,3 @@ class HifzLocalDao {
     _db = null;
   }
 }
-

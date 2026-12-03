@@ -1,17 +1,17 @@
 import 'package:dio/dio.dart';
 import 'package:hojaty/core/di/injector.dart';
 import 'package:hojaty/features/hifz/data/datasources/audio_cache_manager.dart';
-import 'package:hojaty/features/hifz/data/datasources/curated_tracks_loader.dart';
 import 'package:hojaty/features/hifz/data/datasources/hifz_local_dao.dart';
 import 'package:hojaty/features/hifz/data/datasources/hifz_quran_text_resolver.dart';
+import 'package:hojaty/features/hifz/data/datasources/hifz_surah_roads_loader.dart';
 import 'package:hojaty/features/hifz/data/repositories/hifz_repository_impl.dart';
 import 'package:hojaty/features/hifz/domain/repositories/hifz_repository.dart';
 import 'package:hojaty/features/hifz/domain/usecases/calculate_spaced_review.dart';
-import 'package:hojaty/features/hifz/domain/usecases/generate_playback_queue.dart';
 import 'package:hojaty/features/hifz/engine/hifz_audio_handler.dart';
-import 'package:hojaty/features/hifz/engine/hifz_session_orchestrator.dart';
+import 'package:hojaty/features/hifz/engine/hifz_notification_scheduler.dart';
+import 'package:hojaty/features/hifz/engine/hifz_recorder_service.dart';
 import 'package:hojaty/features/hifz/presentation/cubits/hifz_hub_cubit.dart';
-import 'package:hojaty/features/hifz/presentation/cubits/hifz_session_cubit.dart';
+import 'package:hojaty/features/hifz/presentation/cubits/hifz_station_cubit.dart';
 import 'package:hojaty/features/quran/data/datasources/quran_local_data_source.dart';
 import 'package:hojaty/features/quran/presentation/bloc/quran_bloc.dart';
 import 'package:hojaty/features/radio/services/radio_audio_player_service.dart';
@@ -19,8 +19,8 @@ import 'package:hojaty/features/radio/services/radio_audio_player_service.dart';
 Future<void> initHifzInjector() async {
   // Data Sources
   injector.registerLazySingleton<HifzLocalDao>(() => HifzLocalDao());
-  injector.registerLazySingleton<CuratedTracksLoader>(
-    () => CuratedTracksLoader(),
+  injector.registerLazySingleton<HifzSurahRoadsLoader>(
+    () => HifzSurahRoadsLoader(),
   );
   injector.registerLazySingleton<HifzQuranTextResolver>(
     () => HifzQuranTextResolver(
@@ -39,29 +39,24 @@ Future<void> initHifzInjector() async {
   injector.registerLazySingleton<HifzRepository>(
     () => HifzRepositoryImpl(
       localDao: injector<HifzLocalDao>(),
-      curatedTracksLoader: injector<CuratedTracksLoader>(),
+      roadsLoader: injector<HifzSurahRoadsLoader>(),
     ),
   );
 
-  // UseCases
-  injector.registerLazySingleton<GeneratePlaybackQueue>(
-    () => const GeneratePlaybackQueue(),
-  );
+  // UseCases & Engines
   injector.registerLazySingleton<CalculateSpacedReview>(
     () => const CalculateSpacedReview(),
   );
-
-  // Audio Engine
+  injector.registerLazySingleton<HifzNotificationScheduler>(
+    () => const HifzNotificationScheduler(),
+  );
   injector.registerLazySingleton<HifzAudioHandler>(
     () => HifzAudioHandler(
       radioPlayerService: injector<RadioAudioPlayerService>(),
     ),
   );
-  injector.registerLazySingleton<HifzSessionOrchestrator>(
-    () => HifzSessionOrchestrator(
-      audioHandler: injector<HifzAudioHandler>(),
-      cacheManager: injector<AudioCacheManager>(),
-    ),
+  injector.registerLazySingleton<HifzRecorderService>(
+    () => HifzRecorderService(),
   );
 
   // Cubits
@@ -69,18 +64,17 @@ Future<void> initHifzInjector() async {
     () => HifzHubCubit(
       repository: injector<HifzRepository>(),
       cacheManager: injector<AudioCacheManager>(),
-      calculateSpacedReview: injector<CalculateSpacedReview>(),
+      notificationScheduler: injector<HifzNotificationScheduler>(),
+      radioPlayerService: injector<RadioAudioPlayerService>(),
     ),
   );
-  injector.registerLazySingleton<HifzSessionCubit>(
-    () => HifzSessionCubit(
+  injector.registerFactory<HifzStationCubit>(
+    () => HifzStationCubit(
       repository: injector<HifzRepository>(),
       textResolver: injector<HifzQuranTextResolver>(),
       cacheManager: injector<AudioCacheManager>(),
-      generatePlaybackQueue: injector<GeneratePlaybackQueue>(),
-      calculateSpacedReview: injector<CalculateSpacedReview>(),
-      orchestrator: injector<HifzSessionOrchestrator>(),
+      audioHandler: injector<HifzAudioHandler>(),
+      recorderService: injector<HifzRecorderService>(),
     ),
   );
 }
-

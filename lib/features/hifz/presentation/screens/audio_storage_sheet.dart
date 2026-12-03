@@ -6,7 +6,6 @@ import 'package:hojaty/features/hifz/data/models/reciter_registry.dart';
 import 'package:hojaty/features/hifz/domain/entities/reciter.dart';
 import 'package:hojaty/features/hifz/presentation/cubits/hifz_hub_cubit.dart';
 import 'package:hojaty/features/hifz/presentation/cubits/hifz_hub_state.dart';
-import 'package:hojaty/features/hifz/presentation/cubits/hifz_session_cubit.dart';
 import 'package:hojaty/features/hifz/presentation/widgets/hifz_storage_surah_tile.dart';
 import 'package:hojaty/features/hifz/presentation/widgets/hifz_surah_picker_dropdown.dart';
 import 'package:hojaty/shared/widgets/custom_elevated_button.dart';
@@ -21,12 +20,12 @@ class AudioStorageSheet extends StatefulWidget {
 
 class _AudioStorageSheetState extends State<AudioStorageSheet> {
   int _selectedSurahId = 67;
-  Reciter _selectedReciter = ReciterRegistry.husaryMuallim;
+  Reciter _selectedReciter = ReciterRegistry.maherAlMuaiqly;
 
   @override
   void initState() {
     super.initState();
-    _selectedReciter = context.read<HifzSessionCubit>().state.reciter;
+    _selectedReciter = context.read<HifzHubCubit>().state.selectedReciter;
   }
 
   @override
@@ -46,7 +45,6 @@ class _AudioStorageSheetState extends State<AudioStorageSheet> {
         child: BlocBuilder<HifzHubCubit, HifzHubState>(
           builder: (context, state) {
             final hubCubit = context.read<HifzHubCubit>();
-            final sessionState = context.watch<HifzSessionCubit>().state;
             final mb =
                 (state.totalCachedBytes / (1024 * 1024)).toStringAsFixed(1);
             final isDownloading = state.downloadingSurahId != null;
@@ -127,7 +125,7 @@ class _AudioStorageSheetState extends State<AudioStorageSheet> {
                     onPressed: () => hubCubit.downloadSurahForOffline(
                       reciter: _selectedReciter,
                       surahId: _selectedSurahId,
-                      quality: sessionState.audioQuality,
+                      quality: state.audioQuality,
                     ),
                   ),
                 16.ver,

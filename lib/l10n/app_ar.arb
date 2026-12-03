@@ -800,5 +800,134 @@
   "hifzPlanTitleLabel": "اسم الخطة",
   "hifzCreatePlanAction": "إنشاء الخطة",
   "hifzStartQuickLoopAction": "بدء التكرار السريع",
-  "hifzNoCachedSurahs": "لا توجد سور محملة بعد"
+  "hifzNoCachedSurahs": "لا توجد سور محملة بعد",
+  "hifzSearchSurahHint": "ابحث عن سورة بالاسم أو الرقم...",
+  "hifzFilterAll": "الكل (١١٤)",
+  "hifzFilterInProgress": "قيد الحفظ",
+  "hifzFilterCompleted": "مكتملة",
+  "hifzFilterFeatured": "سور مختارة",
+  "hifzFilterJuzAmma": "جزء عمّ",
+  "hifzFilterJuzTabarak": "جزء تبارك",
+  "hifzActiveJourneyBadge": "رحلتك الحالية",
+  "hifzContinueMemorizing": "تابع الحفظ",
+  "hifzStartSurahAction": "ابدأ حفظ السورة",
+  "hifzContinueDayAction": "تابع حفظ اليوم {day}",
+  "@hifzContinueDayAction": {
+    "placeholders": { "day": { "type": "int" } }
+  },
+  "hifzListenFullSurah": "استماع للسورة كاملة",
+  "hifzStopFullSurah": "إيقاف التلاوة الكاملة",
+  "hifzReciterPrefix": "القارئ: {name}",
+  "@hifzReciterPrefix": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "hifzPlanProgressLabel": "التقدم في الخطة",
+  "hifzRetentionLabel": "ثبات الحفظ {percent}%",
+  "@hifzRetentionLabel": {
+    "placeholders": { "percent": { "type": "int" } }
+  },
+  "hifzCompletedDaysLabel": "أيام مكتملة",
+  "hifzPlanDurationLabel": "مدة الخطة",
+  "hifzStationsLabel": "محطات",
+  "hifzDaysUnit": "{count} يوماً",
+  "@hifzDaysUnit": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "hifzStationsAndDays": "{stations} محطات • {days} أيام",
+  "@hifzStationsAndDays": {
+    "placeholders": {
+      "stations": { "type": "int" },
+      "days": { "type": "int" }
+    }
+  },
+  "hifzSurahPlanSubtitle": "خطة متكاملة في {days} يوماً",
+  "@hifzSurahPlanSubtitle": {
+    "placeholders": { "days": { "type": "int" } }
+  },
+  "hifzTodayReviewTitle": "مراجعة اليوم",
+  "hifzNoDueReviewsToday": "لا توجد مراجعات مستحقة اليوم 🎉",
+  "hifzReviewCompletedAction": "تمت المراجعة",
+  "hifzStationHeaderTitle": "المحطة {index}: {title}",
+  "@hifzStationHeaderTitle": {
+    "placeholders": {
+      "index": { "type": "int" },
+      "title": { "type": "String" }
+    }
+  },
+  "hifzStationSubtitle": "الآيات {start}–{end} • الأيام {dayStart}–{dayEnd}",
+  "@hifzStationSubtitle": {
+    "placeholders": {
+      "start": { "type": "int" },
+      "end": { "type": "int" },
+      "dayStart": { "type": "int" },
+      "dayEnd": { "type": "int" }
+    }
+  },
+  "hifzStationDaysProgress": "{done}/{total} أيام",
+  "@hifzStationDaysProgress": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "hifzTabAyahs": "الآيات",
+  "hifzTabMushaf": "المصحف",
+  "hifzTabDays": "الأيام",
+  "hifzDayTitle": "اليوم {day}",
+  "@hifzDayTitle": {
+    "placeholders": { "day": { "type": "int" } }
+  },
+  "hifzDayRangeSummary": "الآيات {start}–{end} ({count} آيات)",
+  "@hifzDayRangeSummary": {
+    "placeholders": {
+      "start": { "type": "int" },
+      "end": { "type": "int" },
+      "count": { "type": "int" }
+    }
+  },
+  "hifzMarkStationComplete": "تحديد المحطة كاملة",
+  "hifzUnmarkStationComplete": "إلغاء تحديد المحطة",
+  "hifzTafsirButton": "التفسير",
+  "hifzTafsirUnavailable": "التفسير غير متوفر لهذه الآية حالياً.",
+  "hifzMyRecordingsTitle": "تسجيلاتي",
+  "hifzMyRecordingsSubtitle": "سجّل تلاوتك من حفظك، ثم استمع لنفسك وقارن مع القارئ.",
+  "hifzStartRecording": "ابدأ التسجيل",
+  "hifzStopRecording": "إيقاف التسجيل",
+  "hifzRecordingInProgress": "جارٍ التسجيل...",
+  "hifzNoRecordingsYet": "لا توجد تسجيلات لهذا اليوم بعد",
+  "hifzRecordingClipLabel": "تسجيل {index}",
+  "@hifzRecordingClipLabel": {
+    "placeholders": { "index": { "type": "int" } }
+  },
+  "hifzCompareWithReciter": "قارن مع القارئ",
+  "hifzMicPermissionDenied": "يرجى السماح بإذن الميكروفون لتسجيل تلاوتك.",
+  "hifzSettingsTitle": "إعدادات الحفظ والتذكير",
+  "hifzDailyReminderTitle": "التذكير اليومي",
+  "hifzDailyReminderSubtitle": "ننبهك كل يوم في الوقت الذي تختاره لوردك",
+  "hifzReminderTimeLabel": "وقت التذكير",
+  "hifzReminderAnchorLabel": "موعد التذكير",
+  "hifzAnchorFixed": "وقت محدد",
+  "hifzAnchorFajr": "بعد الفجر",
+  "hifzAnchorMaghrib": "بعد المغرب",
+  "hifzAnchorIsha": "بعد العشاء",
+  "hifzReviewAlertTitle": "تذكير مراجعة التثبيت",
+  "hifzReviewAlertSubtitle": "إشعار فقط عند وجود مراجعات مستحقة اليوم",
+  "hifzStreakSaverTitle": "حماية السلسلة اليومية",
+  "hifzStreakSaverSubtitle": "تذكير مسائي لطيف إذا لم تُتم ورد اليوم",
+  "hifzPaceTitle": "تغيير سرعة المسار",
+  "hifzPaceSubtitle": "تعديل عدد الآيات اليومية مع الحفاظ على المحطات",
+  "hifzPaceRelaxed": "هادئ",
+  "hifzPaceBalanced": "متوازن",
+  "hifzPaceIntensive": "مكثف",
+  "hifzShareProgress": "شارك تقدمك",
+  "hifzAudioStorageTitle": "إدارة التحميلات الصوتية",
+  "hifzLoopOff": "١×",
+  "hifzLoopThree": "٣×",
+  "hifzLoopFive": "٥×",
+  "hifzLoopInfinity": "∞",
+  "hifzTapToReveal": "اضغط لإظهار الآية",
+  "hifzMemorizeSurahHeading": "حفظ سورة {name}",
+  "@hifzMemorizeSurahHeading": {
+    "placeholders": { "name": { "type": "String" } }
+  }
 }

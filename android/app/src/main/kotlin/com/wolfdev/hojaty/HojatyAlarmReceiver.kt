@@ -58,6 +58,16 @@ class HojatyAlarmReceiver : BroadcastReceiver() {
                     body = body
                 )
             }
+            "hifz" -> {
+                val surahId = intent.getIntExtra("surahId", 0)
+                HojatyNotificationHelper.showHifzNotification(
+                    context = context,
+                    id = if (id != -1) id else 401,
+                    title = title.ifEmpty { "رحلة حفظ القرآن" },
+                    body = body.ifEmpty { "حان وقت وردك اليومي في حفظ القرآن الكريم" },
+                    surahId = surahId
+                )
+            }
             else -> {
                 Log.w(TAG, "Unknown alarm type: $type")
             }

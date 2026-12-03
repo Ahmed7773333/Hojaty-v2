@@ -289,6 +289,42 @@ class HojatyNotificationManager: NSObject, UNUserNotificationCenterDelegate {
         UNUserNotificationCenter.current().add(request)
     }
 
+    // MARK: - Hifz Memorization Reminders
+    func scheduleHifz(
+        id: Int,
+        triggerTimeMillis: Int64,
+        title: String,
+        body: String,
+        surahId: Int
+    ) {
+        let targetDate = Date(timeIntervalSince1970: Double(triggerTimeMillis) / 1000.0)
+        guard targetDate > Date() else { return }
+
+        let content = UNMutableNotificationContent()
+        content.title = title.isEmpty ? "رحلة حفظ القرآن" : title
+        content.body = body.isEmpty ? "حان وقت وردك اليومي في حفظ القرآن الكريم" : body
+        content.sound = .default
+        content.userInfo = [
+            "id": id,
+            "type": "hifz",
+            "surahId": surahId
+        ]
+
+        let components = Calendar.current.dateComponents(
+            [.year, .month, .day, .hour, .minute, .second],
+            from: targetDate
+        )
+        let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
+        let request = UNNotificationRequest(identifier: "hifz_\(id)", content: content, trigger: trigger)
+        UNUserNotificationCenter.current().add(request)
+    }
+
+    func cancelAllHifz() {
+        let ids = (401...409).map { "hifz_\($0)" }
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ids)
+        UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: ids)
+    }
+
     // MARK: - UNUserNotificationCenterDelegate
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,

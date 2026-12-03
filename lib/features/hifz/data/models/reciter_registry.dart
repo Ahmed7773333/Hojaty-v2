@@ -1,9 +1,19 @@
 import 'package:hojaty/features/hifz/domain/entities/reciter.dart';
 import 'package:hojaty/features/hifz/domain/utils/global_ayah_mapper.dart';
 
-/// Registry of memorization reciters with EveryAyah primary and Islamic Network fallback URLs.
+/// Registry of memorization reciters with EveryAyah primary, Islamic Network fallback,
+/// and MP3Quran full-surah stream servers.
 class ReciterRegistry {
   const ReciterRegistry._();
+
+  static const Reciter maherAlMuaiqly = Reciter(
+    id: 'maher_128',
+    nameAr: 'ماهر المعيقلي',
+    nameEn: 'Maher Al-Muaiqly',
+    everyAyahFolder128: 'MaherAlMuaiqly128kbps',
+    everyAyahFolder64: 'Maher_AlMuaiqly_64kbps',
+    islamicNetEdition: 'ar.mahermuaiqly',
+  );
 
   static const Reciter husaryMuallim = Reciter(
     id: 'husary_muallim',
@@ -40,17 +50,37 @@ class ReciterRegistry {
   );
 
   static const List<Reciter> all = <Reciter>[
+    maherAlMuaiqly,
     husaryMuallim,
     husaryMurattal,
     minshawiMurattal,
     alafasy,
   ];
 
+  static const Map<String, String> _fullSurahServers = <String, String>{
+    'maher_128': 'https://server12.mp3quran.net/maher/',
+    'husary_muallim': 'https://server13.mp3quran.net/husr/',
+    'husary_64': 'https://server13.mp3quran.net/husr/',
+    'minshawi_128': 'https://server10.mp3quran.net/minsh/',
+    'alafasy_128': 'https://server8.mp3quran.net/afs/',
+  };
+
   static Reciter byId(String id) {
     for (final reciter in all) {
       if (reciter.id == id) return reciter;
     }
-    return husaryMuallim;
+    return maherAlMuaiqly;
+  }
+
+  static String fullSurahServerUrl(Reciter reciter) {
+    return _fullSurahServers[reciter.id] ??
+        'https://server12.mp3quran.net/maher/';
+  }
+
+  static String fullSurahUrl(Reciter reciter, int surahId) {
+    final server = fullSurahServerUrl(reciter);
+    final sss = GlobalAyahMapper.padThree(surahId);
+    return '$server$sss.mp3';
   }
 
   static String primaryUrl(
@@ -74,4 +104,3 @@ class ReciterRegistry {
     return 'https://cdn.islamic.network/quran/audio/$bitrate/${reciter.islamicNetEdition}/$globalAyahId.mp3';
   }
 }
-

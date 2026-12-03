@@ -184,5 +184,33 @@ object HojatyAlarmScheduler {
             cancelAlarm(context, id * 10 + 2)
         }
     }
+
+    // -------------------------------------------------------------------------
+    // Hifz Memorization Reminders (IDs 401..409)
+    // -------------------------------------------------------------------------
+
+    fun scheduleHifz(
+        context: Context,
+        id: Int,
+        triggerTimeMillis: Long,
+        title: String,
+        body: String,
+        surahId: Int
+    ) {
+        val intent = Intent(context, HojatyAlarmReceiver::class.java).apply {
+            putExtra("id", id)
+            putExtra("type", "hifz")
+            putExtra("title", title)
+            putExtra("body", body)
+            putExtra("surahId", surahId)
+        }
+        setAlarm(context, id, triggerTimeMillis, intent)
+    }
+
+    fun cancelAllHifz(context: Context) {
+        for (id in 401..409) {
+            cancelAlarm(context, id)
+        }
+    }
 }
 

@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -3997,6 +3999,432 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No downloaded surahs yet'**
   String get hifzNoCachedSurahs;
+
+  /// No description provided for @hifzSearchSurahHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search surah by name or number...'**
+  String get hifzSearchSurahHint;
+
+  /// No description provided for @hifzFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All (114)'**
+  String get hifzFilterAll;
+
+  /// No description provided for @hifzFilterInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In Progress'**
+  String get hifzFilterInProgress;
+
+  /// No description provided for @hifzFilterCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get hifzFilterCompleted;
+
+  /// No description provided for @hifzFilterFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured'**
+  String get hifzFilterFeatured;
+
+  /// No description provided for @hifzFilterJuzAmma.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz Amma'**
+  String get hifzFilterJuzAmma;
+
+  /// No description provided for @hifzFilterJuzTabarak.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz Tabarak'**
+  String get hifzFilterJuzTabarak;
+
+  /// No description provided for @hifzActiveJourneyBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Journey'**
+  String get hifzActiveJourneyBadge;
+
+  /// No description provided for @hifzContinueMemorizing.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get hifzContinueMemorizing;
+
+  /// No description provided for @hifzStartSurahAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Memorizing Surah'**
+  String get hifzStartSurahAction;
+
+  /// No description provided for @hifzContinueDayAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue Day {day}'**
+  String hifzContinueDayAction(int day);
+
+  /// No description provided for @hifzListenFullSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to Full Surah'**
+  String get hifzListenFullSurah;
+
+  /// No description provided for @hifzStopFullSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop Full Recitation'**
+  String get hifzStopFullSurah;
+
+  /// No description provided for @hifzReciterPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Reciter: {name}'**
+  String hifzReciterPrefix(String name);
+
+  /// No description provided for @hifzPlanProgressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan Progress'**
+  String get hifzPlanProgressLabel;
+
+  /// No description provided for @hifzRetentionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Retention {percent}%'**
+  String hifzRetentionLabel(int percent);
+
+  /// No description provided for @hifzCompletedDaysLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed Days'**
+  String get hifzCompletedDaysLabel;
+
+  /// No description provided for @hifzPlanDurationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan Duration'**
+  String get hifzPlanDurationLabel;
+
+  /// No description provided for @hifzStationsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stations'**
+  String get hifzStationsLabel;
+
+  /// No description provided for @hifzDaysUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days'**
+  String hifzDaysUnit(int count);
+
+  /// No description provided for @hifzStationsAndDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{stations} stations • {days} days'**
+  String hifzStationsAndDays(int stations, int days);
+
+  /// No description provided for @hifzSurahPlanSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete roadmap in {days} days'**
+  String hifzSurahPlanSubtitle(int days);
+
+  /// No description provided for @hifzTodayReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Review'**
+  String get hifzTodayReviewTitle;
+
+  /// No description provided for @hifzNoDueReviewsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews due today 🎉'**
+  String get hifzNoDueReviewsToday;
+
+  /// No description provided for @hifzReviewCompletedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewed'**
+  String get hifzReviewCompletedAction;
+
+  /// No description provided for @hifzStationHeaderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Station {index}: {title}'**
+  String hifzStationHeaderTitle(int index, String title);
+
+  /// No description provided for @hifzStationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayahs {start}–{end} • Days {dayStart}–{dayEnd}'**
+  String hifzStationSubtitle(int start, int end, int dayStart, int dayEnd);
+
+  /// No description provided for @hifzStationDaysProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}/{total} days'**
+  String hifzStationDaysProgress(int done, int total);
+
+  /// No description provided for @hifzTabAyahs.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayahs'**
+  String get hifzTabAyahs;
+
+  /// No description provided for @hifzTabMushaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Mushaf'**
+  String get hifzTabMushaf;
+
+  /// No description provided for @hifzTabDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get hifzTabDays;
+
+  /// No description provided for @hifzDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String hifzDayTitle(int day);
+
+  /// No description provided for @hifzDayRangeSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayahs {start}–{end} ({count} ayahs)'**
+  String hifzDayRangeSummary(int start, int end, int count);
+
+  /// No description provided for @hifzMarkStationComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark Entire Station Complete'**
+  String get hifzMarkStationComplete;
+
+  /// No description provided for @hifzUnmarkStationComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmark Entire Station'**
+  String get hifzUnmarkStationComplete;
+
+  /// No description provided for @hifzTafsirButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Tafsir'**
+  String get hifzTafsirButton;
+
+  /// No description provided for @hifzTafsirUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Tafsir is not available for this ayah yet.'**
+  String get hifzTafsirUnavailable;
+
+  /// No description provided for @hifzMyRecordingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Recordings'**
+  String get hifzMyRecordingsTitle;
+
+  /// No description provided for @hifzMyRecordingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record your recitation from memory, then listen and compare with the reciter.'**
+  String get hifzMyRecordingsSubtitle;
+
+  /// No description provided for @hifzStartRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Recording'**
+  String get hifzStartRecording;
+
+  /// No description provided for @hifzStopRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop Recording'**
+  String get hifzStopRecording;
+
+  /// No description provided for @hifzRecordingInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording...'**
+  String get hifzRecordingInProgress;
+
+  /// No description provided for @hifzNoRecordingsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No recordings for this day yet'**
+  String get hifzNoRecordingsYet;
+
+  /// No description provided for @hifzRecordingClipLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording {index}'**
+  String hifzRecordingClipLabel(int index);
+
+  /// No description provided for @hifzCompareWithReciter.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with Reciter'**
+  String get hifzCompareWithReciter;
+
+  /// No description provided for @hifzMicPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Please grant microphone permission to record your recitation.'**
+  String get hifzMicPermissionDenied;
+
+  /// No description provided for @hifzSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hifz & Reminder Settings'**
+  String get hifzSettingsTitle;
+
+  /// No description provided for @hifzDailyReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Reminder'**
+  String get hifzDailyReminderTitle;
+
+  /// No description provided for @hifzDailyReminderSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We remind you every day at your chosen time'**
+  String get hifzDailyReminderSubtitle;
+
+  /// No description provided for @hifzReminderTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder Time'**
+  String get hifzReminderTimeLabel;
+
+  /// No description provided for @hifzReminderAnchorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder Schedule'**
+  String get hifzReminderAnchorLabel;
+
+  /// No description provided for @hifzAnchorFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Time'**
+  String get hifzAnchorFixed;
+
+  /// No description provided for @hifzAnchorFajr.
+  ///
+  /// In en, this message translates to:
+  /// **'After Fajr'**
+  String get hifzAnchorFajr;
+
+  /// No description provided for @hifzAnchorMaghrib.
+  ///
+  /// In en, this message translates to:
+  /// **'After Maghrib'**
+  String get hifzAnchorMaghrib;
+
+  /// No description provided for @hifzAnchorIsha.
+  ///
+  /// In en, this message translates to:
+  /// **'After Isha'**
+  String get hifzAnchorIsha;
+
+  /// No description provided for @hifzReviewAlertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spaced Review Alerts'**
+  String get hifzReviewAlertTitle;
+
+  /// No description provided for @hifzReviewAlertSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Only notify when reviews are due today'**
+  String get hifzReviewAlertSubtitle;
+
+  /// No description provided for @hifzStreakSaverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak Saver'**
+  String get hifzStreakSaverTitle;
+
+  /// No description provided for @hifzStreakSaverSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle evening reminder if today\'s wird isn\'t done'**
+  String get hifzStreakSaverSubtitle;
+
+  /// No description provided for @hifzPaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorization Pace'**
+  String get hifzPaceTitle;
+
+  /// No description provided for @hifzPaceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust daily ayah load while keeping thematic stations'**
+  String get hifzPaceSubtitle;
+
+  /// No description provided for @hifzPaceRelaxed.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxed'**
+  String get hifzPaceRelaxed;
+
+  /// No description provided for @hifzPaceBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get hifzPaceBalanced;
+
+  /// No description provided for @hifzPaceIntensive.
+  ///
+  /// In en, this message translates to:
+  /// **'Intensive'**
+  String get hifzPaceIntensive;
+
+  /// No description provided for @hifzShareProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Progress'**
+  String get hifzShareProgress;
+
+  /// No description provided for @hifzAudioStorageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline Audio Storage'**
+  String get hifzAudioStorageTitle;
+
+  /// No description provided for @hifzLoopOff.
+  ///
+  /// In en, this message translates to:
+  /// **'1×'**
+  String get hifzLoopOff;
+
+  /// No description provided for @hifzLoopThree.
+  ///
+  /// In en, this message translates to:
+  /// **'3×'**
+  String get hifzLoopThree;
+
+  /// No description provided for @hifzLoopFive.
+  ///
+  /// In en, this message translates to:
+  /// **'5×'**
+  String get hifzLoopFive;
+
+  /// No description provided for @hifzLoopInfinity.
+  ///
+  /// In en, this message translates to:
+  /// **'∞'**
+  String get hifzLoopInfinity;
+
+  /// No description provided for @hifzMemorizeSurahHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorize Surah {name}'**
+  String hifzMemorizeSurahHeading(String name);
 }
 
 class _AppLocalizationsDelegate

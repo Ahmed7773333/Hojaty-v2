@@ -1,69 +1,80 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hojaty/config/routes/app_router.dart';
 import 'package:hojaty/core/utils/app_colors.dart';
+import 'package:hojaty/core/utils/arabic_text_normalizer.dart';
 import 'package:hojaty/core/utils/extensions/context_extensions.dart';
 import 'package:hojaty/core/utils/screen_util_like.dart';
 import 'package:hojaty/core/widgets/liquid_glass_backdrop.dart';
+import 'package:hojaty/features/hifz/domain/entities/surah_journey_summary.dart';
 import 'package:hojaty/features/hifz/presentation/cubits/hifz_hub_cubit.dart';
 import 'package:hojaty/features/hifz/presentation/cubits/hifz_hub_state.dart';
-import 'package:hojaty/features/hifz/presentation/cubits/hifz_session_cubit.dart';
-import 'package:hojaty/features/hifz/presentation/screens/audio_storage_sheet.dart';
-import 'package:hojaty/features/hifz/presentation/screens/track_setup_sheet.dart';
-import 'package:hojaty/features/hifz/presentation/widgets/hifz_curated_tracks_carousel.dart';
-import 'package:hojaty/features/hifz/presentation/widgets/hifz_empty_plan_card.dart';
-import 'package:hojaty/features/hifz/presentation/widgets/hifz_hero_plan_card.dart';
 import 'package:hojaty/features/hifz/presentation/widgets/hifz_hub_header.dart';
-import 'package:hojaty/features/hifz/presentation/widgets/hifz_quick_loop_banner.dart';
-import 'package:hojaty/features/hifz/presentation/widgets/hifz_review_radar_card.dart';
+import 'package:hojaty/features/hifz/presentation/widgets/hub/hifz_active_journey_banner.dart';
+import 'package:hojaty/features/hifz/presentation/widgets/hub/hifz_surah_directory_tile.dart';
+import 'package:hojaty/features/hifz/presentation/widgets/hub/hifz_surah_filter_bar.dart';
+import 'package:hojaty/features/hifz/presentation/widgets/sheets/hifz_settings_sheet.dart';
+import 'package:hojaty/features/quran/constants/quran_constants.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HifzHubScreen extends StatelessWidget {
   const HifzHubScreen({super.key});
 
-  Future<void> _openStudioForRange(
-    BuildContext context, {
-    required int startGlobalAyah,
-    required int endGlobalAyah,
-    int? planId,
-    bool isReviewSession = false,
-    bool startInTestingMode = false,
-  }) async {
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
-    await context.read<HifzSessionCubit>().startSession(
-          startGlobalAyah: startGlobalAyah,
-          endGlobalAyah: endGlobalAyah,
-          planId: planId,
-          isReviewSession: isReviewSession,
-          startInTestingMode: startInTestingMode,
-          autoPlay: !startInTestingMode,
-          isArabic: isArabic,
-        );
+  List<SurahJourneySummary> _applyFilters(HifzHubState state) {
+    final normalizedQuery =
+        ArabicTextNormalizer.normalize(state.searchQuery.trim().toLowerCase());
+
+    return state.surahs.where((summary) {
+      switch (state.filter) {
+        case HifzSurahFilter.all:
+          break;
+        case HifzSurahFilter.inProgress:
+          if (!summary.isStarted || summary.isCompleted) return false;
+          break;
+        case HifzSurahFilter.completed:
+          if (!summary.isCompleted) return false;
+          break;
+        case HifzSurahFilter.featured:
+          if (!HifzHubState.featuredSurahIds.contains(summary.surahId)) {
+            return false;
+          }
+          break;
+        case HifzSurahFilter.juzAmma:
+          if (summary.surahId < 78) return false;
+          break;
+        case HifzSurahFilter.juzTabarak:
+          if (summary.surahId < 67 || summary.surahId > 77) return false;
+          break;
+      }
+
+      if (normalizedQuery.isEmpty) return true;
+      final info = QuranConstants.surahMap[summary.surahId];
+      if (info == null) return false;
+      final ar = ArabicTextNormalizer.normalize(info.name.toLowerCase());
+      final en = info.englishName.toLowerCase();
+      return ar.contains(normalizedQuery) ||
+          en.contains(normalizedQuery) ||
+          summary.surahId.toString() == normalizedQuery;
+    }).toList(growable: false);
+  }
+
+  Future<void> _openSurahRoad(BuildContext context, int surahId) async {
+    await context.read<HifzHubCubit>().openSurahJourney(surahId);
     if (!context.mounted) return;
-    await context.pushNamed(AppRoutes.hifzStudio);
+    await context.pushNamed(AppRoutes.hifzSurahRoad, extra: surahId);
   }
 
-  void _openTrackSetup(BuildContext context, {required bool isQuickLoop}) {
+  void _openSettingsSheet(BuildContext context) {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       backgroundColor: AppColors.transparent,
-      builder: (_) => TrackSetupSheet(isQuickLoop: isQuickLoop),
-    );
-  }
-
-  void _openStorageSheet(BuildContext context) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: AppColors.transparent,
-      builder: (_) => const AudioStorageSheet(),
+      builder: (_) => const HifzSettingsSheet(),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final isDark = context.isDark;
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
 
     return Scaffold(
       backgroundColor:
@@ -73,93 +84,72 @@ class HifzHubScreen extends StatelessWidget {
           bottom: false,
           child: BlocBuilder<HifzHubCubit, HifzHubState>(
             builder: (context, state) {
+              final filtered = _applyFilters(state);
+              final active = state.activeSummary;
+              final dueCount = state.allDueReviewsAsOf(DateTime.now()).length;
+
               return CustomScrollView(
                 slivers: [
                   SliverToBoxAdapter(
                     child: HifzHubHeader(
                       streakDays: state.streakDays,
-                      onOpenStorage: () => _openStorageSheet(context),
+                      onOpenStorage: () => _openSettingsSheet(context),
                     ),
                   ),
-                  SliverPadding(
-                    padding: EdgeInsets.fromLTRB(
-                      20.w,
-                      8.h,
-                      20.w,
-                      24.h + MediaQuery.paddingOf(context).bottom,
-                    ),
-                    sliver: SliverList(
-                      delegate: SliverChildListDelegate([
-                        if (state.activePlan != null)
-                          HifzHeroPlanCard(
-                            plan: state.activePlan!,
-                            onStartToday: () => _openStudioForRange(
-                              context,
-                              startGlobalAyah:
-                                  state.activePlan!.todayStartGlobalAyah,
-                              endGlobalAyah:
-                                  state.activePlan!.todayEndGlobalAyah,
-                              planId: state.activePlan!.id,
+                  if (state.status == HifzHubStatus.loading &&
+                      state.surahs.isEmpty)
+                    const SliverFillRemaining(
+                      child: Center(child: CircularProgressIndicator()),
+                    )
+                  else ...[
+                    SliverPadding(
+                      padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 12.h),
+                      sliver: SliverToBoxAdapter(
+                        child: Column(
+                          children: [
+                            if (active != null) ...[
+                              HifzActiveJourneyBanner(
+                                summary: active,
+                                globalDueReviewsCount: dueCount,
+                                onOpenSurahRoad: () =>
+                                    _openSurahRoad(context, active.surahId),
+                              ),
+                              18.ver,
+                            ],
+                            HifzSurahFilterBar(
+                              searchQuery: state.searchQuery,
+                              selectedFilter: state.filter,
+                              onSearchChanged: context
+                                  .read<HifzHubCubit>()
+                                  .setSearchQuery,
+                              onFilterChanged:
+                                  context.read<HifzHubCubit>().setFilter,
                             ),
-                            onTestMemorization: () => _openStudioForRange(
-                              context,
-                              startGlobalAyah:
-                                  state.activePlan!.todayStartGlobalAyah,
-                              endGlobalAyah:
-                                  state.activePlan!.todayEndGlobalAyah,
-                              planId: state.activePlan!.id,
-                              startInTestingMode: true,
-                            ),
-                          )
-                        else
-                          HifzEmptyPlanCard(
-                            onCreateCustomPlan: () =>
-                                _openTrackSetup(context, isQuickLoop: false),
-                          ),
-                        if (state.dueReviews.isNotEmpty) ...[
-                          16.ver,
-                          HifzReviewRadarCard(
-                            dueCount: state.dueReviews.length,
-                            estimatedMinutes: state.dueEstimatedMinutes,
-                            surahNames: isArabic
-                                ? state.dueSurahNamesAr
-                                : state.dueSurahNamesEn,
-                            onReviewNow: () {
-                              final firstDue = state.dueReviews.first;
-                              final lastDue = state.dueReviews
-                                  .take(10)
-                                  .last;
-                              _openStudioForRange(
-                                context,
-                                startGlobalAyah: firstDue.globalAyahId,
-                                endGlobalAyah:
-                                    lastDue.globalAyahId >= firstDue.globalAyahId
-                                        ? lastDue.globalAyahId
-                                        : firstDue.globalAyahId,
-                                isReviewSession: true,
-                                startInTestingMode: true,
-                              );
-                            },
-                          ),
-                        ],
-                        20.ver,
-                        HifzCuratedTracksCarousel(
-                          tracks: state.curatedTracks,
-                          activeTrackKey: state.activePlan?.trackKey,
-                          onSelectTrack: (track) => context
-                              .read<HifzHubCubit>()
-                              .startCuratedTrack(track, isArabic: isArabic),
-                          onCustomPlanTap: () =>
-                              _openTrackSetup(context, isQuickLoop: false),
+                          ],
                         ),
-                        20.ver,
-                        HifzQuickLoopBanner(
-                          onTap: () =>
-                              _openTrackSetup(context, isQuickLoop: true),
-                        ),
-                      ]),
+                      ),
                     ),
-                  ),
+                    SliverPadding(
+                      padding: EdgeInsets.fromLTRB(
+                        20.w,
+                        4.h,
+                        20.w,
+                        28.h + MediaQuery.paddingOf(context).bottom,
+                      ),
+                      sliver: SliverList.separated(
+                        itemCount: filtered.length,
+                        separatorBuilder: (_, _) => 10.ver,
+                        itemBuilder: (context, index) {
+                          final summary = filtered[index];
+                          return HifzSurahDirectoryTile(
+                            summary: summary,
+                            onTap: () =>
+                                _openSurahRoad(context, summary.surahId),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
                 ],
               );
             },
@@ -169,4 +159,3 @@ class HifzHubScreen extends StatelessWidget {
     );
   }
 }
-

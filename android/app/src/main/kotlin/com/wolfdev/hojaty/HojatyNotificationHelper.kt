@@ -21,6 +21,7 @@ object HojatyNotificationHelper {
     const val CHANNEL_SALAWAT = "hojaty_salawat_channel_v7"
     const val CHANNEL_OCCASIONS = "hojaty_occasions_channel_v7"
     const val CHANNEL_GENERAL = "hojaty_general_channel_v7"
+    const val CHANNEL_HIFZ = "hojaty_hifz_channel_v1"
 
     private const val PRIMARY_COLOR = 0xFF1E3A34.toInt()
 
@@ -90,8 +91,20 @@ object HojatyNotificationHelper {
             description = "الأذكار والتنبيهات العامة"
         }
 
+        // 6. Hifz Memorization Channel
+        val hifzChannel = NotificationChannel(
+            CHANNEL_HIFZ,
+            "رحلة حفظ القرآن",
+            NotificationManager.IMPORTANCE_HIGH
+        ).apply {
+            description = "تذكيرات الورد اليومي ومراجعة التثبيت لحفظ القرآن الكريم"
+            lightColor = Color.YELLOW
+            enableLights(true)
+            enableVibration(true)
+        }
+
         notificationManager.createNotificationChannels(
-            listOf(prayersChannel, prePrayerChannel, salawatChannel, occasionsChannel, generalChannel)
+            listOf(prayersChannel, prePrayerChannel, salawatChannel, occasionsChannel, generalChannel, hifzChannel)
         )
         Log.i(TAG, "Notification channels created successfully.")
     }
@@ -320,6 +333,51 @@ object HojatyNotificationHelper {
             NotificationManagerCompat.from(context).notify(id, builder.build())
         } catch (e: SecurityException) {
             Log.e(TAG, "Permission denied for showing notification: ${e.message}")
+        }
+    }
+
+    /**
+     * Displays a Hifz memorization or review reminder notification.
+     */
+    fun showHifzNotification(
+        context: Context,
+        id: Int,
+        title: String,
+        body: String,
+        surahId: Int = 0
+    ) {
+        createNotificationChannels(context)
+
+        val openIntent = context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            putExtra("route", "hifz_surah_road")
+            putExtra("surahId", surahId)
+            putExtra("notificationId", id)
+        }
+        val openPendingIntent = PendingIntent.getActivity(
+            context,
+            id * 10,
+            openIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val builder = NotificationCompat.Builder(context, CHANNEL_HIFZ)
+            .setSmallIcon(getIconResId(context))
+            .setContentTitle(title)
+            .setContentText(body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setColor(PRIMARY_COLOR)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setAutoCancel(true)
+            .setOnlyAlertOnce(true)
+            .setContentIntent(openPendingIntent)
+
+        try {
+            NotificationManagerCompat.from(context).notify(id, builder.build())
+        } catch (e: SecurityException) {
+            Log.e(TAG, "Permission denied for showing Hifz notification: ${e.message}")
         }
     }
 }
