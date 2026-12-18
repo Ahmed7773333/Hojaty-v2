@@ -50,6 +50,20 @@ class HojatyAlarmReceiver : BroadcastReceiver() {
                 // Schedule next hourly reminder
                 HojatyAlarmScheduler.scheduleNextHourlySalawat(context)
             }
+            "ayah_reminder" -> {
+                if (HojatyAlarmScheduler.isAyahReminderEnabled(context)) {
+                    val picked = HojatyAlarmScheduler.pickRandomAyah(context)
+                    if (picked != null) {
+                        HojatyNotificationHelper.showAyahReminderNotification(
+                            context = context,
+                            id = HojatyAlarmScheduler.AYAH_REMINDER_ALARM_ID,
+                            title = picked.first,
+                            body = picked.second
+                        )
+                    }
+                    HojatyAlarmScheduler.scheduleNextAyahReminder(context)
+                }
+            }
             "occasion" -> {
                 HojatyNotificationHelper.showOccasionNotification(
                     context = context,

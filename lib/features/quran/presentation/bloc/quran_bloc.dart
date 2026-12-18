@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:isolate';
 import 'package:flutter/foundation.dart';
 import 'package:hojaty/features/quran/domain/entities/qirat_type.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -25,6 +26,8 @@ class QuranBloc extends Bloc<QuranEvent, QuranState> {
 
   StreamSubscription<AssetPackInfo>? _progressSubscription;
   List<_SearchableVerse>? _searchIndex;
+  Future<List<_SearchableVerse>>? _searchIndexFuture;
+  int _searchRequestId = 0;
 
   QuranBloc({
     required this.getQuranPagesUseCase,
@@ -34,6 +37,7 @@ class QuranBloc extends Bloc<QuranEvent, QuranState> {
     required this.getSelectedQiratUseCase,
     required this.saveSelectedQiratUseCase,
   }) : super(const QuranState()) {
+    on<LoadQuranMetadataEvent>(_onLoadQuranMetadata);
     on<LoadQuranDataEvent>(_onLoadQuranData);
     on<ToggleOverlayEvent>(_onToggleOverlay);
     on<JumpToPageEvent>(_onJumpToPage);
@@ -47,6 +51,27 @@ class QuranBloc extends Bloc<QuranEvent, QuranState> {
     on<AssetDownloadProgressUpdatedEvent>(_onAssetDownloadProgressUpdated);
   }
 
+  Future<void> _onLoadQuranMetadata(
+    LoadQuranMetadataEvent event,
+    Emitter<QuranState> emit,
+  ) async {
+    try {
+      final selectedQirat = await getSelectedQiratUseCase();
+      final allLastPages = await getAllLastPagesUseCase();
+      final lastPage = allLastPages[selectedQirat] ?? 1;
+      emit(
+        state.copyWith(
+          selectedQirat: selectedQirat,
+          qiratLastPages: allLastPages,
+          currentPage: lastPage,
+        ),
+      );
+      add(const CheckQuranAssetStatusEvent());
+    } catch (e) {
+      emit(state.copyWith(errorMessage: e.toString()));
+    }
+  }
+
   Future<void> _onLoadQuranData(
     LoadQuranDataEvent event,
     Emitter<QuranState> emit,
@@ -54,14 +79,22 @@ class QuranBloc extends Bloc<QuranEvent, QuranState> {
     emit(state.copyWith(status: QuranStatus.loading, clearError: true));
     try {
       final pagesList = await getQuranPagesUseCase();
-      final selectedQirat = await getSelectedQiratUseCase();
-      final allLastPages = await getAllLastPagesUseCase();
-      final lastPage = allLastPages[selectedQirat] ?? 1;
+      final hasMetadata = state.qiratLastPages.isNotEmpty;
+      final selectedQirat = hasMetadata
+          ? state.selectedQirat
+          : await getSelectedQiratUseCase();
+      final allLastPages = hasMetadata
+          ? state.qiratLastPages
+          : await getAllLastPagesUseCase();
+      final lastPage = hasMetadata
+          ? state.currentPage
+          : (allLastPages[selectedQirat] ?? 1);
 
       final Map<int, PageDataModel> pagesMap = {
         for (final page in pagesList) page.pageNumber ?? 0: page,
       };
       _searchIndex = null;
+      _searchIndexFuture = null;
 
       emit(
         state.copyWith(
@@ -72,7 +105,9 @@ class QuranBloc extends Bloc<QuranEvent, QuranState> {
           qiratLastPages: allLastPages,
         ),
       );
-      add(const CheckQuranAssetStatusEvent());
+      if (!hasMetadata) {
+        add(const CheckQuranAssetStatusEvent());
+      }
     } catch (e) {
       emit(
         state.copyWith(status: QuranStatus.error, errorMessage: e.toString()),
@@ -110,11 +145,12 @@ class QuranBloc extends Bloc<QuranEvent, QuranState> {
     await saveLastReadPageUseCase(event.pageNumber, qirat: state.selectedQirat);
   }
 
-  void _buildSearchIndexIfNeeded() {
-    if (_searchIndex != null && _searchIndex!.isNotEmpty) return;
+  static List<_SearchableVerse> _buildSearchIndexFromPages(
+    List<PageDataModel> pages,
+  ) {
     final index = <_SearchableVerse>[];
 
-    for (final page in state.quranPages.values) {
+    for (final page in pages) {
       final versesEmaly = page.versesContentEmaly ?? [];
       final versesContent = page.versesContent ?? [];
       final versesNumbers = page.versesNumbers ?? [];
@@ -150,22 +186,50 @@ class QuranBloc extends Bloc<QuranEvent, QuranState> {
       }
     }
 
-    _searchIndex = index;
+    return index;
   }
 
-  void _onSearchQuran(SearchQuranEvent event, Emitter<QuranState> emit) {
+  Future<List<_SearchableVerse>> _ensureSearchIndex() async {
+    final existing = _searchIndex;
+    if (existing != null && existing.isNotEmpty) return existing;
+
+    final pagesSnapshot = state.quranPages.values.toList(growable: false);
+    final pending = _searchIndexFuture ??= Isolate.run(
+      () => _buildSearchIndexFromPages(pagesSnapshot),
+    );
+    try {
+      final built = await pending;
+      if (identical(_searchIndexFuture, pending)) {
+        _searchIndex = built;
+        _searchIndexFuture = null;
+      }
+      return built;
+    } catch (_) {
+      if (identical(_searchIndexFuture, pending)) {
+        _searchIndexFuture = null;
+      }
+      rethrow;
+    }
+  }
+
+  Future<void> _onSearchQuran(
+    SearchQuranEvent event,
+    Emitter<QuranState> emit,
+  ) async {
+    final requestId = ++_searchRequestId;
     final query = event.query.trim();
-    if (query.isEmpty) {
+    if (query.isEmpty || state.quranPages.isEmpty) {
       emit(state.copyWith(searchResults: const []));
       return;
     }
 
-    _buildSearchIndexIfNeeded();
+    final index = await _ensureSearchIndex();
+    if (isClosed || requestId != _searchRequestId) return;
 
     final normalizedQuery = QuranTextHelper.normalizeArabic(query);
     final List<QuranSearchResultModel> results = [];
 
-    for (final item in _searchIndex!) {
+    for (final item in index) {
       if (item.normalizedText.contains(normalizedQuery)) {
         results.add(
           QuranSearchResultModel(

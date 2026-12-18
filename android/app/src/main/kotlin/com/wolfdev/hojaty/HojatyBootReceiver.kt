@@ -20,6 +20,12 @@ class HojatyBootReceiver : BroadcastReceiver() {
             Log.i(TAG, "Re-armed hourly Salawat reminder after boot.")
         }
 
+        // Re-arm 30-min Ayah reminder if enabled
+        if (HojatyAlarmScheduler.isAyahReminderEnabled(context)) {
+            HojatyAlarmScheduler.scheduleNextAyahReminder(context)
+            Log.i(TAG, "Re-armed 30-min Ayah reminder after boot.")
+        }
+
         // Refresh Home Screen Prayer Widget (re-bases Chronometer & re-arms rollover alarm)
         PrayerWidgetProvider.refreshAllWidgets(context)
     }

@@ -36,18 +36,16 @@ class HojatyApp extends StatelessWidget {
               injector<HomelayoutBloc>()..add(const LoadHomelayoutEvent()),
         ),
         BlocProvider(
-          create: (_) => injector<QuranBloc>()..add(const LoadQuranDataEvent()),
+          create: (_) =>
+              injector<QuranBloc>()..add(const LoadQuranMetadataEvent()),
         ),
         BlocProvider(
-          create: (_) => injector<HifzHubCubit>()..load(),
+          create: (_) => injector<HifzHubCubit>(),
         ),
       ],
-      child: ValueListenableBuilder(
-        valueListenable: UserHiveHelper.getBoxListenable(),
-        builder: (context, box, child) {
-          final user = UserHiveHelper.getUser();
-          final locale = user?.language ?? 'ar';
-
+      child: ValueListenableBuilder<String>(
+        valueListenable: UserHiveHelper.localeNotifier,
+        builder: (context, locale, child) {
           return ValueListenableBuilder<AppThemeMode>(
             valueListenable: AppTheme.themeModeNotifier,
             builder: (context, currentMode, _) {

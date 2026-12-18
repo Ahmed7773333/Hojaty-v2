@@ -121,6 +121,19 @@ import AVFoundation
                 HojatyNotificationManager.shared.setSalawatEnabled(enabled)
                 result(true)
 
+            case "scheduleAyahReminder":
+                let enabled = args?["enabled"] as? Bool ?? true
+                let rawAyahs = args?["ayahs"] as? [[String: Any]] ?? []
+                let ayahs: [[String: String]] = rawAyahs.map { item in
+                    [
+                        "id": item["id"] as? String ?? "",
+                        "title": item["title"] as? String ?? "",
+                        "body": item["body"] as? String ?? ""
+                    ]
+                }
+                HojatyNotificationManager.shared.setAyahReminderEnabled(enabled, ayahs: ayahs)
+                result(true)
+
             case "scheduleOccasion":
                 let id = args?["id"] as? Int ?? 200
                 let triggerTimeMillis = (args?["triggerTimeMillis"] as? NSNumber)?.int64Value ?? 0

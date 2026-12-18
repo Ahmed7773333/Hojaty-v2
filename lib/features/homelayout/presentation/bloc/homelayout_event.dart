@@ -281,6 +281,15 @@ class ToggleSalawatReminderEvent extends HomelayoutEvent {
   List<Object?> get props => [enabled];
 }
 
+class ToggleAyahReminderEvent extends HomelayoutEvent {
+  final bool enabled;
+
+  const ToggleAyahReminderEvent(this.enabled);
+
+  @override
+  List<Object?> get props => [enabled];
+}
+
 class RefreshActiveAdhkarEvent extends HomelayoutEvent {
   const RefreshActiveAdhkarEvent();
 }

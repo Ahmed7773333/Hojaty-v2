@@ -16,8 +16,22 @@ import 'package:hojaty/features/hifz/presentation/widgets/sheets/hifz_settings_s
 import 'package:hojaty/features/quran/constants/quran_constants.dart';
 import 'package:material_ui/material_ui.dart';
 
-class HifzHubScreen extends StatelessWidget {
+class HifzHubScreen extends StatefulWidget {
   const HifzHubScreen({super.key});
+
+  @override
+  State<HifzHubScreen> createState() => _HifzHubScreenState();
+}
+
+class _HifzHubScreenState extends State<HifzHubScreen> {
+  @override
+  void initState() {
+    super.initState();
+    final cubit = context.read<HifzHubCubit>();
+    if (cubit.state.status == HifzHubStatus.initial) {
+      cubit.load();
+    }
+  }
 
   List<SurahJourneySummary> _applyFilters(HifzHubState state) {
     final normalizedQuery =

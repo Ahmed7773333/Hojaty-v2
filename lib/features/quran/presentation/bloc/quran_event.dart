@@ -8,6 +8,10 @@ abstract class QuranEvent extends Equatable {
   List<Object?> get props => [];
 }
 
+class LoadQuranMetadataEvent extends QuranEvent {
+  const LoadQuranMetadataEvent();
+}
+
 class LoadQuranDataEvent extends QuranEvent {
   const LoadQuranDataEvent();
 }

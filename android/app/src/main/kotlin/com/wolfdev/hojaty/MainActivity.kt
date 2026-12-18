@@ -352,6 +352,29 @@ class MainActivity : AudioServiceActivity() {
                         HojatyAlarmScheduler.setSalawatEnabled(applicationContext, enabled)
                         result.success(true)
                     }
+                    "scheduleAyahReminder" -> {
+                        val enabled = call.argument<Boolean>("enabled") ?: true
+                        val forceReschedule = call.argument<Boolean>("forceReschedule") ?: false
+                        val rawAyahs = call.argument<List<Map<String, Any?>>>("ayahs")
+                        val ayahsJson = rawAyahs?.let { list ->
+                            val array = org.json.JSONArray()
+                            for (item in list) {
+                                val obj = org.json.JSONObject()
+                                obj.put("id", item["id"]?.toString() ?: "")
+                                obj.put("title", item["title"]?.toString() ?: "")
+                                obj.put("body", item["body"]?.toString() ?: "")
+                                array.put(obj)
+                            }
+                            array.toString()
+                        }
+                        HojatyAlarmScheduler.setAyahReminderEnabled(
+                            context = applicationContext,
+                            enabled = enabled,
+                            ayahsJson = ayahsJson,
+                            forceReschedule = forceReschedule
+                        )
+                        result.success(true)
+                    }
                     "scheduleOccasion" -> {
                         val id = call.argument<Int>("id") ?: 200
                         val triggerTimeMillis = (call.argument<Number>("triggerTimeMillis"))?.toLong() ?: 0L

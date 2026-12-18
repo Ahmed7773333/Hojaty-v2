@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:hojaty/config/routes/app_router.dart';
 import 'package:hojaty/core/constants/app_constants.dart';
 import 'package:hojaty/core/error/exceptions.dart';
@@ -33,37 +34,44 @@ class DioClient implements ApiConsumer {
           final token = await FlutterSecureStorageHelper.getToken();
           if (token != null && token.isNotEmpty) {
             options.headers['Authorization'] = 'Bearer $token';
-            log('🚀 [AUTH] Bearer $token');
-          }
-
-          log('🚀 [REQUEST] [${options.method}] URL: ${options.uri}');
-          if (options.data != null) {
-            if (options.data is Future<FormData> || options.data is FormData) {
-              final formData = await options.data as FormData;
-              final fields = formData.fields
-                  .map((e) => '${e.key}: ${e.value}')
-                  .toList();
-              final files = formData.files
-                  .map((e) => '${e.key}: ${e.value.filename}')
-                  .toList();
-
-              log('📦 [FORM DATA FIELDS]: $fields');
-              log('📂 [FORM DATA FILES]: $files');
-            } else {
-              log('📦 [BODY]: ${options.data}');
+            if (kDebugMode) {
+              log('🚀 [AUTH] Bearer $token');
             }
           }
-          if (options.queryParameters.isNotEmpty) {
-            log('❓ [QUERY PARAMS]: ${options.queryParameters}');
+
+          if (kDebugMode) {
+            log('🚀 [REQUEST] [${options.method}] URL: ${options.uri}');
+            if (options.data != null) {
+              if (options.data is Future<FormData> ||
+                  options.data is FormData) {
+                final formData = await options.data as FormData;
+                final fields = formData.fields
+                    .map((e) => '${e.key}: ${e.value}')
+                    .toList();
+                final files = formData.files
+                    .map((e) => '${e.key}: ${e.value.filename}')
+                    .toList();
+
+                log('📦 [FORM DATA FIELDS]: $fields');
+                log('📂 [FORM DATA FILES]: $files');
+              } else {
+                log('📦 [BODY]: ${options.data}');
+              }
+            }
+            if (options.queryParameters.isNotEmpty) {
+              log('❓ [QUERY PARAMS]: ${options.queryParameters}');
+            }
           }
 
           return handler.next(options);
         },
         onResponse: (response, handler) {
-          log(
-            '✅ [RESPONSE] [${response.statusCode}] FROM: ${response.requestOptions.path}',
-          );
-          log('📄 [DATA]: ${response.data}');
+          if (kDebugMode) {
+            log(
+              '✅ [RESPONSE] [${response.statusCode}] FROM: ${response.requestOptions.path}',
+            );
+            log('📄 [DATA]: ${response.data}');
+          }
 
           // Show global success snackbar if a valid string 'message' is present
           if (response.data is Map && response.data['message'] != null) {
@@ -79,12 +87,14 @@ class DioClient implements ApiConsumer {
           return handler.next(response);
         },
         onError: (DioException e, handler) {
-          log('❌ [ERROR] [${e.response?.statusCode ?? 'NO STATUS'}]');
-          log('🔗 PATH: ${e.requestOptions.path}');
-          log('⚠️ TYPE: ${e.type}');
-          log('💬 MESSAGE: ${e.message}');
-          if (e.response?.data != null) {
-            log('📥 ERROR DATA: ${e.response?.data}');
+          if (kDebugMode) {
+            log('❌ [ERROR] [${e.response?.statusCode ?? 'NO STATUS'}]');
+            log('🔗 PATH: ${e.requestOptions.path}');
+            log('⚠️ TYPE: ${e.type}');
+            log('💬 MESSAGE: ${e.message}');
+            if (e.response?.data != null) {
+              log('📥 ERROR DATA: ${e.response?.data}');
+            }
           }
 
           final context = HojatyApp.navigatorKey.currentContext;
@@ -108,16 +118,20 @@ class DioClient implements ApiConsumer {
           }
 
           if (e.response?.statusCode == 401 || e.response?.statusCode == 403) {
-            log(
-              '🚫 [AUTH] 401 Unauthorized - Consider triggering logout here.',
-            );
+            if (kDebugMode) {
+              log(
+                '🚫 [AUTH] 401 Unauthorized - Consider triggering logout here.',
+              );
+            }
             final context = HojatyApp.navigatorKey.currentContext;
 
             if (context != null) {
               final String location = context.currentRouteName.toString();
 
               if (location != AppRoutes.login) {
-                log('🚀 Redirecting to Login from $location');
+                if (kDebugMode) {
+                  log('🚀 Redirecting to Login from $location');
+                }
                 context.go(AppRoutes.login);
               }
             }

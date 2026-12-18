@@ -929,5 +929,9 @@
   "hifzMemorizeSurahHeading": "Memorize Surah {name}",
   "@hifzMemorizeSurahHeading": {
     "placeholders": { "name": { "type": "String" } }
-  }
+  },
+  "ayahReminderSectionTitle": "Quranic Ayah Reminder",
+  "ayahReminderSwitchLabel": "Random Ayah Every 30 Minutes",
+  "ayahReminderActiveSubtitle": "Active • Sends a random Quranic verse every 30 minutes",
+  "ayahReminderDisabledSubtitle": "Disabled"
 }

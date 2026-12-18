@@ -115,33 +115,41 @@ class _ReaderSurahsPageState extends State<ReaderSurahsPage> {
             onBack: () => context.pop(),
           ),
           Expanded(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ReaderSurahsSearchBarWidget(
-                    controller: _searchController,
-                    onChanged: _onSearchChanged,
-                    onClear: _onSearchCleared,
-                  ),
-                  16.ver,
-                  Text(
-                    '${context.strings.listenToSurah} (${_filteredSurahs.length})',
-                    style: context.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w700,
-                      color: isDark
-                          ? AppColors.darkTextPrimary
-                          : AppColors.lightTextPrimary,
+            child: CustomScrollView(
+              slivers: [
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 12.h),
+                  sliver: SliverToBoxAdapter(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ReaderSurahsSearchBarWidget(
+                          controller: _searchController,
+                          onChanged: _onSearchChanged,
+                          onClear: _onSearchCleared,
+                        ),
+                        16.ver,
+                        Text(
+                          '${context.strings.listenToSurah} (${_filteredSurahs.length})',
+                          style: context.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: isDark
+                                ? AppColors.darkTextPrimary
+                                : AppColors.lightTextPrimary,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  12.ver,
-                  ReaderSurahsListWidget(
+                ),
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
+                  sliver: ReaderSurahsListWidget(
                     surahs: _filteredSurahs,
                     onSurahSelected: _onSurahSelected,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ],

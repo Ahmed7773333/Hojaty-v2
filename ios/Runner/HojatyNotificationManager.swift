@@ -11,12 +11,15 @@ class HojatyNotificationManager: NSObject, UNUserNotificationCenterDelegate {
     static let categorySalawat = "HOJATY_SALAWAT_CATEGORY"
     static let categoryPrePrayer = "HOJATY_PRE_PRAYER_CATEGORY"
     static let categoryOccasion = "HOJATY_OCCASION_CATEGORY"
+    static let categoryAyahReminder = "HOJATY_AYAH_REMINDER_CATEGORY"
 
     static let actionOpenApp = "ACTION_OPEN_APP"
     static let actionStopAzan = "ACTION_STOP_AZAN"
     static let actionDismiss = "ACTION_DISMISS"
 
     private let userDefaultsKeySalawat = "hojaty_salawat_enabled"
+    private let userDefaultsKeyAyahReminder = "hojaty_ayah_reminder_enabled"
+    private let ayahReminderBatchCount = 32
 
     func setupNotificationCategories() {
         let center = UNUserNotificationCenter.current()
@@ -68,11 +71,19 @@ class HojatyNotificationManager: NSObject, UNUserNotificationCenterDelegate {
             options: [.customDismissAction]
         )
 
+        let ayahReminderCategory = UNNotificationCategory(
+            identifier: HojatyNotificationManager.categoryAyahReminder,
+            actions: [openAction, dismissAction],
+            intentIdentifiers: [],
+            options: [.customDismissAction]
+        )
+
         center.setNotificationCategories([
             prayerCategory,
             salawatCategory,
             prePrayerCategory,
-            occasionCategory
+            occasionCategory,
+            ayahReminderCategory
         ])
     }
 
@@ -206,6 +217,56 @@ class HojatyNotificationManager: NSObject, UNUserNotificationCenterDelegate {
         } else {
             UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [identifier])
             UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [identifier])
+        }
+    }
+
+    // MARK: - Periodic Ayah Reminder (every 30 minutes)
+    func setAyahReminderEnabled(_ enabled: Bool, ayahs: [[String: String]]) {
+        UserDefaults.standard.set(enabled, forKey: userDefaultsKeyAyahReminder)
+        let center = UNUserNotificationCenter.current()
+        let identifiers = (0..<ayahReminderBatchCount).map { "ayah_reminder_\($0)" }
+        center.removePendingNotificationRequests(withIdentifiers: identifiers)
+
+        guard enabled, !ayahs.isEmpty else {
+            center.removeDeliveredNotifications(withIdentifiers: identifiers)
+            return
+        }
+
+        var lastId = ""
+        for index in 0..<ayahReminderBatchCount {
+            let candidates: [[String: String]]
+            if ayahs.count > 1 && !lastId.isEmpty {
+                let filtered = ayahs.filter { ($0["id"] ?? "") != lastId }
+                candidates = filtered.isEmpty ? ayahs : filtered
+            } else {
+                candidates = ayahs
+            }
+
+            guard let picked = candidates.randomElement() else { continue }
+            lastId = picked["id"] ?? ""
+
+            let content = UNMutableNotificationContent()
+            content.title = (picked["title"]?.isEmpty == false) ? picked["title"]! : "آية وتدبر"
+            content.body = picked["body"] ?? ""
+            content.categoryIdentifier = HojatyNotificationManager.categoryAyahReminder
+            content.sound = .default
+            content.userInfo = [
+                "id": 778,
+                "type": "ayah_reminder",
+                "route": "dailyStory"
+            ]
+
+            // 30-minute intervals: 1800s, 3600s, 5400s, ...
+            let trigger = UNTimeIntervalNotificationTrigger(
+                timeInterval: TimeInterval((index + 1) * 1800),
+                repeats: false
+            )
+            let request = UNNotificationRequest(
+                identifier: "ayah_reminder_\(index)",
+                content: content,
+                trigger: trigger
+            )
+            center.add(request)
         }
     }
 
