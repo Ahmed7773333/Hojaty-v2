@@ -6,7 +6,8 @@ import QuickLook
 class ODRAssetDeliveryHandler: NSObject, UIDocumentInteractionControllerDelegate {
     static let shared = ODRAssetDeliveryHandler()
 
-    private var activeRequests: [String: NSBundleResourceRequest] = [:]
+    private var downloadingRequests: [String: NSBundleResourceRequest] = [:]
+    private var accessedRequests: [String: NSBundleResourceRequest] = [:]
     private var progressTimers: [String: Timer] = [:]
     private var methodChannel: FlutterMethodChannel?
     private var documentInteractionController: UIDocumentInteractionController?
@@ -54,7 +55,7 @@ class ODRAssetDeliveryHandler: NSObject, UIDocumentInteractionControllerDelegate
     // MARK: - Status
     private func getAssetPackStatus(packName: String, result: @escaping FlutterResult) {
         // 1. Check if currently downloading
-        if let request = activeRequests[packName] {
+        if let request = downloadingRequests[packName] {
             let total = request.progress.totalUnitCount
             let downloaded = request.progress.completedUnitCount
             result([
@@ -67,7 +68,7 @@ class ODRAssetDeliveryHandler: NSObject, UIDocumentInteractionControllerDelegate
             return
         }
 
-        // 2. Check local fallback or already downloaded path
+        // 2. Check retained ODR request or already resolved local path
         if let existingPath = resolvePackPath(packName: packName) {
             result([
                 "status": "COMPLETED",
@@ -79,20 +80,41 @@ class ODRAssetDeliveryHandler: NSObject, UIDocumentInteractionControllerDelegate
             return
         }
 
-        // 3. Check On-Demand Resources local availability
-        let tags: Set<String> = [packName]
-        let request = NSBundleResourceRequest(tags: tags)
+        // 3. Check On-Demand Resources local availability and retain request if available
+        let request = NSBundleResourceRequest(tags: [packName])
         request.conditionallyBeginAccessingResources { [weak self] (isAvailable) in
             DispatchQueue.main.async {
-                if isAvailable {
-                    let path = self?.resolvePackPath(packName: packName) ?? Bundle.main.bundlePath
+                guard let self = self else {
                     result([
-                        "status": "COMPLETED",
-                        "isDownloaded": true,
-                        "assetsPath": path,
+                        "status": "NOT_INSTALLED",
+                        "isDownloaded": false,
+                        "assetsPath": NSNull(),
                         "bytesDownloaded": 0,
                         "totalBytes": 0
                     ])
+                    return
+                }
+
+                if isAvailable {
+                    self.accessedRequests[packName] = request
+                    let path = self.resolvePackPath(packName: packName)
+                    if let validPath = path {
+                        result([
+                            "status": "COMPLETED",
+                            "isDownloaded": true,
+                            "assetsPath": validPath,
+                            "bytesDownloaded": 0,
+                            "totalBytes": 0
+                        ])
+                    } else {
+                        result([
+                            "status": "NOT_INSTALLED",
+                            "isDownloaded": false,
+                            "assetsPath": NSNull(),
+                            "bytesDownloaded": 0,
+                            "totalBytes": 0
+                        ])
+                    }
                 } else {
                     result([
                         "status": "NOT_INSTALLED",
@@ -108,19 +130,35 @@ class ODRAssetDeliveryHandler: NSObject, UIDocumentInteractionControllerDelegate
 
     // MARK: - Download
     private func startDownload(packName: String, result: @escaping FlutterResult) {
-        if activeRequests[packName] != nil {
+        if downloadingRequests[packName] != nil {
             result(true)
             return
         }
 
-        let tags: Set<String> = [packName]
-        let request = NSBundleResourceRequest(tags: tags)
+        // If already retained & available, emit completion immediately
+        if let existingPath = resolvePackPath(packName: packName) {
+            result(true)
+            DispatchQueue.main.async { [weak self] in
+                self?.methodChannel?.invokeMethod("onDownloadProgress", arguments: [
+                    "packName": packName,
+                    "status": "COMPLETED",
+                    "bytesDownloaded": 0,
+                    "totalBytes": 0,
+                    "assetsPath": existingPath,
+                    "errorCode": NSNull()
+                ])
+            }
+            return
+        }
+
+        let request = NSBundleResourceRequest(tags: [packName])
         request.loadingPriority = NSBundleResourceRequestLoadingPriorityUrgent
-        activeRequests[packName] = request
+        downloadingRequests[packName] = request
 
         // Start progress observation
+        progressTimers[packName]?.invalidate()
         let timer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
-            guard let self = self, let req = self.activeRequests[packName] else { return }
+            guard let self = self, let req = self.downloadingRequests[packName] else { return }
             let completed = req.progress.completedUnitCount
             let total = req.progress.totalUnitCount
 
@@ -141,8 +179,11 @@ class ODRAssetDeliveryHandler: NSObject, UIDocumentInteractionControllerDelegate
                 self.progressTimers[packName]?.invalidate()
                 self.progressTimers.removeValue(forKey: packName)
 
+                // Guard against requests canceled while in flight
+                guard self.downloadingRequests[packName] === request else { return }
+                self.downloadingRequests.removeValue(forKey: packName)
+
                 if let error = error as NSError? {
-                    self.activeRequests.removeValue(forKey: packName)
                     self.methodChannel?.invokeMethod("onDownloadProgress", arguments: [
                         "packName": packName,
                         "status": "FAILED",
@@ -152,15 +193,27 @@ class ODRAssetDeliveryHandler: NSObject, UIDocumentInteractionControllerDelegate
                         "errorCode": error.code
                     ])
                 } else {
-                    let finalPath = self.resolvePackPath(packName: packName) ?? Bundle.main.bundlePath
-                    self.methodChannel?.invokeMethod("onDownloadProgress", arguments: [
-                        "packName": packName,
-                        "status": "COMPLETED",
-                        "bytesDownloaded": request.progress.totalUnitCount,
-                        "totalBytes": request.progress.totalUnitCount,
-                        "assetsPath": finalPath,
-                        "errorCode": NSNull()
-                    ])
+                    self.accessedRequests[packName] = request
+                    let finalPath = self.resolvePackPath(packName: packName)
+                    if let validPath = finalPath {
+                        self.methodChannel?.invokeMethod("onDownloadProgress", arguments: [
+                            "packName": packName,
+                            "status": "COMPLETED",
+                            "bytesDownloaded": request.progress.totalUnitCount,
+                            "totalBytes": request.progress.totalUnitCount,
+                            "assetsPath": validPath,
+                            "errorCode": NSNull()
+                        ])
+                    } else {
+                        self.methodChannel?.invokeMethod("onDownloadProgress", arguments: [
+                            "packName": packName,
+                            "status": "FAILED",
+                            "bytesDownloaded": 0,
+                            "totalBytes": 0,
+                            "assetsPath": NSNull(),
+                            "errorCode": -1
+                        ])
+                    }
                 }
             }
         }
@@ -173,9 +226,8 @@ class ODRAssetDeliveryHandler: NSObject, UIDocumentInteractionControllerDelegate
         progressTimers[packName]?.invalidate()
         progressTimers.removeValue(forKey: packName)
 
-        if let request = activeRequests[packName] {
+        if let request = downloadingRequests.removeValue(forKey: packName) {
             request.progress.cancel()
-            activeRequests.removeValue(forKey: packName)
         }
 
         methodChannel?.invokeMethod("onDownloadProgress", arguments: [
@@ -192,9 +244,15 @@ class ODRAssetDeliveryHandler: NSObject, UIDocumentInteractionControllerDelegate
 
     // MARK: - Remove
     private func removeAssetPack(packName: String, result: @escaping FlutterResult) {
-        if let request = activeRequests[packName] {
-            request.endAccessingResources()
-            activeRequests.removeValue(forKey: packName)
+        progressTimers[packName]?.invalidate()
+        progressTimers.removeValue(forKey: packName)
+
+        if let downloading = downloadingRequests.removeValue(forKey: packName) {
+            downloading.progress.cancel()
+        }
+
+        if let accessed = accessedRequests.removeValue(forKey: packName) {
+            accessed.endAccessingResources()
         }
 
         // Clean local documents fallback folder if exists
@@ -213,17 +271,17 @@ class ODRAssetDeliveryHandler: NSObject, UIDocumentInteractionControllerDelegate
     private func resolvePackPath(packName: String) -> String? {
         let fileManager = FileManager.default
 
-        // 1. Check inside Bundle.main subfolder
-        if let subBundlePath = Bundle.main.path(forResource: packName, ofType: nil),
-           fileManager.fileExists(atPath: subBundlePath) {
-            return subBundlePath
-        }
-
-        // 2. Check active request bundle
-        if let req = activeRequests[packName],
+        // 1. Check retained accessed ODR request bundle first
+        if let req = accessedRequests[packName],
            let reqPath = req.bundle.path(forResource: packName, ofType: nil),
            fileManager.fileExists(atPath: reqPath) {
             return reqPath
+        }
+
+        // 2. Check inside Bundle.main (e.g. locally embedded resources)
+        if let subBundlePath = Bundle.main.path(forResource: packName, ofType: nil),
+           fileManager.fileExists(atPath: subBundlePath) {
+            return subBundlePath
         }
 
         // 3. Check App Documents / asset_packs / <packName>
@@ -236,7 +294,7 @@ class ODRAssetDeliveryHandler: NSObject, UIDocumentInteractionControllerDelegate
             }
         }
 
-        // 4. Check if files for this pack exist directly in Bundle.main resourcePath
+        // 4. Check if folder exists directly in Bundle.main resourcePath
         if let resourcePath = Bundle.main.resourcePath {
             let directFolder = (resourcePath as NSString).appendingPathComponent(packName)
             if fileManager.fileExists(atPath: directFolder) {
@@ -247,6 +305,18 @@ class ODRAssetDeliveryHandler: NSObject, UIDocumentInteractionControllerDelegate
         return nil
     }
 
+    // MARK: - Active Window Lookup (Scene-safe for iOS 15+)
+    private func activeRootViewController() -> UIViewController? {
+        let activeScene = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first(where: { $0.activationState == .foregroundActive })
+            ?? UIApplication.shared.connectedScenes
+                .compactMap { $0 as? UIWindowScene }
+                .first
+        return activeScene?.windows.first(where: { $0.isKeyWindow })?.rootViewController
+            ?? activeScene?.windows.first?.rootViewController
+    }
+
     // MARK: - Open PDF
     private func openPdf(filePath: String, result: @escaping FlutterResult) {
         let fileUrl = URL(fileURLWithPath: filePath)
@@ -255,7 +325,7 @@ class ODRAssetDeliveryHandler: NSObject, UIDocumentInteractionControllerDelegate
             return
         }
 
-        guard let rootViewController = UIApplication.shared.windows.first(where: { $0.isKeyWindow })?.rootViewController else {
+        guard let rootViewController = activeRootViewController() else {
             result(FlutterError(code: "NO_WINDOW", message: "Could not find root view controller", details: nil))
             return
         }
@@ -268,14 +338,18 @@ class ODRAssetDeliveryHandler: NSObject, UIDocumentInteractionControllerDelegate
 
             if !previewPresented {
                 // Fallback to Open In menu
-                self.documentInteractionController?.presentOptionsMenu(from: rootViewController.view.bounds, in: rootViewController.view, animated: true)
+                self.documentInteractionController?.presentOptionsMenu(
+                    from: rootViewController.view.bounds,
+                    in: rootViewController.view,
+                    animated: true
+                )
             }
             result(true)
         }
     }
 
     func documentInteractionControllerViewControllerForPreview(_ controller: UIDocumentInteractionController) -> UIViewController {
-        return UIApplication.shared.windows.first(where: { $0.isKeyWindow })?.rootViewController ?? UIViewController()
+        return activeRootViewController() ?? UIViewController()
     }
 }
 

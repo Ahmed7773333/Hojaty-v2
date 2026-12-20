@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hojaty/core/utils/app_colors.dart';
+import 'package:hojaty/core/utils/app_share_helper.dart';
 import 'package:hojaty/core/utils/extensions/context_extensions.dart';
 import 'package:hojaty/core/utils/screen_util_like.dart';
 import 'package:hojaty/core/utils/snackbar_helper.dart';
@@ -313,6 +314,8 @@ class HifzRecordingsSheet extends StatelessWidget {
                                     SharePlus.instance.share(
                                       ShareParams(
                                         files: [XFile(rec.filePath)],
+                                        sharePositionOrigin: AppShareHelper
+                                            .sharePositionOriginFor(context),
                                       ),
                                     );
                                   },

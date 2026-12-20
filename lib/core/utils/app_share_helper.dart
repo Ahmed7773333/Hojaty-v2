@@ -23,6 +23,14 @@ class AppShareHelper {
     return androidPlayStoreUrl;
   }
 
+  static Rect? sharePositionOriginFor(BuildContext context) {
+    final box = context.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize || box.size.isEmpty) {
+      return null;
+    }
+    return box.localToGlobal(Offset.zero) & box.size;
+  }
+
   static Future<void> shareApp(BuildContext context) async {
     final strings = context.strings;
     final message =
@@ -37,13 +45,11 @@ $companyWebsiteUrl
 '''
             .trim();
 
-    final box = context.findRenderObject() as RenderBox?;
-    final sharePositionOrigin = box != null
-        ? box.localToGlobal(Offset.zero) & box.size
-        : null;
-
     await SharePlus.instance.share(
-      ShareParams(text: message, sharePositionOrigin: sharePositionOrigin),
+      ShareParams(
+        text: message,
+        sharePositionOrigin: sharePositionOriginFor(context),
+      ),
     );
   }
 }

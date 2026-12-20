@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hojaty/core/di/injector.dart';
 import 'package:hojaty/core/utils/app_colors.dart';
+import 'package:hojaty/core/utils/app_share_helper.dart';
 import 'package:hojaty/core/utils/extensions/context_extensions.dart';
 import 'package:hojaty/core/utils/screen_util_like.dart';
 import 'package:hojaty/core/widgets/liquid_glass_backdrop.dart';
@@ -68,11 +69,12 @@ class _HifzStationBody extends StatelessWidget {
     );
   }
 
-  void _shareAyah(HifzAyahContent ayah, bool isArabic) {
+  void _shareAyah(BuildContext context, HifzAyahContent ayah, bool isArabic) {
     final surahLabel = isArabic ? ayah.surahNameAr : ayah.surahNameEn;
     SharePlus.instance.share(
       ShareParams(
         text: '${ayah.shareableText}\n— سورة $surahLabel (${ayah.ayahNumber})',
+        sharePositionOrigin: AppShareHelper.sharePositionOriginFor(context),
       ),
     );
   }
@@ -165,6 +167,8 @@ class _HifzStationBody extends StatelessWidget {
                         ShareParams(
                           text:
                               '${station.localizedTitle(isArabic)} ($doneInStation/${station.totalDays})',
+                          sharePositionOrigin:
+                              AppShareHelper.sharePositionOriginFor(context),
                         ),
                       );
                     },
@@ -263,7 +267,7 @@ class _HifzStationBody extends StatelessWidget {
                                   onOpenTafsir: () =>
                                       _openTafsir(context, ayah),
                                   onShareAyah: () =>
-                                      _shareAyah(ayah, isArabic),
+                                      _shareAyah(context, ayah, isArabic),
                                 ),
                                 10.ver,
                               ],

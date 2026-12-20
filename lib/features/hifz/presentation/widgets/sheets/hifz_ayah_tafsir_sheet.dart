@@ -1,4 +1,5 @@
 import 'package:hojaty/core/utils/app_colors.dart';
+import 'package:hojaty/core/utils/app_share_helper.dart';
 import 'package:hojaty/core/utils/extensions/context_extensions.dart';
 import 'package:hojaty/core/utils/screen_util_like.dart';
 import 'package:hojaty/features/hifz/domain/entities/hifz_ayah_content.dart';
@@ -73,6 +74,8 @@ class HifzAyahTafsirSheet extends StatelessWidget {
                         ShareParams(
                           text:
                               '${ayah.shareableText}\n\n${context.strings.hifzTafsirButton}:\n$tafsirText',
+                          sharePositionOrigin:
+                              AppShareHelper.sharePositionOriginFor(context),
                         ),
                       );
                     },

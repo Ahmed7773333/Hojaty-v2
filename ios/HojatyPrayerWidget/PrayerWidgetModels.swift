@@ -55,8 +55,8 @@ struct PrayerWidgetEntry: TimelineEntry {
 }
 
 enum PrayerWidgetStorage {
-    static let appGroupId = "group.com.wolfdev.hojaty"
-    static let deepLinkUrl = URL(string: "hojaty://prayer_times")!
+    static let appGroupId = "group.com.saddaq.hojaty"
+    static let deepLinkUrl = URL(string: "hojaty://prayer_times?homeWidget=true")!
 
     private static let keyPrayerKey = "prayer_key"
     private static let keyNameAr = "next_prayer_name_ar"

@@ -261,7 +261,11 @@ import AVFoundation
 
         // 5. Hifz Platform Channel (Wakelock & iCloud Backup Exclusion)
         hifzPlatformChannel = FlutterMethodChannel(name: AppDelegate.channelHifzPlatform, binaryMessenger: messenger)
-        hifzPlatformChannel?.setMethodCallHandler { (call, result) in
+        hifzPlatformChannel?.setMethodCallHandler { [weak self] (call, result) in
+            guard let self = self else {
+                result(FlutterError(code: "DISPOSED", message: "AppDelegate unavailable", details: nil))
+                return
+            }
             let args = call.arguments as? [String: Any]
             switch call.method {
             case "setWakelock":
@@ -283,9 +287,17 @@ import AVFoundation
                 }
                 result(true)
             case "requestMicPermission":
-                AVAudioSession.sharedInstance().requestRecordPermission { granted in
-                    DispatchQueue.main.async {
-                        result(granted)
+                if #available(iOS 17.0, *) {
+                    AVAudioApplication.requestRecordPermission { granted in
+                        DispatchQueue.main.async {
+                            result(granted)
+                        }
+                    }
+                } else {
+                    AVAudioSession.sharedInstance().requestRecordPermission { granted in
+                        DispatchQueue.main.async {
+                            result(granted)
+                        }
                     }
                 }
             case "startRecording":
@@ -315,6 +327,7 @@ import AVFoundation
                     self.hifzRecordingPath = outputPath
                     result(started)
                 } catch {
+                    try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [])
                     result(FlutterError(code: "RECORD_START_FAILED", message: error.localizedDescription, details: nil))
                 }
             case "stopRecording":

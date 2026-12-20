@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hojaty/core/utils/app_colors.dart';
+import 'package:hojaty/core/utils/app_share_helper.dart';
 import 'package:hojaty/core/utils/extensions/context_extensions.dart';
 import 'package:hojaty/core/utils/screen_util_like.dart';
 import 'package:hojaty/features/hifz/domain/entities/hifz_pace_mode.dart';
@@ -303,6 +304,8 @@ class HifzSettingsSheet extends StatelessWidget {
                         ShareParams(
                           text:
                               '${context.strings.hifzPlanProgressLabel}: $pct% 🔥 (${state.streakDays})',
+                          sharePositionOrigin:
+                              AppShareHelper.sharePositionOriginFor(context),
                         ),
                       );
                     },

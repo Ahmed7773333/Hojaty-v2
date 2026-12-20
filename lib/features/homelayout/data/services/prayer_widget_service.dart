@@ -7,7 +7,7 @@ import 'package:home_widget/home_widget.dart';
 import 'package:hojaty/features/homelayout/domain/entities/prayer_widget_data.dart';
 
 class PrayerWidgetService {
-  static const String appGroupId = 'group.com.wolfdev.hojaty';
+  static const String appGroupId = 'group.com.saddaq.hojaty';
   static const String androidQualifiedWidgetName =
       'com.wolfdev.hojaty.PrayerWidgetProvider';
   static const String iosWidgetName = 'HojatyPrayerWidget';
@@ -48,10 +48,7 @@ class PrayerWidgetService {
       );
 
       await Future.wait([
-        HomeWidget.saveWidgetData<String>(
-          keyNextPrayerKey,
-          data.nextPrayerKey,
-        ),
+        HomeWidget.saveWidgetData<String>(keyNextPrayerKey, data.nextPrayerKey),
         HomeWidget.saveWidgetData<String>(
           keyNextPrayerNameAr,
           data.nextPrayerNameAr,
@@ -106,7 +103,8 @@ class PrayerWidgetService {
     if (kIsWeb || !Platform.isAndroid) return false;
     try {
       await _ensureConfigured();
-      final isSupported = await HomeWidget.isRequestPinWidgetSupported() ?? false;
+      final isSupported =
+          await HomeWidget.isRequestPinWidgetSupported() ?? false;
       if (!isSupported) return false;
       await HomeWidget.requestPinWidget(
         qualifiedAndroidName: androidQualifiedWidgetName,

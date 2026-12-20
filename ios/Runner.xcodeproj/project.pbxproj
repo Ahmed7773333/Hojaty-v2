@@ -13,11 +13,59 @@
 		11A000022EC3000000000003 /* makka_azan.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 11A000012EC3000000000003 /* makka_azan.mp3 */; };
 		11A000022EC3000000000004 /* prayer_time_is_close.wav in Resources */ = {isa = PBXBuildFile; fileRef = 11A000012EC3000000000004 /* prayer_time_is_close.wav */; };
 		11A000022EC3000000000005 /* salli_ala_muhammad.wav in Resources */ = {isa = PBXBuildFile; fileRef = 11A000012EC3000000000005 /* salli_ala_muhammad.wav */; };
+		11A000022EC3000000000006 /* short_reminder.wav in Resources */ = {isa = PBXBuildFile; fileRef = 11A000012EC3000000000006 /* short_reminder.wav */; };
 		11B000022EC3000000000001 /* ODRAssetDeliveryHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B000012EC3000000000001 /* ODRAssetDeliveryHandler.swift */; };
 		11B000022EC3000000000002 /* HojatyCompassHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B000012EC3000000000002 /* HojatyCompassHandler.swift */; };
 		11B000022EC3000000000003 /* HojatyAzanPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B000012EC3000000000003 /* HojatyAzanPlayer.swift */; };
 		11B000022EC3000000000004 /* HojatyFlipDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B000012EC3000000000004 /* HojatyFlipDetector.swift */; };
 		11B000022EC3000000000005 /* HojatyNotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B000012EC3000000000005 /* HojatyNotificationManager.swift */; };
+		11C000022EC3000000000001 /* book_abudawud in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000001 /* book_abudawud */; settings = {ASSET_TAGS = (book_abudawud, ); }; };
+		11C000022EC3000000000002 /* book_adab in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000002 /* book_adab */; settings = {ASSET_TAGS = (book_adab, ); }; };
+		11C000022EC3000000000003 /* book_ahmed in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000003 /* book_ahmed */; settings = {ASSET_TAGS = (book_ahmed, ); }; };
+		11C000022EC3000000000004 /* book_bukhari in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000004 /* book_bukhari */; settings = {ASSET_TAGS = (book_bukhari, ); }; };
+		11C000022EC3000000000005 /* book_bulugh in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000005 /* book_bulugh */; settings = {ASSET_TAGS = (book_bulugh, ); }; };
+		11C000022EC3000000000006 /* book_darimi in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000006 /* book_darimi */; settings = {ASSET_TAGS = (book_darimi, ); }; };
+		11C000022EC3000000000007 /* book_duaa in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000007 /* book_duaa */; settings = {ASSET_TAGS = (book_duaa, ); }; };
+		11C000022EC3000000000008 /* book_elbaz_001 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000008 /* book_elbaz_001 */; settings = {ASSET_TAGS = (book_elbaz_001, ); }; };
+		11C000022EC3000000000009 /* book_elbaz_002 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000009 /* book_elbaz_002 */; settings = {ASSET_TAGS = (book_elbaz_002, ); }; };
+		11C000022EC300000000000A /* book_elbaz_003 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC300000000000A /* book_elbaz_003 */; settings = {ASSET_TAGS = (book_elbaz_003, ); }; };
+		11C000022EC300000000000B /* book_elbaz_004 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC300000000000B /* book_elbaz_004 */; settings = {ASSET_TAGS = (book_elbaz_004, ); }; };
+		11C000022EC300000000000C /* book_elbaz_005 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC300000000000C /* book_elbaz_005 */; settings = {ASSET_TAGS = (book_elbaz_005, ); }; };
+		11C000022EC300000000000D /* book_elbaz_006 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC300000000000D /* book_elbaz_006 */; settings = {ASSET_TAGS = (book_elbaz_006, ); }; };
+		11C000022EC300000000000E /* book_elbaz_007 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC300000000000E /* book_elbaz_007 */; settings = {ASSET_TAGS = (book_elbaz_007, ); }; };
+		11C000022EC300000000000F /* book_elbaz_009 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC300000000000F /* book_elbaz_009 */; settings = {ASSET_TAGS = (book_elbaz_009, ); }; };
+		11C000022EC3000000000010 /* book_elbaz_013 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000010 /* book_elbaz_013 */; settings = {ASSET_TAGS = (book_elbaz_013, ); }; };
+		11C000022EC3000000000011 /* book_elbaz_014 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000011 /* book_elbaz_014 */; settings = {ASSET_TAGS = (book_elbaz_014, ); }; };
+		11C000022EC3000000000012 /* book_elbaz_017 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000012 /* book_elbaz_017 */; settings = {ASSET_TAGS = (book_elbaz_017, ); }; };
+		11C000022EC3000000000013 /* book_elbaz_023 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000013 /* book_elbaz_023 */; settings = {ASSET_TAGS = (book_elbaz_023, ); }; };
+		11C000022EC3000000000014 /* book_elbaz_026 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000014 /* book_elbaz_026 */; settings = {ASSET_TAGS = (book_elbaz_026, ); }; };
+		11C000022EC3000000000015 /* book_elbaz_033 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000015 /* book_elbaz_033 */; settings = {ASSET_TAGS = (book_elbaz_033, ); }; };
+		11C000022EC3000000000016 /* book_elbaz_036 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000016 /* book_elbaz_036 */; settings = {ASSET_TAGS = (book_elbaz_036, ); }; };
+		11C000022EC3000000000017 /* book_elbaz_037 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000017 /* book_elbaz_037 */; settings = {ASSET_TAGS = (book_elbaz_037, ); }; };
+		11C000022EC3000000000018 /* book_elbaz_039 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000018 /* book_elbaz_039 */; settings = {ASSET_TAGS = (book_elbaz_039, ); }; };
+		11C000022EC3000000000019 /* book_elbaz_040 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000019 /* book_elbaz_040 */; settings = {ASSET_TAGS = (book_elbaz_040, ); }; };
+		11C000022EC300000000001A /* book_elbaz_041 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC300000000001A /* book_elbaz_041 */; settings = {ASSET_TAGS = (book_elbaz_041, ); }; };
+		11C000022EC300000000001B /* book_elbaz_043 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC300000000001B /* book_elbaz_043 */; settings = {ASSET_TAGS = (book_elbaz_043, ); }; };
+		11C000022EC300000000001C /* book_elbaz_044 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC300000000001C /* book_elbaz_044 */; settings = {ASSET_TAGS = (book_elbaz_044, ); }; };
+		11C000022EC300000000001D /* book_elbaz_046 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC300000000001D /* book_elbaz_046 */; settings = {ASSET_TAGS = (book_elbaz_046, ); }; };
+		11C000022EC300000000001E /* book_elbaz_048 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC300000000001E /* book_elbaz_048 */; settings = {ASSET_TAGS = (book_elbaz_048, ); }; };
+		11C000022EC300000000001F /* book_ibnmajah in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC300000000001F /* book_ibnmajah */; settings = {ASSET_TAGS = (book_ibnmajah, ); }; };
+		11C000022EC3000000000020 /* book_malik in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000020 /* book_malik */; settings = {ASSET_TAGS = (book_malik, ); }; };
+		11C000022EC3000000000021 /* book_mishkat in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000021 /* book_mishkat */; settings = {ASSET_TAGS = (book_mishkat, ); }; };
+		11C000022EC3000000000022 /* book_muslim in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000022 /* book_muslim */; settings = {ASSET_TAGS = (book_muslim, ); }; };
+		11C000022EC3000000000023 /* book_nasai in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000023 /* book_nasai */; settings = {ASSET_TAGS = (book_nasai, ); }; };
+		11C000022EC3000000000024 /* book_nawawi40 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000024 /* book_nawawi40 */; settings = {ASSET_TAGS = (book_nawawi40, ); }; };
+		11C000022EC3000000000025 /* book_qudsi40 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000025 /* book_qudsi40 */; settings = {ASSET_TAGS = (book_qudsi40, ); }; };
+		11C000022EC3000000000026 /* book_riyad in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000026 /* book_riyad */; settings = {ASSET_TAGS = (book_riyad, ); }; };
+		11C000022EC3000000000027 /* book_shahwaliullah40 in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000027 /* book_shahwaliullah40 */; settings = {ASSET_TAGS = (book_shahwaliullah40, ); }; };
+		11C000022EC3000000000028 /* book_shamail in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000028 /* book_shamail */; settings = {ASSET_TAGS = (book_shamail, ); }; };
+		11C000022EC3000000000029 /* book_tirmidhi in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000029 /* book_tirmidhi */; settings = {ASSET_TAGS = (book_tirmidhi, ); }; };
+		11C000022EC300000000002A /* hojaty_rag in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC300000000002A /* hojaty_rag */; settings = {ASSET_TAGS = (hojaty_rag, ); }; };
+		11C000022EC300000000002B /* quran_douri in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC300000000002B /* quran_douri */; settings = {ASSET_TAGS = (quran_douri, ); }; };
+		11C000022EC300000000002C /* quran_hafs in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC300000000002C /* quran_hafs */; settings = {ASSET_TAGS = (quran_hafs, ); }; };
+		11C000022EC300000000002D /* quran_qalon in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC300000000002D /* quran_qalon */; settings = {ASSET_TAGS = (quran_qalon, ); }; };
+		11C000022EC300000000002E /* quran_shubah in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC300000000002E /* quran_shubah */; settings = {ASSET_TAGS = (quran_shubah, ); }; };
+		11C000022EC300000000002F /* quran_warsh in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC300000000002F /* quran_warsh */; settings = {ASSET_TAGS = (quran_warsh, ); }; };
 		122A4F516062DAF02DEE6B23 /* HojatyPrayerWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B7F35C1F45C54DB2F402439 /* HojatyPrayerWidgetView.swift */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		25E5E443FDA28053E9699B42 /* HojatyPrayerWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 13325DF34D93F1556FD4AF96 /* HojatyPrayerWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -87,11 +135,59 @@
 		11A000012EC3000000000003 /* makka_azan.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = makka_azan.mp3; sourceTree = "<group>"; };
 		11A000012EC3000000000004 /* prayer_time_is_close.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = prayer_time_is_close.wav; sourceTree = "<group>"; };
 		11A000012EC3000000000005 /* salli_ala_muhammad.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = salli_ala_muhammad.wav; sourceTree = "<group>"; };
+		11A000012EC3000000000006 /* short_reminder.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = short_reminder.wav; sourceTree = "<group>"; };
 		11B000012EC3000000000001 /* ODRAssetDeliveryHandler.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ODRAssetDeliveryHandler.swift; sourceTree = "<group>"; };
 		11B000012EC3000000000002 /* HojatyCompassHandler.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HojatyCompassHandler.swift; sourceTree = "<group>"; };
 		11B000012EC3000000000003 /* HojatyAzanPlayer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HojatyAzanPlayer.swift; sourceTree = "<group>"; };
 		11B000012EC3000000000004 /* HojatyFlipDetector.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HojatyFlipDetector.swift; sourceTree = "<group>"; };
 		11B000012EC3000000000005 /* HojatyNotificationManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HojatyNotificationManager.swift; sourceTree = "<group>"; };
+		11C000012EC3000000000001 /* book_abudawud */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_abudawud; sourceTree = "<group>"; };
+		11C000012EC3000000000002 /* book_adab */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_adab; sourceTree = "<group>"; };
+		11C000012EC3000000000003 /* book_ahmed */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_ahmed; sourceTree = "<group>"; };
+		11C000012EC3000000000004 /* book_bukhari */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_bukhari; sourceTree = "<group>"; };
+		11C000012EC3000000000005 /* book_bulugh */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_bulugh; sourceTree = "<group>"; };
+		11C000012EC3000000000006 /* book_darimi */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_darimi; sourceTree = "<group>"; };
+		11C000012EC3000000000007 /* book_duaa */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_duaa; sourceTree = "<group>"; };
+		11C000012EC3000000000008 /* book_elbaz_001 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_001; sourceTree = "<group>"; };
+		11C000012EC3000000000009 /* book_elbaz_002 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_002; sourceTree = "<group>"; };
+		11C000012EC300000000000A /* book_elbaz_003 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_003; sourceTree = "<group>"; };
+		11C000012EC300000000000B /* book_elbaz_004 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_004; sourceTree = "<group>"; };
+		11C000012EC300000000000C /* book_elbaz_005 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_005; sourceTree = "<group>"; };
+		11C000012EC300000000000D /* book_elbaz_006 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_006; sourceTree = "<group>"; };
+		11C000012EC300000000000E /* book_elbaz_007 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_007; sourceTree = "<group>"; };
+		11C000012EC300000000000F /* book_elbaz_009 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_009; sourceTree = "<group>"; };
+		11C000012EC3000000000010 /* book_elbaz_013 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_013; sourceTree = "<group>"; };
+		11C000012EC3000000000011 /* book_elbaz_014 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_014; sourceTree = "<group>"; };
+		11C000012EC3000000000012 /* book_elbaz_017 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_017; sourceTree = "<group>"; };
+		11C000012EC3000000000013 /* book_elbaz_023 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_023; sourceTree = "<group>"; };
+		11C000012EC3000000000014 /* book_elbaz_026 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_026; sourceTree = "<group>"; };
+		11C000012EC3000000000015 /* book_elbaz_033 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_033; sourceTree = "<group>"; };
+		11C000012EC3000000000016 /* book_elbaz_036 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_036; sourceTree = "<group>"; };
+		11C000012EC3000000000017 /* book_elbaz_037 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_037; sourceTree = "<group>"; };
+		11C000012EC3000000000018 /* book_elbaz_039 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_039; sourceTree = "<group>"; };
+		11C000012EC3000000000019 /* book_elbaz_040 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_040; sourceTree = "<group>"; };
+		11C000012EC300000000001A /* book_elbaz_041 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_041; sourceTree = "<group>"; };
+		11C000012EC300000000001B /* book_elbaz_043 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_043; sourceTree = "<group>"; };
+		11C000012EC300000000001C /* book_elbaz_044 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_044; sourceTree = "<group>"; };
+		11C000012EC300000000001D /* book_elbaz_046 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_046; sourceTree = "<group>"; };
+		11C000012EC300000000001E /* book_elbaz_048 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_elbaz_048; sourceTree = "<group>"; };
+		11C000012EC300000000001F /* book_ibnmajah */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_ibnmajah; sourceTree = "<group>"; };
+		11C000012EC3000000000020 /* book_malik */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_malik; sourceTree = "<group>"; };
+		11C000012EC3000000000021 /* book_mishkat */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_mishkat; sourceTree = "<group>"; };
+		11C000012EC3000000000022 /* book_muslim */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_muslim; sourceTree = "<group>"; };
+		11C000012EC3000000000023 /* book_nasai */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_nasai; sourceTree = "<group>"; };
+		11C000012EC3000000000024 /* book_nawawi40 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_nawawi40; sourceTree = "<group>"; };
+		11C000012EC3000000000025 /* book_qudsi40 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_qudsi40; sourceTree = "<group>"; };
+		11C000012EC3000000000026 /* book_riyad */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_riyad; sourceTree = "<group>"; };
+		11C000012EC3000000000027 /* book_shahwaliullah40 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_shahwaliullah40; sourceTree = "<group>"; };
+		11C000012EC3000000000028 /* book_shamail */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_shamail; sourceTree = "<group>"; };
+		11C000012EC3000000000029 /* book_tirmidhi */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_tirmidhi; sourceTree = "<group>"; };
+		11C000012EC300000000002A /* hojaty_rag */ = {isa = PBXFileReference; lastKnownFileType = folder; path = hojaty_rag; sourceTree = "<group>"; };
+		11C000012EC300000000002B /* quran_douri */ = {isa = PBXFileReference; lastKnownFileType = folder; path = quran_douri; sourceTree = "<group>"; };
+		11C000012EC300000000002C /* quran_hafs */ = {isa = PBXFileReference; lastKnownFileType = folder; path = quran_hafs; sourceTree = "<group>"; };
+		11C000012EC300000000002D /* quran_qalon */ = {isa = PBXFileReference; lastKnownFileType = folder; path = quran_qalon; sourceTree = "<group>"; };
+		11C000012EC300000000002E /* quran_shubah */ = {isa = PBXFileReference; lastKnownFileType = folder; path = quran_shubah; sourceTree = "<group>"; };
+		11C000012EC300000000002F /* quran_warsh */ = {isa = PBXFileReference; lastKnownFileType = folder; path = quran_warsh; sourceTree = "<group>"; };
 		13325DF34D93F1556FD4AF96 /* HojatyPrayerWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HojatyPrayerWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GeneratedPluginRegistrant.h; sourceTree = "<group>"; };
 		1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratedPluginRegistrant.m; sourceTree = "<group>"; };
@@ -156,6 +252,60 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		11C000002EC3000000000001 /* ODR */ = {
+			isa = PBXGroup;
+			children = (
+				11C000012EC3000000000001 /* book_abudawud */,
+				11C000012EC3000000000002 /* book_adab */,
+				11C000012EC3000000000003 /* book_ahmed */,
+				11C000012EC3000000000004 /* book_bukhari */,
+				11C000012EC3000000000005 /* book_bulugh */,
+				11C000012EC3000000000006 /* book_darimi */,
+				11C000012EC3000000000007 /* book_duaa */,
+				11C000012EC3000000000008 /* book_elbaz_001 */,
+				11C000012EC3000000000009 /* book_elbaz_002 */,
+				11C000012EC300000000000A /* book_elbaz_003 */,
+				11C000012EC300000000000B /* book_elbaz_004 */,
+				11C000012EC300000000000C /* book_elbaz_005 */,
+				11C000012EC300000000000D /* book_elbaz_006 */,
+				11C000012EC300000000000E /* book_elbaz_007 */,
+				11C000012EC300000000000F /* book_elbaz_009 */,
+				11C000012EC3000000000010 /* book_elbaz_013 */,
+				11C000012EC3000000000011 /* book_elbaz_014 */,
+				11C000012EC3000000000012 /* book_elbaz_017 */,
+				11C000012EC3000000000013 /* book_elbaz_023 */,
+				11C000012EC3000000000014 /* book_elbaz_026 */,
+				11C000012EC3000000000015 /* book_elbaz_033 */,
+				11C000012EC3000000000016 /* book_elbaz_036 */,
+				11C000012EC3000000000017 /* book_elbaz_037 */,
+				11C000012EC3000000000018 /* book_elbaz_039 */,
+				11C000012EC3000000000019 /* book_elbaz_040 */,
+				11C000012EC300000000001A /* book_elbaz_041 */,
+				11C000012EC300000000001B /* book_elbaz_043 */,
+				11C000012EC300000000001C /* book_elbaz_044 */,
+				11C000012EC300000000001D /* book_elbaz_046 */,
+				11C000012EC300000000001E /* book_elbaz_048 */,
+				11C000012EC300000000001F /* book_ibnmajah */,
+				11C000012EC3000000000020 /* book_malik */,
+				11C000012EC3000000000021 /* book_mishkat */,
+				11C000012EC3000000000022 /* book_muslim */,
+				11C000012EC3000000000023 /* book_nasai */,
+				11C000012EC3000000000024 /* book_nawawi40 */,
+				11C000012EC3000000000025 /* book_qudsi40 */,
+				11C000012EC3000000000026 /* book_riyad */,
+				11C000012EC3000000000027 /* book_shahwaliullah40 */,
+				11C000012EC3000000000028 /* book_shamail */,
+				11C000012EC3000000000029 /* book_tirmidhi */,
+				11C000012EC300000000002A /* hojaty_rag */,
+				11C000012EC300000000002B /* quran_douri */,
+				11C000012EC300000000002C /* quran_hafs */,
+				11C000012EC300000000002D /* quran_qalon */,
+				11C000012EC300000000002E /* quran_shubah */,
+				11C000012EC300000000002F /* quran_warsh */,
+			);
+			path = ODR;
+			sourceTree = "<group>";
+		};
 		331C8082294A63A400263BE5 /* RunnerTests */ = {
 			isa = PBXGroup;
 			children = (
@@ -185,6 +335,7 @@
 				AD72CCDEEE7D1C3D74C48908 /* Pods */,
 				AC245FEEB901C8E4ADEFDDE5 /* Frameworks */,
 				CD90FF0483B5F3CC72D573B6 /* HojatyPrayerWidget */,
+				11C000002EC3000000000001 /* ODR */,
 			);
 			sourceTree = "<group>";
 		};
@@ -220,6 +371,7 @@
 				11A000012EC3000000000003 /* makka_azan.mp3 */,
 				11A000012EC3000000000004 /* prayer_time_is_close.wav */,
 				11A000012EC3000000000005 /* salli_ala_muhammad.wav */,
+				11A000012EC3000000000006 /* short_reminder.wav */,
 				16B1C843161441F8BB2C0CB7 /* Runner.entitlements */,
 			);
 			path = Runner;
@@ -260,7 +412,6 @@
 				F704DC6E811BE77ED7DB7F09 /* Info.plist */,
 				47EA3DB94CFA00628C0FC5DF /* HojatyPrayerWidget.entitlements */,
 			);
-			name = HojatyPrayerWidget;
 			path = HojatyPrayerWidget;
 			sourceTree = "<group>";
 		};
@@ -343,7 +494,53 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
 				KnownAssetTags = (
+					book_abudawud,
+					book_adab,
+					book_ahmed,
+					book_bukhari,
+					book_bulugh,
+					book_darimi,
+					book_duaa,
+					book_elbaz_001,
+					book_elbaz_002,
+					book_elbaz_003,
+					book_elbaz_004,
+					book_elbaz_005,
+					book_elbaz_006,
+					book_elbaz_007,
+					book_elbaz_009,
+					book_elbaz_013,
+					book_elbaz_014,
+					book_elbaz_017,
+					book_elbaz_023,
+					book_elbaz_026,
+					book_elbaz_033,
+					book_elbaz_036,
+					book_elbaz_037,
+					book_elbaz_039,
+					book_elbaz_040,
+					book_elbaz_041,
+					book_elbaz_043,
+					book_elbaz_044,
+					book_elbaz_046,
+					book_elbaz_048,
+					book_ibnmajah,
+					book_malik,
+					book_mishkat,
+					book_muslim,
+					book_nasai,
+					book_nawawi40,
+					book_qudsi40,
+					book_riyad,
+					book_shahwaliullah40,
+					book_shamail,
+					book_tirmidhi,
+					hojaty_rag,
+					quran_douri,
 					quran_hafs,
+					quran_qalon,
+					quran_shubah,
+					quran_warsh,
 				);
 				LastUpgradeCheck = 1510;
 				ORGANIZATIONNAME = "";
@@ -364,6 +561,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				ar,
 				Base,
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
@@ -406,6 +604,54 @@
 				11A000022EC3000000000003 /* makka_azan.mp3 in Resources */,
 				11A000022EC3000000000004 /* prayer_time_is_close.wav in Resources */,
 				11A000022EC3000000000005 /* salli_ala_muhammad.wav in Resources */,
+				11A000022EC3000000000006 /* short_reminder.wav in Resources */,
+				11C000022EC3000000000001 /* book_abudawud in Resources */,
+				11C000022EC3000000000002 /* book_adab in Resources */,
+				11C000022EC3000000000003 /* book_ahmed in Resources */,
+				11C000022EC3000000000004 /* book_bukhari in Resources */,
+				11C000022EC3000000000005 /* book_bulugh in Resources */,
+				11C000022EC3000000000006 /* book_darimi in Resources */,
+				11C000022EC3000000000007 /* book_duaa in Resources */,
+				11C000022EC3000000000008 /* book_elbaz_001 in Resources */,
+				11C000022EC3000000000009 /* book_elbaz_002 in Resources */,
+				11C000022EC300000000000A /* book_elbaz_003 in Resources */,
+				11C000022EC300000000000B /* book_elbaz_004 in Resources */,
+				11C000022EC300000000000C /* book_elbaz_005 in Resources */,
+				11C000022EC300000000000D /* book_elbaz_006 in Resources */,
+				11C000022EC300000000000E /* book_elbaz_007 in Resources */,
+				11C000022EC300000000000F /* book_elbaz_009 in Resources */,
+				11C000022EC3000000000010 /* book_elbaz_013 in Resources */,
+				11C000022EC3000000000011 /* book_elbaz_014 in Resources */,
+				11C000022EC3000000000012 /* book_elbaz_017 in Resources */,
+				11C000022EC3000000000013 /* book_elbaz_023 in Resources */,
+				11C000022EC3000000000014 /* book_elbaz_026 in Resources */,
+				11C000022EC3000000000015 /* book_elbaz_033 in Resources */,
+				11C000022EC3000000000016 /* book_elbaz_036 in Resources */,
+				11C000022EC3000000000017 /* book_elbaz_037 in Resources */,
+				11C000022EC3000000000018 /* book_elbaz_039 in Resources */,
+				11C000022EC3000000000019 /* book_elbaz_040 in Resources */,
+				11C000022EC300000000001A /* book_elbaz_041 in Resources */,
+				11C000022EC300000000001B /* book_elbaz_043 in Resources */,
+				11C000022EC300000000001C /* book_elbaz_044 in Resources */,
+				11C000022EC300000000001D /* book_elbaz_046 in Resources */,
+				11C000022EC300000000001E /* book_elbaz_048 in Resources */,
+				11C000022EC300000000001F /* book_ibnmajah in Resources */,
+				11C000022EC3000000000020 /* book_malik in Resources */,
+				11C000022EC3000000000021 /* book_mishkat in Resources */,
+				11C000022EC3000000000022 /* book_muslim in Resources */,
+				11C000022EC3000000000023 /* book_nasai in Resources */,
+				11C000022EC3000000000024 /* book_nawawi40 in Resources */,
+				11C000022EC3000000000025 /* book_qudsi40 in Resources */,
+				11C000022EC3000000000026 /* book_riyad in Resources */,
+				11C000022EC3000000000027 /* book_shahwaliullah40 in Resources */,
+				11C000022EC3000000000028 /* book_shamail in Resources */,
+				11C000022EC3000000000029 /* book_tirmidhi in Resources */,
+				11C000022EC300000000002A /* hojaty_rag in Resources */,
+				11C000022EC300000000002B /* quran_douri in Resources */,
+				11C000022EC300000000002C /* quran_hafs in Resources */,
+				11C000022EC300000000002D /* quran_qalon in Resources */,
+				11C000022EC300000000002E /* quran_shubah in Resources */,
+				11C000022EC300000000002F /* quran_warsh in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -495,9 +741,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -638,7 +888,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
-				DEVELOPMENT_TEAM = F28G7P2646;
+				DEVELOPMENT_TEAM = 2CG8TH9V69;
 				ENABLE_BITCODE = NO;
 				ENABLE_ON_DEMAND_RESOURCES = YES;
 				INFOPLIST_FILE = Runner/Info.plist;
@@ -662,7 +912,7 @@
 				CODE_SIGN_ENTITLEMENTS = HojatyPrayerWidget/HojatyPrayerWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
-				DEVELOPMENT_TEAM = F28G7P2646;
+				DEVELOPMENT_TEAM = 2CG8TH9V69;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = HojatyPrayerWidget/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
@@ -745,7 +995,7 @@
 				CODE_SIGN_ENTITLEMENTS = HojatyPrayerWidget/HojatyPrayerWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
-				DEVELOPMENT_TEAM = F28G7P2646;
+				DEVELOPMENT_TEAM = 2CG8TH9V69;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = HojatyPrayerWidget/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
@@ -885,7 +1135,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
-				DEVELOPMENT_TEAM = F28G7P2646;
+				DEVELOPMENT_TEAM = 2CG8TH9V69;
 				ENABLE_BITCODE = NO;
 				ENABLE_ON_DEMAND_RESOURCES = YES;
 				INFOPLIST_FILE = Runner/Info.plist;
@@ -911,7 +1161,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
-				DEVELOPMENT_TEAM = F28G7P2646;
+				DEVELOPMENT_TEAM = 2CG8TH9V69;
 				ENABLE_BITCODE = NO;
 				ENABLE_ON_DEMAND_RESOURCES = YES;
 				INFOPLIST_FILE = Runner/Info.plist;
@@ -935,7 +1185,7 @@
 				CODE_SIGN_ENTITLEMENTS = HojatyPrayerWidget/HojatyPrayerWidget.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
-				DEVELOPMENT_TEAM = F28G7P2646;
+				DEVELOPMENT_TEAM = 2CG8TH9V69;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = HojatyPrayerWidget/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;

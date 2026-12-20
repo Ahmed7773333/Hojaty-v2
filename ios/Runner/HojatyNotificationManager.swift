@@ -19,7 +19,7 @@ class HojatyNotificationManager: NSObject, UNUserNotificationCenterDelegate {
 
     private let userDefaultsKeySalawat = "hojaty_salawat_enabled"
     private let userDefaultsKeyAyahReminder = "hojaty_ayah_reminder_enabled"
-    private let ayahReminderBatchCount = 32
+    private let ayahReminderBatchCount = 16
 
     func setupNotificationCategories() {
         let center = UNUserNotificationCenter.current()
@@ -94,9 +94,6 @@ class HojatyNotificationManager: NSObject, UNUserNotificationCenterDelegate {
                 print("Error requesting notification authorization: \(error)")
             }
             DispatchQueue.main.async {
-                if granted {
-                    UIApplication.shared.registerForRemoteNotifications()
-                }
                 completion(granted)
             }
         }
@@ -118,7 +115,7 @@ class HojatyNotificationManager: NSObject, UNUserNotificationCenterDelegate {
         content.title = title.isEmpty ? "حان الآن وقت الصلاة" : title
         content.body = body.isEmpty ? "حي على الصلاة، حي على الفلاح" : body
         content.categoryIdentifier = HojatyNotificationManager.categoryPrayer
-        content.sound = UNNotificationSound(named: UNNotificationSoundName("prayer_time_is_close.wav"))
+        content.sound = UNNotificationSound(named: UNNotificationSoundName("short_reminder.wav"))
         content.userInfo = [
             "id": id,
             "type": "prayer",
@@ -313,7 +310,7 @@ class HojatyNotificationManager: NSObject, UNUserNotificationCenterDelegate {
         content.title = title
         content.body = body
         content.categoryIdentifier = HojatyNotificationManager.categoryPrayer
-        content.sound = UNNotificationSound(named: UNNotificationSoundName("prayer_time_is_close.wav"))
+        content.sound = UNNotificationSound(named: UNNotificationSoundName("short_reminder.wav"))
         content.userInfo = ["id": 999, "type": "prayer", "soundId": soundId ?? "", "soundPath": soundPath ?? ""]
 
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 0.5, repeats: false)

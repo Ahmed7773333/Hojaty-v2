@@ -16,6 +16,8 @@ class HojatyCompassHandler: NSObject, FlutterStreamHandler, CLLocationManagerDel
 
     // MARK: - FlutterStreamHandler
     func onListen(withArguments arguments: Any?, eventSink events: @escaping FlutterEventSink) -> FlutterError? {
+        locationManager?.stopUpdatingHeading()
+        motionManager?.stopDeviceMotionUpdates()
         self.eventSink = events
 
         locationManager = CLLocationManager()
