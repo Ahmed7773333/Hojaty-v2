@@ -88,10 +88,9 @@ platform :ios do
       scheme: "Runner",
       configuration: "Release",
       clean: false,
-      export_method: "app-store",
+      export_method: "app-store-connect",
       output_directory: ipa_output_dir,
       output_name: "Hojaty.ipa",
-      xcargs: "ENABLE_ON_DEMAND_RESOURCES=YES",
       export_options: {
         signingStyle: "manual",
         teamID: team_id,
