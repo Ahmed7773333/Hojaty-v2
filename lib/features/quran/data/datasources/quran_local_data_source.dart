@@ -46,6 +46,26 @@ class QuranLocalDataSource {
     }
   }
 
+  static List<PageDataModel> _parsePagesJson(String jsonString) {
+    final Map<String, dynamic> jsonMap =
+        json.decode(jsonString) as Map<String, dynamic>;
+    final sortedKeys =
+        jsonMap.keys
+            .map((e) => int.tryParse(e) ?? 0)
+            .where((e) => e > 0)
+            .toList()
+          ..sort();
+
+    final List<PageDataModel> pages = [];
+    for (final key in sortedKeys) {
+      final pageJson = jsonMap[key.toString()];
+      if (pageJson != null) {
+        pages.add(PageDataModel.fromJson(pageJson as Map<dynamic, dynamic>));
+      }
+    }
+    return pages;
+  }
+
   Future<List<PageDataModel>> getPages() async {
     final box = Hive.box<PageDataModel>(_pagesBoxName);
     final settingsBox = Hive.box(_settingsBoxName);
@@ -55,24 +75,9 @@ class QuranLocalDataSource {
     if (box.isEmpty || cachedVersion < _pagesDataVersion) {
       try {
         final jsonString = await rootBundle.loadString(_quranJsonAssetPath);
-        final Map<String, dynamic> jsonMap = await Isolate.run(
-          () => json.decode(jsonString) as Map<String, dynamic>,
+        final List<PageDataModel> pages = await Isolate.run(
+          () => _parsePagesJson(jsonString),
         );
-
-        final List<PageDataModel> pages = [];
-        final sortedKeys =
-            jsonMap.keys
-                .map((e) => int.tryParse(e) ?? 0)
-                .where((e) => e > 0)
-                .toList()
-              ..sort();
-
-        for (final key in sortedKeys) {
-          final pageJson = jsonMap[key.toString()];
-          if (pageJson != null) {
-            pages.add(PageDataModel.fromJson(pageJson));
-          }
-        }
 
         await box.clear();
         await box.addAll(pages);

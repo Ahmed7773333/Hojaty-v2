@@ -15,6 +15,7 @@ class AdhanSettingModel extends Equatable {
   final int preAdhanReminderMinutes;
   final Map<String, int> prayerPreAdhanReminderMinutes;
   final bool isSalawatReminderEnabled;
+  final bool isAyahReminderEnabled;
   final AsrMadhab asrMadhab;
   final Map<String, int> prayerTimeOffsets;
 
@@ -31,6 +32,7 @@ class AdhanSettingModel extends Equatable {
     this.preAdhanReminderMinutes = 5,
     this.prayerPreAdhanReminderMinutes = const {},
     this.isSalawatReminderEnabled = true,
+    this.isAyahReminderEnabled = true,
     this.asrMadhab = AsrMadhab.shafi,
     this.prayerTimeOffsets = const {},
   });
@@ -63,6 +65,7 @@ class AdhanSettingModel extends Equatable {
     int? preAdhanReminderMinutes,
     Map<String, int>? prayerPreAdhanReminderMinutes,
     bool? isSalawatReminderEnabled,
+    bool? isAyahReminderEnabled,
     AsrMadhab? asrMadhab,
     Map<String, int>? prayerTimeOffsets,
   }) {
@@ -83,6 +86,8 @@ class AdhanSettingModel extends Equatable {
           prayerPreAdhanReminderMinutes ?? this.prayerPreAdhanReminderMinutes,
       isSalawatReminderEnabled:
           isSalawatReminderEnabled ?? this.isSalawatReminderEnabled,
+      isAyahReminderEnabled:
+          isAyahReminderEnabled ?? this.isAyahReminderEnabled,
       asrMadhab: asrMadhab ?? this.asrMadhab,
       prayerTimeOffsets: prayerTimeOffsets ?? this.prayerTimeOffsets,
     );
@@ -102,6 +107,7 @@ class AdhanSettingModel extends Equatable {
     preAdhanReminderMinutes,
     prayerPreAdhanReminderMinutes,
     isSalawatReminderEnabled,
+    isAyahReminderEnabled,
     asrMadhab,
     prayerTimeOffsets,
   ];

@@ -12,6 +12,7 @@ class SettingsSearchIndex {
 
   static const String keySettingsAdhanShortcut = 'settings_adhan_shortcut';
   static const String keySettingsSalawat = 'settings_salawat';
+  static const String keySettingsAyahReminder = 'settings_ayah_reminder';
   static const String keySettingsThemeLanguage = 'settings_theme_language';
   static const String keySettingsAbout = 'settings_about_app';
 
@@ -263,6 +264,32 @@ class SettingsSearchIndex {
         'hourly',
       ],
       routeOrSectionKey: keySettingsSalawat,
+      destination: SettingSearchDestination.settingsTab,
+    ),
+    SettingSearchItem(
+      id: 'settings_ayah_reminder',
+      titleAr: 'آية وتدبر كل نصف ساعة',
+      titleEn: 'Random Ayah Every 30 Minutes',
+      breadcrumbAr: 'الإعدادات ← آية وتدبر كل نصف ساعة',
+      breadcrumbEn: 'Settings -> Quranic Ayah Reminder',
+      synonymsAndTags: [
+        'آية',
+        'اية',
+        'آيات',
+        'ايات',
+        'تدبر',
+        'كل نصف ساعة',
+        'كل 30 دقيقة',
+        'اشعار اية',
+        'تذكير قرآني',
+        'ayah',
+        'verse',
+        'quran',
+        '30 minutes',
+        'half hour',
+        'reminder',
+      ],
+      routeOrSectionKey: keySettingsAyahReminder,
       destination: SettingSearchDestination.settingsTab,
     ),
     SettingSearchItem(

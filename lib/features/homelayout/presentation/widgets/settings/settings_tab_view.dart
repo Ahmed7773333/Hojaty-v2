@@ -13,6 +13,7 @@ import 'package:hojaty/features/homelayout/data/datasources/local/settings_searc
 import 'package:hojaty/features/homelayout/data/models/prayer_times_route_args.dart';
 import 'package:hojaty/features/homelayout/domain/entities/setting_search_item.dart';
 import 'package:hojaty/features/homelayout/presentation/pages/app_info_content_page.dart';
+import 'package:hojaty/features/homelayout/presentation/widgets/settings/ayah_reminder_settings_tile_widget.dart';
 import 'package:hojaty/features/homelayout/presentation/widgets/settings/liquid_glass_settings_tile_widget.dart';
 import 'package:hojaty/features/homelayout/presentation/widgets/settings/salawat_settings_tile_widget.dart';
 import 'package:hojaty/features/homelayout/presentation/widgets/settings/settings_adhan_shortcut_card_widget.dart';
@@ -41,6 +42,7 @@ class _SettingsTabViewState extends State<SettingsTabView> {
   final Map<String, GlobalKey> _sectionKeys = {
     SettingsSearchIndex.keySettingsAdhanShortcut: GlobalKey(),
     SettingsSearchIndex.keySettingsSalawat: GlobalKey(),
+    SettingsSearchIndex.keySettingsAyahReminder: GlobalKey(),
     SettingsSearchIndex.keySettingsThemeLanguage: GlobalKey(),
     SettingsSearchIndex.keySettingsAbout: GlobalKey(),
   };
@@ -154,6 +156,21 @@ class _SettingsTabViewState extends State<SettingsTabView> {
                       child: SettingsSectionCardWidget(
                         title: context.strings.salawatSectionTitle,
                         children: const [SalawatSettingsTileWidget()],
+                      ),
+                    ),
+                  ),
+                  18.ver,
+                  KeyedSubtree(
+                    key: _sectionKeys[
+                        SettingsSearchIndex.keySettingsAyahReminder],
+                    child: HighlightableSectionWidget(
+                      isHighlighted:
+                          _highlightedSectionKey ==
+                          SettingsSearchIndex.keySettingsAyahReminder,
+                      highlightTrigger: _highlightTrigger,
+                      child: SettingsSectionCardWidget(
+                        title: context.strings.ayahReminderSectionTitle,
+                        children: const [AyahReminderSettingsTileWidget()],
                       ),
                     ),
                   ),

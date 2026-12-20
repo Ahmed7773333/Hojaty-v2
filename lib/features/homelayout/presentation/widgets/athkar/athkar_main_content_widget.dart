@@ -21,42 +21,49 @@ class AthkarMainContentWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(
-        16.w,
-        12.h,
-        16.w,
-        12.h + MediaQuery.paddingOf(context).bottom,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const AsmaAllahBannerCardWidget(),
-          18.ver,
-          AthkarSectionHeaderWidget(
-            title: context.strings.dailyAthkar,
-            badgeText: '${dailyCategories.length}',
+    return CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 12.h),
+          sliver: SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const AsmaAllahBannerCardWidget(),
+                18.ver,
+                AthkarSectionHeaderWidget(
+                  title: context.strings.dailyAthkar,
+                  badgeText: '${dailyCategories.length}',
+                ),
+                12.ver,
+                AthkarDailyGridWidget(
+                  dailyCategories: dailyCategories,
+                  onCategoryTap: onCategoryTap,
+                ),
+                24.ver,
+                AthkarSectionHeaderWidget(
+                  title: context.strings.hisnAlMuslim,
+                  badgeText: context.strings.allAthkarCount(
+                    allCategories.length,
+                  ),
+                ),
+              ],
+            ),
           ),
-          12.ver,
-          AthkarDailyGridWidget(
-            dailyCategories: dailyCategories,
-            onCategoryTap: onCategoryTap,
+        ),
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(
+            16.w,
+            0,
+            16.w,
+            36.h + MediaQuery.paddingOf(context).bottom,
           ),
-          24.ver,
-          AthkarSectionHeaderWidget(
-            title: context.strings.hisnAlMuslim,
-            badgeText: context.strings.allAthkarCount(allCategories.length),
-          ),
-          12.ver,
-          AthkarAllCategoriesListWidget(
+          sliver: AthkarAllCategoriesListWidget(
             categories: allCategories,
             onCategoryTap: onCategoryTap,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
           ),
-          24.ver,
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

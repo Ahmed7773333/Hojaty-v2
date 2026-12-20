@@ -23,6 +23,16 @@ class _QuranSearchPageState extends State<QuranSearchPage> {
   Timer? _debounceTimer;
 
   @override
+  void initState() {
+    super.initState();
+    final bloc = context.read<QuranBloc>();
+    if (bloc.state.quranPages.isEmpty &&
+        bloc.state.status != QuranStatus.loading) {
+      bloc.add(const LoadQuranDataEvent());
+    }
+  }
+
+  @override
   void dispose() {
     _debounceTimer?.cancel();
     _searchController.dispose();

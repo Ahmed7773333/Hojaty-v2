@@ -35,6 +35,16 @@ class HomelayoutPage extends StatefulWidget {
 
 class _HomelayoutPageState extends State<HomelayoutPage>
     with WidgetsBindingObserver {
+  static const List<Widget> _tabViews = [
+    HomeDashboardView(),
+    QuranTabView(),
+    HifzHubScreen(),
+    AthkarGridView(),
+    // OccasionsTabView(),
+    SettingsTabView(),
+  ];
+
+  final List<bool> _visitedTabs = <bool>[true, false, false, false, false];
   late final Upgrader _upgrader;
   bool _isUpdatePromptScheduled = false;
   StreamSubscription<Uri?>? _widgetClickSubscription;
@@ -126,21 +136,18 @@ class _HomelayoutPageState extends State<HomelayoutPage>
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<HomelayoutBloc, HomelayoutState>(
+      buildWhen: (prev, curr) => prev.currentTabIndex != curr.currentTabIndex,
       builder: (context, state) {
-        final tabs = [
-          const HomeDashboardView(),
-          const QuranTabView(),
-          const HifzHubScreen(),
-          const AthkarGridView(),
-          // const OccasionsTabView(),
-          const SettingsTabView(),
-        ];
+        final currentIndex = state.currentTabIndex;
+        if (currentIndex >= 0 && currentIndex < _visitedTabs.length) {
+          _visitedTabs[currentIndex] = true;
+        }
 
         return PopScope(
           canPop: false,
           onPopInvokedWithResult: (bool didPop, dynamic result) async {
             if (didPop) return;
-            if (state.currentTabIndex != 0) {
+            if (currentIndex != 0) {
               context.read<HomelayoutBloc>().add(
                 const ChangeBottomNavTabEvent(0),
               );
@@ -159,14 +166,20 @@ class _HomelayoutPageState extends State<HomelayoutPage>
             barrierDismissible: true,
             child: Scaffold(
               extendBody: context.isLiquidGlassEnabled,
-              body: IndexedStack(index: state.currentTabIndex, children: tabs),
+              body: IndexedStack(
+                index: currentIndex,
+                children: [
+                  for (int i = 0; i < _tabViews.length; i++)
+                    _visitedTabs[i] ? _tabViews[i] : const SizedBox.shrink(),
+                ],
+              ),
               bottomNavigationBar: BackdropGroup(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const AppMiniPlayerWidget(),
                     HomeBottomNavBarWidget(
-                      currentIndex: state.currentTabIndex,
+                      currentIndex: currentIndex,
                       onTabSelected: (index) {
                         context.read<HomelayoutBloc>().add(
                           ChangeBottomNavTabEvent(index),

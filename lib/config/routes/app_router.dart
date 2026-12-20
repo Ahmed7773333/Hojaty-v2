@@ -138,8 +138,9 @@ class AppRouter {
         final initialTab = args is PrayerTimesRouteArgs
             ? args.initialTabIndex
             : (args as int? ?? 0);
-        final highlightKey =
-            args is PrayerTimesRouteArgs ? args.highlightSectionKey : null;
+        final highlightKey = args is PrayerTimesRouteArgs
+            ? args.highlightSectionKey
+            : null;
         return MaterialPageRoute(
           builder: (_) => PrayerTimesPage(
             initialTabIndex: initialTab,
@@ -147,7 +148,7 @@ class AppRouter {
           ),
           settings: settings,
         );
-     
+
       case AppRoutes.athkarDetail:
         if (settings.arguments is AthkarDetailArgs) {
           final args = settings.arguments as AthkarDetailArgs;
@@ -425,9 +426,7 @@ class AppRouter {
         );
       default:
         return MaterialPageRoute(
-          builder: (_) => Scaffold(
-            body: Center(child: Text('No route defined for ${settings.name}')),
-          ),
+          builder: (_) => const HomelayoutPage(),
           settings: settings,
         );
     }

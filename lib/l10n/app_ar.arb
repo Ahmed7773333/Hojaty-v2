@@ -929,5 +929,9 @@
   "hifzMemorizeSurahHeading": "حفظ سورة {name}",
   "@hifzMemorizeSurahHeading": {
     "placeholders": { "name": { "type": "String" } }
-  }
+  },
+  "ayahReminderSectionTitle": "آية وتدبر كل نصف ساعة",
+  "ayahReminderSwitchLabel": "إشعار بآية عشوائية كل 30 دقيقة",
+  "ayahReminderActiveSubtitle": "مفعل • يرسل لك آية قرآنية عشوائية كل 30 دقيقة",
+  "ayahReminderDisabledSubtitle": "معطّل"
 }

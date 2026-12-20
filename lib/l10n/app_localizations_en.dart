@@ -2376,4 +2376,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String hifzMemorizeSurahHeading(String name) {
     return 'Memorize Surah $name';
   }
+
+  @override
+  String get ayahReminderSectionTitle => 'Quranic Ayah Reminder';
+
+  @override
+  String get ayahReminderSwitchLabel => 'Random Ayah Every 30 Minutes';
+
+  @override
+  String get ayahReminderActiveSubtitle =>
+      'Active • Sends a random Quranic verse every 30 minutes';
+
+  @override
+  String get ayahReminderDisabledSubtitle => 'Disabled';
 }

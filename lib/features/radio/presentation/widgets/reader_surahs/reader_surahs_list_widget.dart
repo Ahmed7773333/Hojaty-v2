@@ -19,24 +19,24 @@ class ReaderSurahsListWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = context.isDark;
     if (surahs.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: EdgeInsets.symmetric(vertical: 40.h),
-          child: Text(
-            context.strings.noSurahsFound,
-            style: context.textTheme.bodyMedium?.copyWith(
-              color: isDark
-                  ? AppColors.darkTextMuted
-                  : AppColors.lightTextMuted,
+      return SliverToBoxAdapter(
+        child: Center(
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: 40.h),
+            child: Text(
+              context.strings.noSurahsFound,
+              style: context.textTheme.bodyMedium?.copyWith(
+                color: isDark
+                    ? AppColors.darkTextMuted
+                    : AppColors.lightTextMuted,
+              ),
             ),
           ),
         ),
       );
     }
 
-    return ListView.separated(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
+    return SliverList.separated(
       itemCount: surahs.length,
       separatorBuilder: (_, __) => 8.ver,
       itemBuilder: (context, index) {

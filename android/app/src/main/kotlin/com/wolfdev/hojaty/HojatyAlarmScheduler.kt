@@ -8,14 +8,22 @@ import android.content.SharedPreferences
 import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationManagerCompat
+import org.json.JSONArray
+import kotlin.random.Random
 
 object HojatyAlarmScheduler {
     private const val TAG = "HojatyAlarmScheduler"
     private const val PREFS_NAME = "hojaty_notifications_prefs"
     private const val KEY_SALAWAT_ENABLED = "salawat_enabled"
+    private const val KEY_AYAH_REMINDER_ENABLED = "ayah_reminder_enabled"
+    private const val KEY_AYAH_REMINDER_ITEMS = "ayah_reminder_items"
+    private const val KEY_LAST_AYAH_ID = "ayah_reminder_last_id"
 
     const val SALAWAT_ALARM_ID = 777
     const val SALAWAT_INTERVAL_MS = 3600_000L // 1 hour
+
+    const val AYAH_REMINDER_ALARM_ID = 778
+    const val AYAH_REMINDER_INTERVAL_MS = 1_800_000L // 30 minutes
 
     private fun getPrefs(context: Context): SharedPreferences {
         return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -63,6 +71,17 @@ object HojatyAlarmScheduler {
         pendingIntent.cancel()
         NotificationManagerCompat.from(context).cancel(id)
         Log.i(TAG, "Cancelled alarm and notification ID $id")
+    }
+
+    private fun isAlarmScheduled(context: Context, id: Int): Boolean {
+        val intent = Intent(context, HojatyAlarmReceiver::class.java)
+        val existing = PendingIntent.getBroadcast(
+            context,
+            id,
+            intent,
+            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
+        )
+        return existing != null
     }
 
     // -------------------------------------------------------------------------
@@ -156,6 +175,116 @@ object HojatyAlarmScheduler {
         }
         setAlarm(context, SALAWAT_ALARM_ID, triggerAtMillis, intent)
         Log.i(TAG, "Scheduled next hourly Salawat alarm for $triggerAtMillis")
+    }
+
+    // -------------------------------------------------------------------------
+    // Periodic Ayah Reminder (every 30 minutes)
+    // -------------------------------------------------------------------------
+
+    fun setAyahReminderEnabled(
+        context: Context,
+        enabled: Boolean,
+        ayahsJson: String? = null,
+        forceReschedule: Boolean = false
+    ) {
+        val editor = getPrefs(context).edit().putBoolean(KEY_AYAH_REMINDER_ENABLED, enabled)
+        if (!ayahsJson.isNullOrBlank()) {
+            editor.putString(KEY_AYAH_REMINDER_ITEMS, ayahsJson)
+        }
+        editor.apply()
+
+        if (enabled) {
+            if (forceReschedule || !isAlarmScheduled(context, AYAH_REMINDER_ALARM_ID)) {
+                scheduleNextAyahReminder(context)
+            }
+        } else {
+            cancelAlarm(context, AYAH_REMINDER_ALARM_ID)
+        }
+    }
+
+    fun isAyahReminderEnabled(context: Context): Boolean {
+        return getPrefs(context).getBoolean(KEY_AYAH_REMINDER_ENABLED, true)
+    }
+
+    fun scheduleNextAyahReminder(context: Context) {
+        if (!isAyahReminderEnabled(context)) return
+
+        val triggerAtMillis = System.currentTimeMillis() + AYAH_REMINDER_INTERVAL_MS
+        val intent = Intent(context, HojatyAlarmReceiver::class.java).apply {
+            putExtra("id", AYAH_REMINDER_ALARM_ID)
+            putExtra("type", "ayah_reminder")
+        }
+        setAlarm(context, AYAH_REMINDER_ALARM_ID, triggerAtMillis, intent)
+        Log.i(TAG, "Scheduled next 30-min Ayah reminder alarm for $triggerAtMillis")
+    }
+
+    fun pickRandomAyah(context: Context): Pair<String, String>? {
+        val items = loadAyahReminderItems(context)
+        if (items.isEmpty()) return null
+
+        val prefs = getPrefs(context)
+        val lastId = prefs.getString(KEY_LAST_AYAH_ID, null)
+        val candidates = if (items.size > 1 && !lastId.isNullOrEmpty()) {
+            items.filter { it.first != lastId }.ifEmpty { items }
+        } else {
+            items
+        }
+
+        val picked = candidates[Random.nextInt(candidates.size)]
+        prefs.edit().putString(KEY_LAST_AYAH_ID, picked.first).apply()
+        return Pair(picked.second, picked.third)
+    }
+
+    private fun loadAyahReminderItems(context: Context): List<Triple<String, String, String>> {
+        val cached = getPrefs(context).getString(KEY_AYAH_REMINDER_ITEMS, null)
+        if (!cached.isNullOrBlank()) {
+            try {
+                val array = JSONArray(cached)
+                val list = ArrayList<Triple<String, String, String>>(array.length())
+                for (i in 0 until array.length()) {
+                    val obj = array.optJSONObject(i) ?: continue
+                    val id = obj.optString("id", "")
+                    val title = obj.optString("title", "").trim()
+                    val body = obj.optString("body", "").trim()
+                    if (body.isNotEmpty()) {
+                        list.add(Triple(id.ifEmpty { "ayah_$i" }, title.ifEmpty { "آية وتدبر" }, body))
+                    }
+                }
+                if (list.isNotEmpty()) return list
+            } catch (e: Exception) {
+                Log.w(TAG, "Failed to parse cached Ayah items: ${e.message}")
+            }
+        }
+
+        return loadAyahsFromBundledAsset(context)
+    }
+
+    private fun loadAyahsFromBundledAsset(context: Context): List<Triple<String, String, String>> {
+        return try {
+            val raw = context.assets.open("flutter_assets/assets/data/daily_stories.json")
+                .bufferedReader()
+                .use { it.readText() }
+            val array = JSONArray(raw)
+            val list = ArrayList<Triple<String, String, String>>()
+            for (i in 0 until array.length()) {
+                val obj = array.optJSONObject(i) ?: continue
+                if (obj.optString("category", "") != "ayah") continue
+                val id = obj.optString("id", "ayah_$i")
+                val label = obj.optString("category_label_ar", "آية وتدبر").ifBlank { "آية وتدبر" }
+                val mainText = obj.optString("main_text", "").trim()
+                val subText = obj.optString("sub_text", "").trim()
+                val reference = obj.optString("reference", "").trim()
+                if (mainText.isEmpty()) continue
+
+                val title = if (reference.isNotEmpty()) "$label • $reference" else label
+                val body = if (subText.isNotEmpty()) "﴿ $mainText ﴾\n$subText" else "﴿ $mainText ﴾"
+                list.add(Triple(id, title, body))
+            }
+            list
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to load Ayahs from bundled daily_stories.json: ${e.message}")
+            emptyList()
+        }
     }
 
     // -------------------------------------------------------------------------

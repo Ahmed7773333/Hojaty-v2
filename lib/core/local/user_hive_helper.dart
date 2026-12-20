@@ -16,6 +16,19 @@ class UserHiveHelper {
   static const String _userBoxName = 'userBox';
   static const String _userId = 'currentUser';
 
+  /// Emits only when the active user's language code actually changes.
+  static final ValueNotifier<String> localeNotifier =
+      ValueNotifier<String>('ar');
+  static bool _localeListenerAttached = false;
+
+  static void _syncLocaleNotifier() {
+    if (!Hive.isBoxOpen(_userBoxName)) return;
+    final nextLocale = getUser()?.language ?? 'ar';
+    if (localeNotifier.value != nextLocale) {
+      localeNotifier.value = nextLocale;
+    }
+  }
+
   static Future<void> initNotifications() async {
     await LocalNotificationService.init();
   }
@@ -59,6 +72,14 @@ class UserHiveHelper {
     } catch (e, st) {
       log('Error setting default user: $e\n$st');
     }
+
+    if (!_localeListenerAttached && Hive.isBoxOpen(_userBoxName)) {
+      Hive.box<UserData>(_userBoxName)
+          .listenable(keys: const [_userId])
+          .addListener(_syncLocaleNotifier);
+      _localeListenerAttached = true;
+    }
+    _syncLocaleNotifier();
   }
 
   // --------------------- User CRUD Operations ---------------------
@@ -372,6 +393,24 @@ class UserHiveHelper {
   static void setSalawatReminderEnabled(bool enabled) {
     try {
       prayersBox.put('salawat_reminder_enabled', enabled);
+    } catch (_) {}
+  }
+
+  // --------------------- Periodic Ayah Reminder (30 min) ---------------------
+  static bool getAyahReminderEnabled({bool defaultValue = true}) {
+    try {
+      return prayersBox.get(
+            'ayah_reminder_enabled',
+            defaultValue: defaultValue,
+          ) as bool;
+    } catch (_) {
+      return defaultValue;
+    }
+  }
+
+  static void setAyahReminderEnabled(bool enabled) {
+    try {
+      prayersBox.put('ayah_reminder_enabled', enabled);
     } catch (_) {}
   }
 

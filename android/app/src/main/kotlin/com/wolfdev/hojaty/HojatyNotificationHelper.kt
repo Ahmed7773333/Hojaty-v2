@@ -22,6 +22,7 @@ object HojatyNotificationHelper {
     const val CHANNEL_OCCASIONS = "hojaty_occasions_channel_v7"
     const val CHANNEL_GENERAL = "hojaty_general_channel_v7"
     const val CHANNEL_HIFZ = "hojaty_hifz_channel_v1"
+    const val CHANNEL_AYAH_REMINDER = "hojaty_ayah_reminder_channel_v1"
 
     private const val PRIMARY_COLOR = 0xFF1E3A34.toInt()
 
@@ -103,8 +104,28 @@ object HojatyNotificationHelper {
             enableVibration(true)
         }
 
+        // 7. Periodic Ayah Reminder Channel (every 30 minutes)
+        val ayahReminderChannel = NotificationChannel(
+            CHANNEL_AYAH_REMINDER,
+            "آية وتدبر كل نصف ساعة",
+            NotificationManager.IMPORTANCE_HIGH
+        ).apply {
+            description = "تذكير دوري بآية قرآنية عشوائية كل 30 دقيقة"
+            lightColor = Color.YELLOW
+            enableLights(true)
+            enableVibration(true)
+        }
+
         notificationManager.createNotificationChannels(
-            listOf(prayersChannel, prePrayerChannel, salawatChannel, occasionsChannel, generalChannel, hifzChannel)
+            listOf(
+                prayersChannel,
+                prePrayerChannel,
+                salawatChannel,
+                occasionsChannel,
+                generalChannel,
+                hifzChannel,
+                ayahReminderChannel
+            )
         )
         Log.i(TAG, "Notification channels created successfully.")
     }
@@ -378,6 +399,62 @@ object HojatyNotificationHelper {
             NotificationManagerCompat.from(context).notify(id, builder.build())
         } catch (e: SecurityException) {
             Log.e(TAG, "Permission denied for showing Hifz notification: ${e.message}")
+        }
+    }
+
+    /**
+     * Displays a periodic Quranic Ayah reminder notification (every 30 minutes).
+     */
+    fun showAyahReminderNotification(
+        context: Context,
+        id: Int,
+        title: String,
+        body: String
+    ) {
+        createNotificationChannels(context)
+
+        val openIntent = context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            putExtra("route", "dailyStory")
+            putExtra("notificationId", id)
+        }
+        val openPendingIntent = PendingIntent.getActivity(
+            context,
+            id * 10,
+            openIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val dismissIntent = Intent(context, HojatyActionReceiver::class.java).apply {
+            action = HojatyActionReceiver.ACTION_DISMISS
+            putExtra("notificationId", id)
+        }
+        val dismissPendingIntent = PendingIntent.getBroadcast(
+            context,
+            id * 10 + 1,
+            dismissIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val builder = NotificationCompat.Builder(context, CHANNEL_AYAH_REMINDER)
+            .setSmallIcon(getIconResId(context))
+            .setContentTitle(title)
+            .setContentText(body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setColor(PRIMARY_COLOR)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setAutoCancel(true)
+            .setOnlyAlertOnce(true)
+            .setContentIntent(openPendingIntent)
+            .addAction(0, "فتح التطبيق", openPendingIntent)
+            .addAction(0, "حسناً", dismissPendingIntent)
+
+        try {
+            NotificationManagerCompat.from(context).notify(id, builder.build())
+        } catch (e: SecurityException) {
+            Log.e(TAG, "Permission denied for showing Ayah reminder notification: ${e.message}")
         }
     }
 }

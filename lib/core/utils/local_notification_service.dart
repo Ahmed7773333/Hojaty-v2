@@ -5,6 +5,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:hojaty/core/di/injector.dart';
 import 'package:hojaty/core/local/user_hive_helper.dart';
+import 'package:hojaty/features/daily_story/data/datasources/daily_story_local_data_source.dart';
+import 'package:hojaty/features/daily_story/domain/entities/daily_story_category.dart';
 import 'package:hojaty/features/homelayout/data/models/occasion_item_model.dart';
 import 'package:hojaty/features/homelayout/data/models/prayer_time_model.dart';
 import 'package:hojaty/features/homelayout/data/models/prayers_helper.dart';
@@ -24,6 +26,7 @@ class LocalNotificationService {
   );
 
   static const int salawatNotificationId = 777;
+  static const int ayahReminderNotificationId = 778;
 
   /// Initialize native notification channels and flip listener
   static Future<void> init() async {
@@ -307,6 +310,66 @@ class LocalNotificationService {
     await scheduleSalawatNotification(language: 'ar', enabled: false);
   }
 
+  /// Schedules or cancels the periodic random Ayah notification (every 30 min)
+  /// sourced from `assets/data/daily_stories.json` (`category == "ayah"`).
+  static Future<void> scheduleAyahReminderNotification({
+    bool enabled = true,
+    bool forceReschedule = false,
+  }) async {
+    if (!isSupportedPlatform) return;
+    try {
+      if (!Platform.isAndroid && !Platform.isIOS) return;
+
+      if (!enabled) {
+        await _notifChannel.invokeMethod('scheduleAyahReminder', {
+          'enabled': false,
+          'forceReschedule': false,
+        });
+        log('Ayah reminder notification cancelled.');
+        return;
+      }
+
+      final stories = await const DailyStoryLocalDataSource().loadStories();
+      final ayahs = stories
+          .where((s) => s.category == DailyStoryCategory.ayah)
+          .map((s) {
+            final label = s.categoryLabel.trim().isNotEmpty
+                ? s.categoryLabel.trim()
+                : 'آية وتدبر';
+            final ref = s.reference.trim();
+            final title = ref.isNotEmpty ? '$label • $ref' : label;
+            final sub = s.subText.trim();
+            final body = sub.isNotEmpty
+                ? '﴿ ${s.mainText.trim()} ﴾\n$sub'
+                : '﴿ ${s.mainText.trim()} ﴾';
+            return <String, String>{
+              'id': s.id,
+              'title': title,
+              'body': body,
+            };
+          })
+          .toList(growable: false);
+
+      if (ayahs.isEmpty) return;
+
+      await _notifChannel.invokeMethod('scheduleAyahReminder', {
+        'enabled': true,
+        'forceReschedule': forceReschedule,
+        'ayahs': ayahs,
+      });
+      log(
+        'Ayah reminder schedule updated: enabled=true, count=${ayahs.length}',
+      );
+    } catch (e, st) {
+      log('Error scheduling Ayah reminder notification: $e\n$st');
+    }
+  }
+
+  /// Cancels the periodic random Ayah notification
+  static Future<void> cancelAyahReminderNotification() async {
+    await scheduleAyahReminderNotification(enabled: false);
+  }
+
   /// Shows an immediate test notification with the Salawat audio
   static Future<void> showTestSalawatNotification({
     required String language,
@@ -462,6 +525,7 @@ class LocalNotificationService {
   static Future<void> cancelAll() async {
     await cancelPrayerNotifications();
     await cancelSalawatNotification();
+    await cancelAyahReminderNotification();
     await cancelOccasionNotifications();
     await cancelHifzNotifications();
     await stopAllAudio();

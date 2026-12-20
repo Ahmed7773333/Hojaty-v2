@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:isolate';
 import 'package:flutter/services.dart';
 import 'package:hojaty/l10n/app_localizations.dart';
 import 'package:hojaty/features/homelayout/data/models/asma_allah_model.dart';
@@ -15,12 +16,30 @@ class AthkarLocalDataSource {
 
   const AthkarLocalDataSource();
 
+  static List<dynamic> _decodeListJson(String jsonString) {
+    final dynamic decoded = json.decode(jsonString);
+    return decoded is List ? decoded : const [];
+  }
+
+  static List<AsmaAllahModel> _parseAsmaJson(String jsonString) {
+    final dynamic decoded = json.decode(jsonString);
+    if (decoded is! List) return const [];
+    final list = <AsmaAllahModel>[];
+    for (int i = 0; i < decoded.length; i++) {
+      final item = decoded[i];
+      if (item is Map<String, dynamic>) {
+        list.add(AsmaAllahModel.fromJson(item, i + 1));
+      }
+    }
+    return list;
+  }
+
   Future<List<dynamic>> _getRawData() async {
     if (_cachedJson != null) return _cachedJson!;
     try {
       final jsonString = await rootBundle.loadString(_adhkarJsonAssetPath);
-      final dynamic decoded = json.decode(jsonString);
-      if (decoded is List) {
+      final decoded = await Isolate.run(() => _decodeListJson(jsonString));
+      if (decoded.isNotEmpty) {
         _cachedJson = decoded;
         return decoded;
       }
@@ -266,15 +285,8 @@ class AthkarLocalDataSource {
     if (_cachedAsmaAllah != null) return _cachedAsmaAllah!;
     try {
       final jsonString = await rootBundle.loadString(_asmaJsonAssetPath);
-      final dynamic decoded = json.decode(jsonString);
-      if (decoded is List) {
-        final list = <AsmaAllahModel>[];
-        for (int i = 0; i < decoded.length; i++) {
-          final item = decoded[i];
-          if (item is Map<String, dynamic>) {
-            list.add(AsmaAllahModel.fromJson(item, i + 1));
-          }
-        }
+      final list = await Isolate.run(() => _parseAsmaJson(jsonString));
+      if (list.isNotEmpty) {
         _cachedAsmaAllah = list;
         return list;
       }

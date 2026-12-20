@@ -4423,6 +4423,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Memorize Surah {name}'**
   String hifzMemorizeSurahHeading(String name);
+
+  /// No description provided for @ayahReminderSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quranic Ayah Reminder'**
+  String get ayahReminderSectionTitle;
+
+  /// No description provided for @ayahReminderSwitchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Random Ayah Every 30 Minutes'**
+  String get ayahReminderSwitchLabel;
+
+  /// No description provided for @ayahReminderActiveSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Active • Sends a random Quranic verse every 30 minutes'**
+  String get ayahReminderActiveSubtitle;
+
+  /// No description provided for @ayahReminderDisabledSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get ayahReminderDisabledSubtitle;
 }
 
 class _AppLocalizationsDelegate

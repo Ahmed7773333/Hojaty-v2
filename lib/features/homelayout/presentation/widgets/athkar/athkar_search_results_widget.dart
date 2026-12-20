@@ -24,29 +24,30 @@ class AthkarSearchResultsWidget extends StatelessWidget {
       return AthkarEmptySearchWidget(onClear: onClear);
     }
 
-    return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(
-        16.w,
-        12.h,
-        16.w,
-        12.h + MediaQuery.paddingOf(context).bottom,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          AthkarSectionHeaderWidget(
-            title: context.strings.searchResults,
-            badgeText: '${results.length}',
+    return CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 12.h),
+          sliver: SliverToBoxAdapter(
+            child: AthkarSectionHeaderWidget(
+              title: context.strings.searchResults,
+              badgeText: '${results.length}',
+            ),
           ),
-          12.ver,
-          AthkarAllCategoriesListWidget(
+        ),
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(
+            16.w,
+            0,
+            16.w,
+            12.h + MediaQuery.paddingOf(context).bottom,
+          ),
+          sliver: AthkarAllCategoriesListWidget(
             categories: results,
             onCategoryTap: onCategoryTap,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

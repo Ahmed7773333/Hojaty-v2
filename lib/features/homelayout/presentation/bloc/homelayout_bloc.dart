@@ -175,6 +175,7 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
     on<CheckLocationUpdateEvent>(_onCheckLocationUpdate);
     on<SelectPrayerCityEvent>(_onSelectPrayerCity);
     on<ToggleSalawatReminderEvent>(_onToggleSalawatReminder);
+    on<ToggleAyahReminderEvent>(_onToggleAyahReminder);
     on<RefreshActiveAdhkarEvent>(_onRefreshActiveAdhkar);
     on<ChangeAsrMadhabEvent>(_onChangeAsrMadhab);
     on<ChangePrayerTimeOffsetEvent>(_onChangePrayerTimeOffset);
@@ -352,6 +353,7 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
                   HomeMockData.defaultAdhanSettings.preAdhanReminderMinutes,
             ),
             isSalawatReminderEnabled: UserHiveHelper.getSalawatReminderEnabled(),
+            isAyahReminderEnabled: UserHiveHelper.getAyahReminderEnabled(),
             asrMadhab: UserHiveHelper.getAsrMadhab(),
             prayerTimeOffsets: UserHiveHelper.getAllPrayerTimeOffsets(),
           ),
@@ -414,6 +416,7 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
                   HomeMockData.defaultAdhanSettings.preAdhanReminderMinutes,
             ),
             isSalawatReminderEnabled: UserHiveHelper.getSalawatReminderEnabled(),
+            isAyahReminderEnabled: UserHiveHelper.getAyahReminderEnabled(),
             asrMadhab: UserHiveHelper.getAsrMadhab(),
             prayerTimeOffsets: UserHiveHelper.getAllPrayerTimeOffsets(),
           ),
@@ -625,6 +628,10 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
         language: language,
       );
     }
+    final isAyahReminderEnabled = UserHiveHelper.getAyahReminderEnabled();
+    LocalNotificationService.scheduleAyahReminderNotification(
+      enabled: isAyahReminderEnabled,
+    );
   }
 
   FutureOr<void> _onLoadOccasions(
@@ -1354,6 +1361,28 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
       );
     } else {
       LocalNotificationService.cancelSalawatNotification();
+    }
+  }
+
+  void _onToggleAyahReminder(
+    ToggleAyahReminderEvent event,
+    Emitter<HomelayoutState> emit,
+  ) {
+    UserHiveHelper.setAyahReminderEnabled(event.enabled);
+    emit(
+      state.copyWith(
+        adhanSettings: state.adhanSettings.copyWith(
+          isAyahReminderEnabled: event.enabled,
+        ),
+      ),
+    );
+    if (event.enabled) {
+      LocalNotificationService.scheduleAyahReminderNotification(
+        enabled: true,
+        forceReschedule: true,
+      );
+    } else {
+      LocalNotificationService.cancelAyahReminderNotification();
     }
   }
 
