@@ -62,6 +62,20 @@ class TilawaWordAligner {
     return null;
   }
 
+  /// Returns a small window of tokens around [wordRef] for summary context.
+  static List<TilawaAlignedWord> extractWindow(
+    List<TilawaAlignedWord> alignedWords,
+    TilawaWordRef wordRef, {
+    int radius = 3,
+  }) {
+    if (alignedWords.isEmpty) return const <TilawaAlignedWord>[];
+    final targetIdx = alignedWords.indexWhere((token) => token.ref == wordRef);
+    if (targetIdx == -1) return alignedWords;
+    final start = (targetIdx - radius).clamp(0, alignedWords.length);
+    final end = (targetIdx + radius + 1).clamp(0, alignedWords.length);
+    return alignedWords.sublist(start, end);
+  }
+
   /// Compares two 1-based [TilawaWordRef]s in Quran order.
   static int compareRefs(TilawaWordRef a, TilawaWordRef b) {
     if (a.surah != b.surah) return a.surah.compareTo(b.surah);

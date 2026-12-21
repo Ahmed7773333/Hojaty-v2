@@ -19,6 +19,7 @@
 		11B000022EC3000000000003 /* HojatyAzanPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B000012EC3000000000003 /* HojatyAzanPlayer.swift */; };
 		11B000022EC3000000000004 /* HojatyFlipDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B000012EC3000000000004 /* HojatyFlipDetector.swift */; };
 		11B000022EC3000000000005 /* HojatyNotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B000012EC3000000000005 /* HojatyNotificationManager.swift */; };
+		11B000022EC3000000000006 /* TilawaChannelHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11B000012EC3000000000006 /* TilawaChannelHandler.swift */; };
 		11C000022EC3000000000001 /* book_abudawud in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000001 /* book_abudawud */; settings = {ASSET_TAGS = (book_abudawud, ); }; };
 		11C000022EC3000000000002 /* book_adab in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000002 /* book_adab */; settings = {ASSET_TAGS = (book_adab, ); }; };
 		11C000022EC3000000000003 /* book_ahmed in Resources */ = {isa = PBXBuildFile; fileRef = 11C000012EC3000000000003 /* book_ahmed */; settings = {ASSET_TAGS = (book_ahmed, ); }; };
@@ -76,6 +77,7 @@
 		5792135C79891713AEE35740 /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 32630224F559E4635650AFA0 /* Pods_RunnerTests.framework */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		7884E8682EC3CC0700C636F2 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */; };
+		8B38D45C3C644C7E44AE65CB /* Tilawa in Frameworks */ = {isa = PBXBuildFile; productRef = 052948DFC2F0D7D485AF4925 /* Tilawa */; };
 		8F19CAB7466E59E6F534E9E5 /* HojatyPrayerWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 521941A6A87B64EB774BA8E9 /* HojatyPrayerWidget.swift */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
@@ -141,6 +143,7 @@
 		11B000012EC3000000000003 /* HojatyAzanPlayer.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HojatyAzanPlayer.swift; sourceTree = "<group>"; };
 		11B000012EC3000000000004 /* HojatyFlipDetector.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HojatyFlipDetector.swift; sourceTree = "<group>"; };
 		11B000012EC3000000000005 /* HojatyNotificationManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HojatyNotificationManager.swift; sourceTree = "<group>"; };
+		11B000012EC3000000000006 /* TilawaChannelHandler.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TilawaChannelHandler.swift; sourceTree = "<group>"; };
 		11C000012EC3000000000001 /* book_abudawud */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_abudawud; sourceTree = "<group>"; };
 		11C000012EC3000000000002 /* book_adab */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_adab; sourceTree = "<group>"; };
 		11C000012EC3000000000003 /* book_ahmed */ = {isa = PBXFileReference; lastKnownFileType = folder; path = book_ahmed; sourceTree = "<group>"; };
@@ -228,6 +231,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4D20B725EF3BB65B5D915B42 /* Pods_Runner.framework in Frameworks */,
+				8B38D45C3C644C7E44AE65CB /* Tilawa in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -366,6 +370,7 @@
 				11B000012EC3000000000003 /* HojatyAzanPlayer.swift */,
 				11B000012EC3000000000004 /* HojatyFlipDetector.swift */,
 				11B000012EC3000000000005 /* HojatyNotificationManager.swift */,
+				11B000012EC3000000000006 /* TilawaChannelHandler.swift */,
 				11A000012EC3000000000001 /* azan.mp3 */,
 				11A000012EC3000000000002 /* madina_azan.mp3 */,
 				11A000012EC3000000000003 /* makka_azan.mp3 */,
@@ -465,6 +470,9 @@
 				7CA73E623217386E3909CC7C /* PBXTargetDependency */,
 			);
 			name = Runner;
+			packageProductDependencies = (
+				052948DFC2F0D7D485AF4925 /* Tilawa */,
+			);
 			productName = Runner;
 			productReference = 97C146EE1CF9000F007C117D /* Runner.app */;
 			productType = "com.apple.product-type.application";
@@ -565,6 +573,9 @@
 				Base,
 			);
 			mainGroup = 97C146E51CF9000F007C117D;
+			packageReferences = (
+				8E418DEC5E7127B85359C9A9 /* XCRemoteSwiftPackageReference "tilawa" */,
+			);
 			productRefGroup = 97C146EF1CF9000F007C117D /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -741,9 +752,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -784,6 +799,7 @@
 				11B000022EC3000000000003 /* HojatyAzanPlayer.swift in Sources */,
 				11B000022EC3000000000004 /* HojatyFlipDetector.swift in Sources */,
 				11B000022EC3000000000005 /* HojatyNotificationManager.swift in Sources */,
+				11B000022EC3000000000006 /* TilawaChannelHandler.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -866,7 +882,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.4;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = iphoneos;
@@ -911,7 +927,7 @@
 				DEVELOPMENT_TEAM = 2CG8TH9V69;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = HojatyPrayerWidget/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -994,7 +1010,7 @@
 				DEVELOPMENT_TEAM = 2CG8TH9V69;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = HojatyPrayerWidget/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1060,7 +1076,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.4;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -1111,7 +1127,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.4;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = iphoneos;
@@ -1184,7 +1200,7 @@
 				DEVELOPMENT_TEAM = 2CG8TH9V69;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = HojatyPrayerWidget/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.4;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1245,6 +1261,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8E418DEC5E7127B85359C9A9 /* XCRemoteSwiftPackageReference "tilawa" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/yazinsai/tilawa";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.5.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		052948DFC2F0D7D485AF4925 /* Tilawa */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8E418DEC5E7127B85359C9A9 /* XCRemoteSwiftPackageReference "tilawa" */;
+			productName = Tilawa;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 97C146E61CF9000F007C117D /* Project object */;
 }

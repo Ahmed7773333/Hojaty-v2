@@ -86,6 +86,8 @@ Future<void> initHifzInjector() async {
   injector.registerFactory<HifzRecitationCubit>(
     () => HifzRecitationCubit(
       engine: injector<TilawaEngine>(),
+      repository: injector<HifzRepository>(),
+      cacheManager: injector<AudioCacheManager>(),
       audioHandler: injector<HifzAudioHandler>(),
       recorderService: injector<HifzRecorderService>(),
       radioPlayerService: injector<RadioAudioPlayerService>(),

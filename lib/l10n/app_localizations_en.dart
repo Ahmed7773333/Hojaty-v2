@@ -2480,12 +2480,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'MashaAllah! No memorization mistakes detected.';
 
   @override
-  String hifzSmartReciteSummaryMistakesCount(int count) =>
-      '$count mistake(s) detected';
+  String hifzSmartReciteSummaryMistakesCount(int count) {
+    return '$count mistake(s) detected';
+  }
 
   @override
-  String hifzSmartReciteSummaryWordsReached(int count) =>
-      '$count word(s) followed';
+  String hifzSmartReciteSummaryWordsReached(int count) {
+    return '$count word(s) followed';
+  }
 
   @override
   String get hifzSmartReciteMicDenied =>
@@ -2499,15 +2501,149 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hifzSmartReciteOfflineModelTitle => 'Offline Recitation Model';
 
   @override
-  String hifzSmartReciteOfflineModelSize(String size) => '$size MB cached';
+  String hifzSmartReciteOfflineModelSize(String size) {
+    return '$size MB cached';
+  }
 
   @override
   String get hifzSmartReciteDeleteModel => 'Delete';
 
   @override
-  String get hifzSmartReciteModelNotDownloaded =>
-      'Not downloaded yet (~35 MB)';
+  String get hifzSmartReciteModelNotDownloaded => 'Not downloaded yet (~35 MB)';
 
   @override
   String get hifzSmartReciteModelDeleted => 'Offline recitation model deleted';
+
+  @override
+  String get hifzSmartReciteAccuracyLabel => 'Accuracy';
+
+  @override
+  String get hifzSmartReciteCoverageLabel => 'Progress';
+
+  @override
+  String get hifzSmartReciteDurationLabel => 'Duration';
+
+  @override
+  String hifzSmartReciteSelfCorrected(int count) {
+    return '$count self-corrected';
+  }
+
+  @override
+  String get hifzSmartReciteFilterAll => 'All';
+
+  @override
+  String get hifzSmartReciteFilterMemorization => 'Memorization';
+
+  @override
+  String get hifzSmartReciteFilterTajweed => 'Tajweed';
+
+  @override
+  String get hifzSmartReciteLowConfidence => 'Possible';
+
+  @override
+  String get hifzSmartRecitePlayAyahTooltip => 'Listen to this ayah';
+
+  @override
+  String get hifzSmartReciteMistakeShortVowel => 'Wrong vowel (harakah)';
+
+  @override
+  String get hifzSmartReciteMistakeConsonant => 'Letter pronunciation';
+
+  @override
+  String get hifzSmartReciteMistakeMissingShadda => 'Missing shadda';
+
+  @override
+  String get hifzSmartReciteMistakeMadd => 'Shortened madd';
+
+  @override
+  String get hifzSmartReciteMistakeTafkheem => 'Heavy/light letter';
+
+  @override
+  String get hifzSmartReciteMistakeGhunna => 'Short ghunna';
+
+  @override
+  String get hifzSmartReciteMistakeQalqalah => 'Missing qalqalah';
+
+  @override
+  String get hifzSmartReciteTipWrongWord =>
+      'Compare this word carefully with the Mushaf.';
+
+  @override
+  String get hifzSmartReciteTipOmittedWord =>
+      'This word was skipped during recitation.';
+
+  @override
+  String get hifzSmartReciteTipAddedWord => 'An extra word was recited here.';
+
+  @override
+  String get hifzSmartReciteTipSkippedPassage =>
+      'One or more ayahs were skipped from this point.';
+
+  @override
+  String get hifzSmartReciteTipShortVowel =>
+      'Check the fathah, kasrah, or dammah on this word.';
+
+  @override
+  String get hifzSmartReciteTipConsonant =>
+      'Focus on the articulation point (makhraj) of the letter.';
+
+  @override
+  String get hifzSmartReciteTipMissingShadda =>
+      'Emphasize and hold the doubled letter (shadda).';
+
+  @override
+  String get hifzSmartReciteTipMadd => 'Extend this obligatory madd longer.';
+
+  @override
+  String get hifzSmartReciteTipTafkheem =>
+      'Check whether the letter should be heavy or light.';
+
+  @override
+  String get hifzSmartReciteTipGhunna =>
+      'Hold the nasal sound (ghunna) for two counts.';
+
+  @override
+  String get hifzSmartReciteTipQalqalah =>
+      'Give this letter a clear echoing bounce (qalqalah).';
+
+  @override
+  String get quranJuzsShort => 'Juzs';
+
+  @override
+  String get quranJuzsQuartersTitle => 'Juzs & Quarters';
+
+  @override
+  String get quranJuzsSubtitle => '30 Juz • 60 Hizb • 240 Quarters';
+
+  @override
+  String get searchJuzsHint => 'Search by juz, surah, or page...';
+
+  @override
+  String get allJuzs => 'All';
+
+  @override
+  String get currentReadingPosition => 'Current';
+
+  @override
+  String pageRangeLabel(int start, int end) {
+    return 'Pages $start–$end';
+  }
+
+  @override
+  String get openJuz => 'Open';
+
+  @override
+  String get shareQuranPage => 'Share Page';
+
+  @override
+  String get shareQuranPageCaption => 'Read the Holy Quran on Hojaty';
+
+  @override
+  String get googlePlayLabel => 'Google Play';
+
+  @override
+  String get appStoreLabel => 'App Store';
+
+  @override
+  String get shareQuranPageError => 'Could not share page, please try again';
 }

@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hojaty/features/hifz/data/datasources/audio_cache_manager.dart';
+import 'package:hojaty/features/hifz/data/models/reciter_registry.dart';
+import 'package:hojaty/features/hifz/domain/entities/hifz_ayah_content.dart';
 import 'package:hojaty/features/hifz/domain/entities/tilawa/tilawa_checker_event.dart';
 import 'package:hojaty/features/hifz/domain/entities/tilawa/tilawa_download_progress.dart';
 import 'package:hojaty/features/hifz/domain/entities/tilawa/tilawa_event.dart';
@@ -9,26 +12,36 @@ import 'package:hojaty/features/hifz/domain/entities/tilawa/tilawa_mistake.dart'
 import 'package:hojaty/features/hifz/domain/entities/tilawa/tilawa_passage.dart';
 import 'package:hojaty/features/hifz/domain/entities/tilawa/tilawa_policy.dart';
 import 'package:hojaty/features/hifz/domain/entities/tilawa/tilawa_position_event.dart';
+import 'package:hojaty/features/hifz/domain/repositories/hifz_repository.dart';
 import 'package:hojaty/features/hifz/engine/hifz_audio_handler.dart';
 import 'package:hojaty/features/hifz/engine/hifz_platform_channel.dart';
 import 'package:hojaty/features/hifz/engine/hifz_recorder_service.dart';
 import 'package:hojaty/features/hifz/engine/tilawa_engine.dart';
 import 'package:hojaty/features/hifz/presentation/cubits/hifz_recitation_state.dart';
 import 'package:hojaty/features/radio/services/radio_audio_player_service.dart';
+import 'package:just_audio/just_audio.dart';
+import 'package:just_audio_background/just_audio_background.dart';
 
 /// Coordinates Tilawa model download, audio-session handoff, live tracking,
-/// progressive blind reveal, and mistake lifecycle for a single day slice.
+/// progressive blind reveal, mistake lifecycle, self-corrections, and ayah
+/// playback from the summary report.
 class HifzRecitationCubit extends Cubit<HifzRecitationState> {
   final TilawaEngine engine;
+  final HifzRepository repository;
+  final AudioCacheManager cacheManager;
   final HifzAudioHandler audioHandler;
   final HifzRecorderService recorderService;
   final RadioAudioPlayerService radioPlayerService;
 
   StreamSubscription<TilawaEvent>? _eventsSub;
   StreamSubscription<TilawaDownloadProgress>? _progressSub;
+  StreamSubscription<ProcessingState>? _audioCompleteSub;
+  DateTime? _sessionStartedAt;
 
   HifzRecitationCubit({
     required this.engine,
+    required this.repository,
+    required this.cacheManager,
     required this.audioHandler,
     required this.recorderService,
     required this.radioPlayerService,
@@ -41,6 +54,15 @@ class HifzRecitationCubit extends Cubit<HifzRecitationState> {
       _onDownloadProgress,
       onError: _onEngineError,
     );
+    _audioCompleteSub = audioHandler.processingStateStream.listen((procState) {
+      if (isClosed) return;
+      if (procState == ProcessingState.completed &&
+          state.playingAyahNumber != null) {
+        emit(
+          state.copyWith(clearPlayingAyah: true, isPlayingAyahLoading: false),
+        );
+      }
+    });
   }
 
   Future<void> prepareForPassage(TilawaPassage passage) async {
@@ -143,6 +165,7 @@ class HifzRecitationCubit extends Cubit<HifzRecitationState> {
 
     await _releaseCompetingAudio();
     await HifzPlatformChannel.setWakelock(true);
+    _sessionStartedAt = DateTime.now();
 
     emit(
       state.copyWith(
@@ -151,6 +174,10 @@ class HifzRecitationCubit extends Cubit<HifzRecitationState> {
         clearCurrentWord: true,
         reachedWords: const {},
         activeMistakes: const {},
+        selfCorrectedMistakes: const [],
+        sessionDurationSeconds: 0,
+        clearPlayingAyah: true,
+        isPlayingAyahLoading: false,
         isPermissionDenied: false,
         clearError: true,
       ),
@@ -164,6 +191,7 @@ class HifzRecitationCubit extends Cubit<HifzRecitationState> {
         ),
       );
     } on TilawaException catch (e) {
+      _sessionStartedAt = null;
       await HifzPlatformChannel.setWakelock(false);
       if (isClosed) return;
       emit(
@@ -174,6 +202,7 @@ class HifzRecitationCubit extends Cubit<HifzRecitationState> {
         ),
       );
     } catch (e) {
+      _sessionStartedAt = null;
       await HifzPlatformChannel.setWakelock(false);
       if (isClosed) return;
       emit(
@@ -186,6 +215,11 @@ class HifzRecitationCubit extends Cubit<HifzRecitationState> {
   }
 
   Future<void> stopSession({bool showSummary = true}) async {
+    final elapsedSeconds = _sessionStartedAt != null
+        ? DateTime.now().difference(_sessionStartedAt!).inSeconds
+        : state.sessionDurationSeconds;
+    _sessionStartedAt = null;
+
     await engine.stopSession();
     await HifzPlatformChannel.setWakelock(false);
     if (isClosed) return;
@@ -194,9 +228,73 @@ class HifzRecitationCubit extends Cubit<HifzRecitationState> {
         status: showSummary
             ? HifzRecitationStatus.summary
             : HifzRecitationStatus.ready,
+        sessionDurationSeconds: elapsedSeconds,
         clearError: true,
       ),
     );
+  }
+
+  Future<void> togglePlayAyah(
+    HifzAyahContent ayah, {
+    required bool isArabic,
+  }) async {
+    if (state.playingAyahNumber == ayah.ayahNumber) {
+      await stopAyahPlayback();
+      return;
+    }
+
+    emit(
+      state.copyWith(
+        playingAyahNumber: ayah.ayahNumber,
+        isPlayingAyahLoading: true,
+      ),
+    );
+
+    try {
+      final config = await repository.loadSessionConfig();
+      final reciter = ReciterRegistry.byId(config.reciterId);
+      await audioHandler.ensureInitialized();
+      final localPath = await cacheManager.getOrDownload(
+        reciter: reciter,
+        surah: ayah.surahId,
+        ayah: ayah.ayahNumber,
+        quality: config.audioQuality,
+      );
+      if (isClosed || state.playingAyahNumber != ayah.ayahNumber) return;
+
+      emit(state.copyWith(isPlayingAyahLoading: false));
+
+      final title = isArabic
+          ? 'سورة ${ayah.surahNameAr} — آية ${ayah.ayahNumber}'
+          : 'Surah ${ayah.surahNameEn} — Ayah ${ayah.ayahNumber}';
+      final artist = '${reciter.localizedName(isArabic)} • حجتي';
+
+      await audioHandler.playLocalAyah(
+        filePath: localPath,
+        mediaItem: MediaItem(
+          id: '${reciter.id}_${ayah.surahId}_${ayah.ayahNumber}',
+          title: title,
+          artist: artist,
+        ),
+        speed: config.playbackSpeed,
+      );
+    } catch (_) {
+      if (isClosed) return;
+      emit(
+        state.copyWith(clearPlayingAyah: true, isPlayingAyahLoading: false),
+      );
+    }
+  }
+
+  Future<void> stopAyahPlayback() async {
+    try {
+      await audioHandler.stop();
+    } catch (_) {}
+    if (!isClosed) {
+      emit(
+        state.copyWith(clearPlayingAyah: true, isPlayingAyahLoading: false),
+      );
+    }
   }
 
   void toggleBlindMode() {
@@ -209,6 +307,8 @@ class HifzRecitationCubit extends Cubit<HifzRecitationState> {
   }
 
   void resetForRetry() {
+    unawaited(stopAyahPlayback());
+    _sessionStartedAt = null;
     emit(
       state.copyWith(
         status: HifzRecitationStatus.ready,
@@ -216,6 +316,8 @@ class HifzRecitationCubit extends Cubit<HifzRecitationState> {
         clearCurrentWord: true,
         reachedWords: const {},
         activeMistakes: const {},
+        selfCorrectedMistakes: const [],
+        sessionDurationSeconds: 0,
         clearError: true,
       ),
     );
@@ -259,15 +361,29 @@ class HifzRecitationCubit extends Cubit<HifzRecitationState> {
       if (event.shouldDisplay) {
         nextMistakes[event.id] = TilawaMistake.fromCheckerEvent(event);
         emit(state.copyWith(activeMistakes: nextMistakes));
-      } else if (event.shouldDismiss && nextMistakes.containsKey(event.id)) {
-        nextMistakes.remove(event.id);
-        emit(state.copyWith(activeMistakes: nextMistakes));
+      } else if (event.shouldDismiss) {
+        final removed = nextMistakes.remove(event.id);
+        final nextCorrected = List<TilawaMistake>.from(
+          state.selfCorrectedMistakes,
+        );
+        if (event.state == 'resolved' &&
+            removed != null &&
+            !nextCorrected.any((m) => m.id == event.id)) {
+          nextCorrected.add(removed);
+        }
+        emit(
+          state.copyWith(
+            activeMistakes: nextMistakes,
+            selfCorrectedMistakes: nextCorrected,
+          ),
+        );
       }
     }
   }
 
   void _onEngineError(Object error) {
     if (isClosed) return;
+    _sessionStartedAt = null;
     unawaited(HifzPlatformChannel.setWakelock(false));
     final isDenied = error is TilawaException && error.isPermissionDenied;
     emit(
@@ -300,9 +416,12 @@ class HifzRecitationCubit extends Cubit<HifzRecitationState> {
   Future<void> close() async {
     await _eventsSub?.cancel();
     await _progressSub?.cancel();
+    await _audioCompleteSub?.cancel();
     await engine.stopSession();
+    try {
+      await audioHandler.stop();
+    } catch (_) {}
     await HifzPlatformChannel.setWakelock(false);
     return super.close();
   }
 }
-

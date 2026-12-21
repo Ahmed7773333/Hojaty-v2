@@ -6,6 +6,7 @@ import 'package:hojaty/features/hifz/domain/entities/tilawa/tilawa_event.dart';
 import 'package:hojaty/features/hifz/domain/entities/tilawa/tilawa_position_event.dart';
 import 'package:hojaty/features/hifz/domain/entities/tilawa/tilawa_unknown_event.dart';
 import 'package:hojaty/features/hifz/domain/entities/tilawa/tilawa_word_ref.dart';
+import 'package:hojaty/features/hifz/domain/utils/tilawa_error_formatter.dart';
 import 'package:hojaty/features/hifz/domain/utils/tilawa_word_aligner.dart';
 
 void main() {
@@ -147,6 +148,31 @@ void main() {
       expect(TilawaWordAligner.compareRefs(a, b) < 0, isTrue);
       expect(TilawaWordAligner.compareRefs(b, c) < 0, isTrue);
       expect(TilawaWordAligner.compareRefs(c, c), 0);
+    });
+
+    test('extracts a bounded context window around a target word', () {
+      final words = TilawaWordAligner.alignAyah(
+        surahId: 1,
+        ayahNumber: 1,
+        uthmaniText: 'كلمة١ كلمة٢ كلمة٣ كلمة٤ كلمة٥ كلمة٦ كلمة٧ كلمة٨',
+      );
+      final window = TilawaWordAligner.extractWindow(
+        words,
+        const TilawaWordRef(surah: 1, ayah: 1, word: 4),
+        radius: 1,
+      );
+      expect(window.map((w) => w.text).toList(), ['كلمة٣', 'كلمة٤', 'كلمة٥']);
+    });
+  });
+
+  group('TilawaErrorFormatter', () {
+    test('classifies memorization vs pronunciation and formats duration', () {
+      expect(TilawaErrorFormatter.isPronunciation('wrong_word'), isFalse);
+      expect(TilawaErrorFormatter.isPronunciation('omitted_word'), isFalse);
+      expect(TilawaErrorFormatter.isPronunciation('ghunna'), isTrue);
+      expect(TilawaErrorFormatter.isPronunciation('consonant_other'), isTrue);
+      expect(TilawaErrorFormatter.formatDuration(75), '01:15');
+      expect(TilawaErrorFormatter.formatDuration(-5), '00:00');
     });
   });
 }

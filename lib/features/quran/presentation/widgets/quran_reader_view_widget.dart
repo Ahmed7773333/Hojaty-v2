@@ -77,8 +77,9 @@ class _QuranReaderViewWidgetState extends State<QuranReaderViewWidget> {
           ? (widget.initialPage - 1) ~/ 2
           : (widget.initialPage - 1);
       if (_pageController.hasClients) {
-        _pageController.jumpToPage(newIndex);
+        _jumpAfterBuild(newIndex);
       } else {
+        _pageController.dispose();
         _pageController = PageController(initialPage: newIndex);
       }
       _precacheAdjacentPages(widget.initialPage, force: true);
@@ -88,10 +89,7 @@ class _QuranReaderViewWidgetState extends State<QuranReaderViewWidget> {
       final targetIndex = widget.isTwoPageMode
           ? (widget.initialPage - 1) ~/ 2
           : (widget.initialPage - 1);
-      if (_pageController.hasClients &&
-          _pageController.page?.round() != targetIndex) {
-        _pageController.jumpToPage(targetIndex);
-      }
+      _jumpAfterBuild(targetIndex);
       _precacheAdjacentPages(
         widget.initialPage,
         force:
@@ -99,6 +97,18 @@ class _QuranReaderViewWidgetState extends State<QuranReaderViewWidget> {
             oldWidget.qirat != widget.qirat,
       );
     }
+  }
+
+  /// jumpToPage dispatches onPageChanged synchronously, and the parent reacts
+  /// with setState/bloc events. Calling it from didUpdateWidget (mid-build)
+  /// throws "setState() called during build", so defer it to after the frame.
+  void _jumpAfterBuild(int targetIndex) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_pageController.hasClients) return;
+      if (_pageController.page?.round() != targetIndex) {
+        _pageController.jumpToPage(targetIndex);
+      }
+    });
   }
 
   void _precacheAdjacentPages(int centerPage, {bool force = false}) {

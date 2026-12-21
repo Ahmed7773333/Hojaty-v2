@@ -51,17 +51,19 @@ class _HifzRecitationBody extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: AppColors.transparent,
-      builder: (sheetContext) => HifzRecitationSummarySheet(
-        wordsReached: state.reachedWords.length,
-        mistakeCountsByClass: state.mistakeCountsByClass,
-        onRetry: () {
-          Navigator.of(sheetContext).pop();
-          cubit.resetForRetry();
-        },
-        onClose: () {
-          Navigator.of(sheetContext).pop();
-          cubit.resetForRetry();
-        },
+      builder: (sheetContext) => BlocProvider<HifzRecitationCubit>.value(
+        value: cubit,
+        child: HifzRecitationSummarySheet(
+          ayahs: args.ayahs,
+          onRetry: () {
+            Navigator.of(sheetContext).pop();
+            cubit.resetForRetry();
+          },
+          onClose: () {
+            Navigator.of(sheetContext).pop();
+            cubit.resetForRetry();
+          },
+        ),
       ),
     );
   }

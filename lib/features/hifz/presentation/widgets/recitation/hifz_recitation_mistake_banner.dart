@@ -1,6 +1,7 @@
 import 'package:hojaty/core/utils/extensions/context_extensions.dart';
 import 'package:hojaty/core/utils/screen_util_like.dart';
 import 'package:hojaty/features/hifz/domain/entities/tilawa/tilawa_mistake.dart';
+import 'package:hojaty/features/hifz/domain/utils/tilawa_error_formatter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HifzRecitationMistakeBanner extends StatelessWidget {
@@ -10,21 +11,6 @@ class HifzRecitationMistakeBanner extends StatelessWidget {
     super.key,
     required this.mistake,
   });
-
-  String _label(BuildContext context) {
-    switch (mistake.errorClass) {
-      case 'wrong_word':
-        return context.strings.hifzSmartReciteMistakeWrongWord;
-      case 'omitted_word':
-        return context.strings.hifzSmartReciteMistakeOmittedWord;
-      case 'added_word':
-        return context.strings.hifzSmartReciteMistakeAddedWord;
-      case 'skipped_passage':
-        return context.strings.hifzSmartReciteMistakeSkippedPassage;
-      default:
-        return context.strings.hifzSmartReciteMistakePronunciation;
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +30,7 @@ class HifzRecitationMistakeBanner extends StatelessWidget {
           8.hor,
           Expanded(
             child: Text(
-              '${_label(context)} • ${context.strings.ayahNumber(mistake.location.ayah)}',
+              '${TilawaErrorFormatter.label(context, mistake.errorClass)} • ${context.strings.ayahNumber(mistake.location.ayah)}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: context.textTheme.labelMedium?.copyWith(
@@ -58,4 +44,3 @@ class HifzRecitationMistakeBanner extends StatelessWidget {
     );
   }
 }
-

@@ -10,9 +10,9 @@ platform :android do
     end
 
     # Build the AAB with injected API keys and code obfuscation
-    sh "flutter build appbundle --release --dart-define-from-file=#{api_keys_path} --obfuscate --split-debug-info=#{symbols_dir}"
+    sh "flutter build appbundle --release --flavor prod --dart-define-from-file=#{api_keys_path} --obfuscate --split-debug-info=#{symbols_dir}"
 
-    aab_path = File.expand_path("../../build/app/outputs/bundle/release/app-release.aab")
+    aab_path = File.expand_path("../../build/app/outputs/bundle/prodRelease/app-prod-release.aab")
 
     unless File.exist?(aab_path)
       UI.user_error!("🚨 AAB not found at #{aab_path}")

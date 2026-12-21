@@ -2,6 +2,7 @@ import 'package:hojaty/core/di/injector.dart';
 import 'package:hojaty/features/quran/data/datasources/quran_checkpoint_local_data_source.dart';
 import 'package:hojaty/features/quran/data/datasources/quran_local_data_source.dart';
 import 'package:hojaty/features/quran/data/repositories/quran_repository_impl.dart';
+import 'package:hojaty/features/quran/data/services/quran_page_share_service.dart';
 import 'package:hojaty/features/quran/domain/repositories/quran_repository.dart';
 import 'package:hojaty/features/quran/domain/usecases/get_all_last_pages_usecase.dart';
 import 'package:hojaty/features/quran/domain/usecases/get_last_read_page_usecase.dart';
@@ -43,6 +44,11 @@ Future<void> initQuranInjector() async {
   );
   injector.registerLazySingleton(
     () => SaveSelectedQiratUseCase(injector()),
+  );
+
+  // Services
+  injector.registerLazySingleton<QuranPageShareService>(
+    () => const QuranPageShareService(),
   );
 
   // BLoC

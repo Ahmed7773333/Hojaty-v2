@@ -21,6 +21,9 @@ class RateAppHelper {
       return false;
     }
     final lastDate = UserHiveHelper.getLastRatePromptDate();
+    if (lastDate == null) {
+      return false;
+    }
     return lastDate != _todayKey();
   }
 
@@ -45,6 +48,12 @@ class RateAppHelper {
   }
 
   static Future<void> maybeShowDailyRateDialog(BuildContext context) async {
+    if (UserHiveHelper.getHasRatedApp()) return;
+    if (UserHiveHelper.getLastRatePromptDate() == null) {
+      // Skip on the first app open; seed today's date so the prompt starts on a subsequent day.
+      markPromptedToday();
+      return;
+    }
     if (!shouldPromptToday() || !context.mounted) return;
     markPromptedToday();
     await showDialog<void>(
