@@ -2,7 +2,7 @@ name: iOS TestFlight Deployment
 
 on:
   push:
-    branches: [ dev, ios-production ]
+    branches: [  ]
   workflow_dispatch:
 
 concurrency:
