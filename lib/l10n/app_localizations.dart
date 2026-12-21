@@ -4832,6 +4832,12 @@ abstract class AppLocalizations {
   /// **'Give this letter a clear echoing bounce (qalqalah).'**
   String get hifzSmartReciteTipQalqalah;
 
+  /// No description provided for @hifzSmartReciteLaunchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recite aloud & check mistakes offline'**
+  String get hifzSmartReciteLaunchSubtitle;
+
   /// No description provided for @quranJuzsShort.
   ///
   /// In en, this message translates to:

@@ -4,6 +4,7 @@ import 'package:hojaty/core/utils/screen_util_like.dart';
 import 'package:hojaty/features/hifz/domain/entities/day_slice.dart';
 import 'package:hojaty/features/hifz/domain/entities/hifz_ayah_content.dart';
 import 'package:hojaty/features/hifz/presentation/widgets/mushaf_overlay_view.dart';
+import 'package:hojaty/features/hifz/presentation/widgets/station/hifz_smart_recite_launch_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HifzScopedMushafView extends StatelessWidget {
@@ -20,6 +21,7 @@ class HifzScopedMushafView extends StatelessWidget {
   final VoidCallback onTogglePlay;
   final VoidCallback onToggleHide;
   final ValueChanged<int> onTapAyah;
+  final VoidCallback? onStartSmartRecite;
 
   const HifzScopedMushafView({
     super.key,
@@ -36,6 +38,7 @@ class HifzScopedMushafView extends StatelessWidget {
     required this.onTogglePlay,
     required this.onToggleHide,
     required this.onTapAyah,
+    this.onStartSmartRecite,
   });
 
   @override
@@ -97,6 +100,13 @@ class HifzScopedMushafView extends StatelessWidget {
           ),
         ),
         10.ver,
+        if (onStartSmartRecite != null) ...[
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            child: HifzSmartReciteLaunchButton(onPressed: onStartSmartRecite),
+          ),
+          10.ver,
+        ],
         Container(
           margin: EdgeInsets.fromLTRB(
             16.w,

@@ -20,6 +20,7 @@ import 'package:hojaty/features/hifz/presentation/widgets/station/hifz_day_ayah_
 import 'package:hojaty/features/hifz/presentation/widgets/station/hifz_day_checklist_tile.dart';
 import 'package:hojaty/features/hifz/presentation/widgets/station/hifz_day_section_header.dart';
 import 'package:hojaty/features/hifz/presentation/widgets/station/hifz_scoped_mushaf_view.dart';
+import 'package:hojaty/features/hifz/presentation/widgets/station/hifz_smart_recite_launch_button.dart';
 import 'package:hojaty/features/hifz/presentation/widgets/station/hifz_station_tab_selector.dart';
 import 'package:hojaty/shared/widgets/custom_elevated_button.dart';
 import 'package:material_ui/material_ui.dart';
@@ -250,12 +251,6 @@ class _HifzStationBody extends StatelessWidget {
                                     stationCubit.toggleHideDay(day.dayNumber),
                                 onOpenRecordings: () =>
                                     _openRecordings(context, day),
-                                onStartSmartRecite: () => _openSmartRecite(
-                                  context,
-                                  day,
-                                  state.ayahsByDay[day.dayNumber] ??
-                                      const <HifzAyahContent>[],
-                                ),
                                 onToggleCompleted: () =>
                                     hubCubit.toggleDayCompleted(
                                   surahId: args.surahId,
@@ -263,6 +258,19 @@ class _HifzStationBody extends StatelessWidget {
                                   dayNumber: day.dayNumber,
                                   ayahCount: day.ayahCount,
                                 ),
+                              ),
+                              10.ver,
+                              HifzSmartReciteLaunchButton(
+                                onPressed: (state.ayahsByDay[day.dayNumber] ??
+                                            const <HifzAyahContent>[])
+                                        .isEmpty
+                                    ? null
+                                    : () => _openSmartRecite(
+                                          context,
+                                          day,
+                                          state.ayahsByDay[day.dayNumber] ??
+                                              const <HifzAyahContent>[],
+                                        ),
                               ),
                               10.ver,
                               for (final ayah in (state.ayahsByDay[day.dayNumber] ??
@@ -331,6 +339,18 @@ class _HifzStationBody extends StatelessWidget {
                           onToggleHide: () => stationCubit
                               .toggleHideDay(selectedMushafDay.dayNumber),
                           onTapAyah: stationCubit.toggleRevealAyah,
+                          onStartSmartRecite: (state.ayahsByDay[
+                                          selectedMushafDay.dayNumber] ??
+                                      const <HifzAyahContent>[])
+                                  .isEmpty
+                              ? null
+                              : () => _openSmartRecite(
+                                    context,
+                                    selectedMushafDay,
+                                    state.ayahsByDay[
+                                            selectedMushafDay.dayNumber] ??
+                                        const <HifzAyahContent>[],
+                                  ),
                         ),
                       )
                     else

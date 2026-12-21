@@ -1028,5 +1028,6 @@
   "shareQuranPageCaption": "اقرأ القرآن الكريم عبر تطبيق حجتي",
   "googlePlayLabel": "جوجل بلاي",
   "appStoreLabel": "آب ستور",
-  "shareQuranPageError": "تعذر مشاركة الصفحة، يرجى المحاولة مرة أخرى"
+  "shareQuranPageError": "تعذر مشاركة الصفحة، يرجى المحاولة مرة أخرى",
+  "hifzSmartReciteLaunchSubtitle": "سمّع الورد بصوتك واكتشف الأخطاء دون إنترنت"
 }

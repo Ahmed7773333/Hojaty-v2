@@ -2619,4 +2619,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get shareQuranPageError =>
       'تعذر مشاركة الصفحة، يرجى المحاولة مرة أخرى';
+
+  @override
+  String get hifzSmartReciteLaunchSubtitle =>
+      'سمّع الورد بصوتك واكتشف الأخطاء دون إنترنت';
 }

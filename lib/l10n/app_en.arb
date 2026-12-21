@@ -1028,5 +1028,6 @@
   "shareQuranPageCaption": "Read the Holy Quran on Hojaty",
   "googlePlayLabel": "Google Play",
   "appStoreLabel": "App Store",
-  "shareQuranPageError": "Could not share page, please try again"
+  "shareQuranPageError": "Could not share page, please try again",
+  "hifzSmartReciteLaunchSubtitle": "Recite aloud & check mistakes offline"
 }

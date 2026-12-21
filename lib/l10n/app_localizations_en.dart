@@ -2646,4 +2646,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareQuranPageError => 'Could not share page, please try again';
+
+  @override
+  String get hifzSmartReciteLaunchSubtitle =>
+      'Recite aloud & check mistakes offline';
 }
