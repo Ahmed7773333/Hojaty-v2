@@ -32,6 +32,7 @@ class MainActivity : AudioServiceActivity() {
     private var flipMethodChannel: MethodChannel? = null
     private var notificationMethodChannel: MethodChannel? = null
     private var hifzPlatformChannel: MethodChannel? = null
+    private var tilawaChannelHandler: TilawaChannelHandler? = null
     private var sensorManager: SensorManager? = null
     private var compassListener: SensorEventListener? = null
     private var hifzRecorder: android.media.MediaRecorder? = null
@@ -575,6 +576,21 @@ class MainActivity : AudioServiceActivity() {
                 }
             }
         }
+
+        tilawaChannelHandler = TilawaChannelHandler(this).apply {
+            attach(flutterEngine)
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        if (tilawaChannelHandler?.onRequestPermissionsResult(requestCode, grantResults) == true) {
+            return
+        }
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 
     private fun stopHifzRecorderInternal() {
@@ -601,6 +617,8 @@ class MainActivity : AudioServiceActivity() {
         notificationMethodChannel = null
         hifzPlatformChannel?.setMethodCallHandler(null)
         hifzPlatformChannel = null
+        tilawaChannelHandler?.dispose()
+        tilawaChannelHandler = null
 
         compassListener?.let { listener ->
             try {

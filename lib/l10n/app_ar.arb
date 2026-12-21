@@ -933,5 +933,51 @@
   "ayahReminderSectionTitle": "آية وتدبر كل نصف ساعة",
   "ayahReminderSwitchLabel": "إشعار بآية عشوائية كل 30 دقيقة",
   "ayahReminderActiveSubtitle": "مفعل • يرسل لك آية قرآنية عشوائية كل 30 دقيقة",
-  "ayahReminderDisabledSubtitle": "معطّل"
+  "ayahReminderDisabledSubtitle": "معطّل",
+  "hifzSmartReciteTitle": "التسميع الذكي",
+  "hifzSmartReciteTooltip": "فحص التلاوة دون إنترنت",
+  "hifzSmartReciteDownloadTitle": "تحميل مساعد التسميع دون إنترنت",
+  "hifzSmartReciteDownloadBody": "يتم تحميل نحو ٣٥ ميجابايت لمرة واحدة لمتابعة تلاوتك كلمةً بكلمة ورصد أخطاء الحفظ على جهازك بالكامل. لا يغادر صوتك جهازك أبداً.",
+  "hifzSmartReciteDownloadButton": "تحميل والبدء",
+  "hifzSmartReciteStageModel": "جاري تحميل نموذج التلاوة…",
+  "hifzSmartReciteStageReference": "جاري تحميل فهرس كلمات القرآن…",
+  "hifzSmartReciteStageVerifier": "جاري تحميل مدقق النطق…",
+  "hifzSmartReciteStageWarmup": "جاري تجهيز المحرك على الجهاز…",
+  "hifzSmartReciteReady": "جاهز للاستماع",
+  "hifzSmartReciteStart": "ابدأ التسميع",
+  "hifzSmartReciteStop": "إيقاف وعرض الملخص",
+  "hifzSmartReciteRetry": "إعادة المقطع",
+  "hifzSmartReciteAcquiring": "جاري تحديد موضعك…",
+  "hifzSmartReciteListening": "جاري الاستماع…",
+  "hifzSmartReciteAmbiguous": "موضع متشابه — واصل التلاوة",
+  "hifzSmartReciteLost": "تعذر التتبع — أعد من آخر آية",
+  "hifzSmartReciteBlindMode": "إخفاء",
+  "hifzSmartReciteFollowMode": "متابعة",
+  "hifzSmartRecitePronunciationToggle": "النطق والتجويد",
+  "hifzSmartRecitePronunciationHint": "يفحص الحركات والشدة والمد والغنة والتفخيم والترقيق",
+  "hifzSmartReciteMistakeWrongWord": "كلمة خاطئة",
+  "hifzSmartReciteMistakeOmittedWord": "كلمة محذوفة",
+  "hifzSmartReciteMistakeAddedWord": "كلمة زائدة",
+  "hifzSmartReciteMistakeSkippedPassage": "مقطع متجاوز",
+  "hifzSmartReciteMistakePronunciation": "نطق / تجويد",
+  "hifzSmartReciteSummaryTitle": "ملخص التسميع",
+  "hifzSmartReciteSummaryNoMistakes": "ما شاء الله! لم تُرصد أي أخطاء في الحفظ.",
+  "hifzSmartReciteSummaryMistakesCount": "تم رصد {count} خطأ",
+  "@hifzSmartReciteSummaryMistakesCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "hifzSmartReciteSummaryWordsReached": "تمت متابعة {count} كلمة",
+  "@hifzSmartReciteSummaryWordsReached": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "hifzSmartReciteMicDenied": "إذن الميكروفون مطلوب لبدء التسميع الذكي.",
+  "hifzSmartReciteUnavailable": "التسميع الذكي غير متاح على هذه المنصة حالياً.",
+  "hifzSmartReciteOfflineModelTitle": "نموذج التسميع دون إنترنت",
+  "hifzSmartReciteOfflineModelSize": "{size} ميجابايت محفوظة",
+  "@hifzSmartReciteOfflineModelSize": {
+    "placeholders": { "size": { "type": "String" } }
+  },
+  "hifzSmartReciteDeleteModel": "حذف",
+  "hifzSmartReciteModelNotDownloaded": "غير محمل بعد (~٣٥ ميجابايت)",
+  "hifzSmartReciteModelDeleted": "تم حذف نموذج التسميع دون إنترنت"
 }

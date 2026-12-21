@@ -10,7 +10,10 @@ import 'package:hojaty/features/hifz/domain/usecases/calculate_spaced_review.dar
 import 'package:hojaty/features/hifz/engine/hifz_audio_handler.dart';
 import 'package:hojaty/features/hifz/engine/hifz_notification_scheduler.dart';
 import 'package:hojaty/features/hifz/engine/hifz_recorder_service.dart';
+import 'package:hojaty/features/hifz/engine/tilawa_engine.dart';
+import 'package:hojaty/features/hifz/engine/tilawa_platform_channel.dart';
 import 'package:hojaty/features/hifz/presentation/cubits/hifz_hub_cubit.dart';
+import 'package:hojaty/features/hifz/presentation/cubits/hifz_recitation_cubit.dart';
 import 'package:hojaty/features/hifz/presentation/cubits/hifz_station_cubit.dart';
 import 'package:hojaty/features/quran/data/datasources/quran_local_data_source.dart';
 import 'package:hojaty/features/quran/presentation/bloc/quran_bloc.dart';
@@ -58,6 +61,9 @@ Future<void> initHifzInjector() async {
   injector.registerLazySingleton<HifzRecorderService>(
     () => HifzRecorderService(),
   );
+  injector.registerLazySingleton<TilawaEngine>(
+    () => TilawaPlatformChannel(),
+  );
 
   // Cubits
   injector.registerLazySingleton<HifzHubCubit>(
@@ -75,6 +81,14 @@ Future<void> initHifzInjector() async {
       cacheManager: injector<AudioCacheManager>(),
       audioHandler: injector<HifzAudioHandler>(),
       recorderService: injector<HifzRecorderService>(),
+    ),
+  );
+  injector.registerFactory<HifzRecitationCubit>(
+    () => HifzRecitationCubit(
+      engine: injector<TilawaEngine>(),
+      audioHandler: injector<HifzAudioHandler>(),
+      recorderService: injector<HifzRecorderService>(),
+      radioPlayerService: injector<RadioAudioPlayerService>(),
     ),
   );
 }

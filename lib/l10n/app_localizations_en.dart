@@ -2389,4 +2389,125 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ayahReminderDisabledSubtitle => 'Disabled';
+
+  @override
+  String get hifzSmartReciteTitle => 'Smart Recitation';
+
+  @override
+  String get hifzSmartReciteTooltip => 'Offline recitation check';
+
+  @override
+  String get hifzSmartReciteDownloadTitle =>
+      'Download Offline Recitation Assistant';
+
+  @override
+  String get hifzSmartReciteDownloadBody =>
+      'Downloads ~35 MB once to follow your recitation word by word and detect memorization mistakes completely offline. Audio never leaves your device.';
+
+  @override
+  String get hifzSmartReciteDownloadButton => 'Download & Start';
+
+  @override
+  String get hifzSmartReciteStageModel => 'Downloading recitation model…';
+
+  @override
+  String get hifzSmartReciteStageReference => 'Downloading Quran word index…';
+
+  @override
+  String get hifzSmartReciteStageVerifier =>
+      'Downloading pronunciation verifier…';
+
+  @override
+  String get hifzSmartReciteStageWarmup => 'Preparing engine on device…';
+
+  @override
+  String get hifzSmartReciteReady => 'Ready to listen';
+
+  @override
+  String get hifzSmartReciteStart => 'Start Recitation';
+
+  @override
+  String get hifzSmartReciteStop => 'Stop & View Summary';
+
+  @override
+  String get hifzSmartReciteRetry => 'Retry Passage';
+
+  @override
+  String get hifzSmartReciteAcquiring => 'Finding your place…';
+
+  @override
+  String get hifzSmartReciteListening => 'Listening…';
+
+  @override
+  String get hifzSmartReciteAmbiguous => 'Repeated phrase — keep reciting';
+
+  @override
+  String get hifzSmartReciteLost => 'Could not lock — repeat from last ayah';
+
+  @override
+  String get hifzSmartReciteBlindMode => 'Blind';
+
+  @override
+  String get hifzSmartReciteFollowMode => 'Follow';
+
+  @override
+  String get hifzSmartRecitePronunciationToggle => 'Pronunciation & Tajweed';
+
+  @override
+  String get hifzSmartRecitePronunciationHint =>
+      'Checks vowels, shadda, madd, ghunna, and heavy/light letters';
+
+  @override
+  String get hifzSmartReciteMistakeWrongWord => 'Wrong word';
+
+  @override
+  String get hifzSmartReciteMistakeOmittedWord => 'Omitted word';
+
+  @override
+  String get hifzSmartReciteMistakeAddedWord => 'Added word';
+
+  @override
+  String get hifzSmartReciteMistakeSkippedPassage => 'Skipped passage';
+
+  @override
+  String get hifzSmartReciteMistakePronunciation => 'Pronunciation / Tajweed';
+
+  @override
+  String get hifzSmartReciteSummaryTitle => 'Recitation Summary';
+
+  @override
+  String get hifzSmartReciteSummaryNoMistakes =>
+      'MashaAllah! No memorization mistakes detected.';
+
+  @override
+  String hifzSmartReciteSummaryMistakesCount(int count) =>
+      '$count mistake(s) detected';
+
+  @override
+  String hifzSmartReciteSummaryWordsReached(int count) =>
+      '$count word(s) followed';
+
+  @override
+  String get hifzSmartReciteMicDenied =>
+      'Microphone permission is required for Smart Recitation.';
+
+  @override
+  String get hifzSmartReciteUnavailable =>
+      'Smart Recitation is not available on this platform yet.';
+
+  @override
+  String get hifzSmartReciteOfflineModelTitle => 'Offline Recitation Model';
+
+  @override
+  String hifzSmartReciteOfflineModelSize(String size) => '$size MB cached';
+
+  @override
+  String get hifzSmartReciteDeleteModel => 'Delete';
+
+  @override
+  String get hifzSmartReciteModelNotDownloaded =>
+      'Not downloaded yet (~35 MB)';
+
+  @override
+  String get hifzSmartReciteModelDeleted => 'Offline recitation model deleted';
 }

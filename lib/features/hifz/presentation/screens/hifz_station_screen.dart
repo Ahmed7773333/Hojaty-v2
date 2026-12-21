@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hojaty/config/routes/app_router.dart';
 import 'package:hojaty/core/di/injector.dart';
 import 'package:hojaty/core/utils/app_colors.dart';
 import 'package:hojaty/core/utils/app_share_helper.dart';
@@ -7,6 +8,7 @@ import 'package:hojaty/core/utils/screen_util_like.dart';
 import 'package:hojaty/core/widgets/liquid_glass_backdrop.dart';
 import 'package:hojaty/features/hifz/domain/entities/day_slice.dart';
 import 'package:hojaty/features/hifz/domain/entities/hifz_ayah_content.dart';
+import 'package:hojaty/features/hifz/domain/entities/hifz_recitation_route_args.dart';
 import 'package:hojaty/features/hifz/domain/entities/hifz_station_route_args.dart';
 import 'package:hojaty/features/hifz/presentation/cubits/hifz_hub_cubit.dart';
 import 'package:hojaty/features/hifz/presentation/cubits/hifz_hub_state.dart';
@@ -65,6 +67,24 @@ class _HifzStationBody extends StatelessWidget {
       builder: (_) => BlocProvider<HifzStationCubit>.value(
         value: stationCubit,
         child: HifzRecordingsSheet(day: day),
+      ),
+    );
+  }
+
+  void _openSmartRecite(
+    BuildContext context,
+    DaySlice day,
+    List<HifzAyahContent> ayahs,
+  ) {
+    if (ayahs.isEmpty) return;
+    context.pushNamed<void>(
+      AppRoutes.hifzRecitation,
+      extra: HifzRecitationRouteArgs(
+        surahId: args.surahId,
+        surahNameAr: ayahs.first.surahNameAr,
+        surahNameEn: ayahs.first.surahNameEn,
+        day: day,
+        ayahs: ayahs,
       ),
     );
   }
@@ -230,6 +250,12 @@ class _HifzStationBody extends StatelessWidget {
                                     stationCubit.toggleHideDay(day.dayNumber),
                                 onOpenRecordings: () =>
                                     _openRecordings(context, day),
+                                onStartSmartRecite: () => _openSmartRecite(
+                                  context,
+                                  day,
+                                  state.ayahsByDay[day.dayNumber] ??
+                                      const <HifzAyahContent>[],
+                                ),
                                 onToggleCompleted: () =>
                                     hubCubit.toggleDayCompleted(
                                   surahId: args.surahId,

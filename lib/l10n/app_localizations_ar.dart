@@ -2365,4 +2365,123 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ayahReminderDisabledSubtitle => 'معطّل';
+
+  @override
+  String get hifzSmartReciteTitle => 'التسميع الذكي';
+
+  @override
+  String get hifzSmartReciteTooltip => 'فحص التلاوة دون إنترنت';
+
+  @override
+  String get hifzSmartReciteDownloadTitle => 'تحميل مساعد التسميع دون إنترنت';
+
+  @override
+  String get hifzSmartReciteDownloadBody =>
+      'يتم تحميل نحو ٣٥ ميجابايت لمرة واحدة لمتابعة تلاوتك كلمةً بكلمة ورصد أخطاء الحفظ على جهازك بالكامل. لا يغادر صوتك جهازك أبداً.';
+
+  @override
+  String get hifzSmartReciteDownloadButton => 'تحميل والبدء';
+
+  @override
+  String get hifzSmartReciteStageModel => 'جاري تحميل نموذج التلاوة…';
+
+  @override
+  String get hifzSmartReciteStageReference => 'جاري تحميل فهرس كلمات القرآن…';
+
+  @override
+  String get hifzSmartReciteStageVerifier => 'جاري تحميل مدقق النطق…';
+
+  @override
+  String get hifzSmartReciteStageWarmup => 'جاري تجهيز المحرك على الجهاز…';
+
+  @override
+  String get hifzSmartReciteReady => 'جاهز للاستماع';
+
+  @override
+  String get hifzSmartReciteStart => 'ابدأ التسميع';
+
+  @override
+  String get hifzSmartReciteStop => 'إيقاف وعرض الملخص';
+
+  @override
+  String get hifzSmartReciteRetry => 'إعادة المقطع';
+
+  @override
+  String get hifzSmartReciteAcquiring => 'جاري تحديد موضعك…';
+
+  @override
+  String get hifzSmartReciteListening => 'جاري الاستماع…';
+
+  @override
+  String get hifzSmartReciteAmbiguous => 'موضع متشابه — واصل التلاوة';
+
+  @override
+  String get hifzSmartReciteLost => 'تعذر التتبع — أعد من آخر آية';
+
+  @override
+  String get hifzSmartReciteBlindMode => 'إخفاء';
+
+  @override
+  String get hifzSmartReciteFollowMode => 'متابعة';
+
+  @override
+  String get hifzSmartRecitePronunciationToggle => 'النطق والتجويد';
+
+  @override
+  String get hifzSmartRecitePronunciationHint =>
+      'يفحص الحركات والشدة والمد والغنة والتفخيم والترقيق';
+
+  @override
+  String get hifzSmartReciteMistakeWrongWord => 'كلمة خاطئة';
+
+  @override
+  String get hifzSmartReciteMistakeOmittedWord => 'كلمة محذوفة';
+
+  @override
+  String get hifzSmartReciteMistakeAddedWord => 'كلمة زائدة';
+
+  @override
+  String get hifzSmartReciteMistakeSkippedPassage => 'مقطع متجاوز';
+
+  @override
+  String get hifzSmartReciteMistakePronunciation => 'نطق / تجويد';
+
+  @override
+  String get hifzSmartReciteSummaryTitle => 'ملخص التسميع';
+
+  @override
+  String get hifzSmartReciteSummaryNoMistakes =>
+      'ما شاء الله! لم تُرصد أي أخطاء في الحفظ.';
+
+  @override
+  String hifzSmartReciteSummaryMistakesCount(int count) => 'تم رصد $count خطأ';
+
+  @override
+  String hifzSmartReciteSummaryWordsReached(int count) =>
+      'تمت متابعة $count كلمة';
+
+  @override
+  String get hifzSmartReciteMicDenied =>
+      'إذن الميكروفون مطلوب لبدء التسميع الذكي.';
+
+  @override
+  String get hifzSmartReciteUnavailable =>
+      'التسميع الذكي غير متاح على هذه المنصة حالياً.';
+
+  @override
+  String get hifzSmartReciteOfflineModelTitle => 'نموذج التسميع دون إنترنت';
+
+  @override
+  String hifzSmartReciteOfflineModelSize(String size) =>
+      '$size ميجابايت محفوظة';
+
+  @override
+  String get hifzSmartReciteDeleteModel => 'حذف';
+
+  @override
+  String get hifzSmartReciteModelNotDownloaded =>
+      'غير محمل بعد (~٣٥ ميجابايت)';
+
+  @override
+  String get hifzSmartReciteModelDeleted => 'تم حذف نموذج التسميع دون إنترنت';
 }

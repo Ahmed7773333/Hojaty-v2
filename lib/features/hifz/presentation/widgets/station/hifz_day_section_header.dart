@@ -17,6 +17,7 @@ class HifzDaySectionHeader extends StatelessWidget {
   final VoidCallback onToggleHide;
   final VoidCallback onOpenRecordings;
   final VoidCallback onToggleCompleted;
+  final VoidCallback? onStartSmartRecite;
 
   const HifzDaySectionHeader({
     super.key,
@@ -32,6 +33,7 @@ class HifzDaySectionHeader extends StatelessWidget {
     required this.onToggleHide,
     required this.onOpenRecordings,
     required this.onToggleCompleted,
+    this.onStartSmartRecite,
   });
 
   String _repeatLabel(BuildContext context) {
@@ -108,6 +110,22 @@ class HifzDaySectionHeader extends StatelessWidget {
               ],
             ),
           ),
+          if (onStartSmartRecite != null)
+            Tooltip(
+              message: context.strings.hifzSmartReciteTooltip,
+              child: InkWell(
+                onTap: onStartSmartRecite,
+                borderRadius: BorderRadius.circular(20.r),
+                child: Padding(
+                  padding: EdgeInsets.all(6.r),
+                  child: Icon(
+                    Icons.record_voice_over_rounded,
+                    color: AppColors.accentGold,
+                    size: 20.r,
+                  ),
+                ),
+              ),
+            ),
           InkWell(
             onTap: onOpenRecordings,
             borderRadius: BorderRadius.circular(20.r),

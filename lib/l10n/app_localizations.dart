@@ -4447,6 +4447,44 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Disabled'**
   String get ayahReminderDisabledSubtitle;
+
+  String get hifzSmartReciteTitle;
+  String get hifzSmartReciteTooltip;
+  String get hifzSmartReciteDownloadTitle;
+  String get hifzSmartReciteDownloadBody;
+  String get hifzSmartReciteDownloadButton;
+  String get hifzSmartReciteStageModel;
+  String get hifzSmartReciteStageReference;
+  String get hifzSmartReciteStageVerifier;
+  String get hifzSmartReciteStageWarmup;
+  String get hifzSmartReciteReady;
+  String get hifzSmartReciteStart;
+  String get hifzSmartReciteStop;
+  String get hifzSmartReciteRetry;
+  String get hifzSmartReciteAcquiring;
+  String get hifzSmartReciteListening;
+  String get hifzSmartReciteAmbiguous;
+  String get hifzSmartReciteLost;
+  String get hifzSmartReciteBlindMode;
+  String get hifzSmartReciteFollowMode;
+  String get hifzSmartRecitePronunciationToggle;
+  String get hifzSmartRecitePronunciationHint;
+  String get hifzSmartReciteMistakeWrongWord;
+  String get hifzSmartReciteMistakeOmittedWord;
+  String get hifzSmartReciteMistakeAddedWord;
+  String get hifzSmartReciteMistakeSkippedPassage;
+  String get hifzSmartReciteMistakePronunciation;
+  String get hifzSmartReciteSummaryTitle;
+  String get hifzSmartReciteSummaryNoMistakes;
+  String hifzSmartReciteSummaryMistakesCount(int count);
+  String hifzSmartReciteSummaryWordsReached(int count);
+  String get hifzSmartReciteMicDenied;
+  String get hifzSmartReciteUnavailable;
+  String get hifzSmartReciteOfflineModelTitle;
+  String hifzSmartReciteOfflineModelSize(String size);
+  String get hifzSmartReciteDeleteModel;
+  String get hifzSmartReciteModelNotDownloaded;
+  String get hifzSmartReciteModelDeleted;
 }
 
 class _AppLocalizationsDelegate
