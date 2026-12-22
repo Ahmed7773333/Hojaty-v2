@@ -29,9 +29,6 @@ class MushafPageImageResolver {
     QiratType qirat = QiratType.hafs,
   }) {
     final safePageNum = _safePage(pageNumber);
-    if (kDebugMode) {
-      return AssetImage('assets/debug/$safePageNum.png');
-    }
 
     if (basePath != null && basePath.isNotEmpty) {
       for (final file in _fileCandidates(
@@ -45,6 +42,10 @@ class MushafPageImageResolver {
       }
     }
 
+    if (kDebugMode) {
+      return AssetImage('assets/debug/$safePageNum.png');
+    }
+
     return AssetImage('assets/images/${qirat.folderName}/$safePageNum.png');
   }
 
@@ -54,10 +55,6 @@ class MushafPageImageResolver {
     QiratType qirat = QiratType.hafs,
   }) async {
     final safePageNum = _safePage(pageNumber);
-    if (kDebugMode) {
-      final data = await rootBundle.load('assets/debug/$safePageNum.png');
-      return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
-    }
 
     if (basePath != null && basePath.isNotEmpty) {
       for (final file in _fileCandidates(
@@ -69,6 +66,11 @@ class MushafPageImageResolver {
           return file.readAsBytes();
         }
       }
+    }
+
+    if (kDebugMode) {
+      final data = await rootBundle.load('assets/debug/$safePageNum.png');
+      return data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
     }
 
     final data = await rootBundle.load(

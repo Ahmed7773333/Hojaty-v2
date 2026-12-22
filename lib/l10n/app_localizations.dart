@@ -1502,6 +1502,12 @@ abstract class AppLocalizations {
   /// **'No results found'**
   String get quranNoResults;
 
+  /// No description provided for @quranSearchMentionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{mentions, plural, =1{Mentioned 1 time} other{Mentioned {mentions} times}} in {verses, plural, =1{1 verse} other{{verses} verses}}'**
+  String quranSearchMentionCount(int mentions, int verses);
+
   /// No description provided for @quranTafseer.
   ///
   /// In en, this message translates to:
@@ -4915,6 +4921,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recite aloud & check mistakes offline'**
   String get hifzSmartReciteLaunchSubtitle;
+
+  /// No description provided for @mushafSurahOrderLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'ترتيبها'**
+  String get mushafSurahOrderLabel;
+
+  /// No description provided for @mushafSurahAyatLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'آياتها'**
+  String get mushafSurahAyatLabel;
+
+  /// No description provided for @mushafJuzLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'الجزء'**
+  String get mushafJuzLabel;
+
+  /// No description provided for @mushafHizbLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'الحزب'**
+  String get mushafHizbLabel;
+
+  /// No description provided for @mushafQuarterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'ربع'**
+  String get mushafQuarterLabel;
+
+  /// No description provided for @mushafHalfLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'نصف'**
+  String get mushafHalfLabel;
+
+  /// No description provided for @mushafThreeQuartersLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'ثلاثة أرباع'**
+  String get mushafThreeQuartersLabel;
 }
 
 class _AppLocalizationsDelegate

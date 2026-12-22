@@ -264,6 +264,17 @@
   "quranSearch": "البحث",
   "quranSearchHint": "ابحث في آيات القرآن الكريم...",
   "quranNoResults": "لا توجد نتائج بحث",
+  "quranSearchMentionCount": "ذُكرت {mentions, plural, =1{مرة واحدة} =2{مرتين} few{{mentions} مرات} other{{mentions} مرة}} في {verses, plural, =1{آية واحدة} =2{آيتين} few{{verses} آيات} other{{verses} آية}}",
+  "@quranSearchMentionCount": {
+    "placeholders": {
+      "mentions": {
+        "type": "int"
+      },
+      "verses": {
+        "type": "int"
+      }
+    }
+  },
   "quranTafseer": "التفسير",
   "quranJuzs": "الأجزاء والأحزاب",
   "quranPageLabel": "صفحة",
@@ -1029,5 +1040,12 @@
   "googlePlayLabel": "جوجل بلاي",
   "appStoreLabel": "آب ستور",
   "shareQuranPageError": "تعذر مشاركة الصفحة، يرجى المحاولة مرة أخرى",
-  "hifzSmartReciteLaunchSubtitle": "سمّع الورد بصوتك واكتشف الأخطاء دون إنترنت"
+  "hifzSmartReciteLaunchSubtitle": "سمّع الورد بصوتك واكتشف الأخطاء دون إنترنت",
+  "mushafSurahOrderLabel": "ترتيبها",
+  "mushafSurahAyatLabel": "آياتها",
+  "mushafJuzLabel": "الجزء",
+  "mushafHizbLabel": "الحزب",
+  "mushafQuarterLabel": "ربع",
+  "mushafHalfLabel": "نصف",
+  "mushafThreeQuartersLabel": "ثلاثة أرباع"
 }

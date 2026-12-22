@@ -118,4 +118,34 @@ void main() {
     expect(model.versesContentEmaly?.first, 'بسم الله الرحمن الرحيم');
     expect(model.tafseer?.first, 'تفسير البسملة');
   });
+
+  test('QuranTextHelper.countOccurrences checks', () {
+    expect(
+      QuranTextHelper.countOccurrences('بسم الله الرحمن الرحيم', 'الله'),
+      1,
+    );
+    expect(
+      QuranTextHelper.countOccurrences('الله لا اله الا الله', 'الله'),
+      2,
+    );
+    expect(
+      QuranTextHelper.countOccurrences('اااا', 'اا'),
+      2,
+    );
+    expect(
+      QuranTextHelper.countOccurrences('بسم الله الرحمن الرحيم', 'موسى'),
+      0,
+    );
+    expect(QuranTextHelper.countOccurrences('', 'الله'), 0);
+    expect(QuranTextHelper.countOccurrences('بسم الله', ''), 0);
+
+    final normalizedText = QuranTextHelper.normalizeArabic(
+      'اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ ۖ اللَّهُ وَلِيُّ الَّذِينَ آمَنُوا',
+    );
+    final normalizedQuery = QuranTextHelper.normalizeArabic('الله');
+    expect(
+      QuranTextHelper.countOccurrences(normalizedText, normalizedQuery),
+      2,
+    );
+  });
 }

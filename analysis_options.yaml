@@ -13,6 +13,7 @@ analyzer:
   exclude:
     - build/**
     - l10n/
+    - lib/l10n/
     - android/**
     - ios/**
     - web/**

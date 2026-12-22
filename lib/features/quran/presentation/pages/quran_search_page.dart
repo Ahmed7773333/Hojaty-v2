@@ -9,6 +9,7 @@ import 'package:hojaty/features/quran/presentation/bloc/quran_bloc.dart';
 import 'package:hojaty/features/quran/presentation/bloc/quran_event.dart';
 import 'package:hojaty/features/quran/presentation/bloc/quran_state.dart';
 import 'package:hojaty/features/quran/presentation/widgets/quran_search_input_widget.dart';
+import 'package:hojaty/features/quran/presentation/widgets/quran_search_mention_count_widget.dart';
 import 'package:hojaty/features/quran/presentation/widgets/quran_search_result_card_widget.dart';
 
 class QuranSearchPage extends StatefulWidget {
@@ -85,7 +86,9 @@ class _QuranSearchPageState extends State<QuranSearchPage> {
       ),
       body: SafeArea(
         child: BlocBuilder<QuranBloc, QuranState>(
-          buildWhen: (prev, curr) => prev.searchResults != curr.searchResults,
+          buildWhen: (prev, curr) =>
+              prev.searchResults != curr.searchResults ||
+              prev.searchMentionCount != curr.searchMentionCount,
           builder: (context, state) {
             final results = state.searchResults;
             final query = _searchController.text.trim();
@@ -145,30 +148,44 @@ class _QuranSearchPageState extends State<QuranSearchPage> {
               );
             }
 
-            return ListView.builder(
-              scrollCacheExtent: const ScrollCacheExtent.pixels(500),
-              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
-              itemCount: results.length,
-              itemBuilder: (context, index) {
-                final result = results[index];
-                return QuranSearchResultCardWidget(
-                  result: result,
-                  onTap: (pageNum) {
-                    Navigator.of(context).pop(pageNum);
-                  },
-                  onTafseerTap: (hit) {
-                    final pageData = state.quranPages[hit.pageNum];
-                    context.pushNamed(
-                      AppRoutes.quranTafseer,
-                      extra: {
-                        'pageData': pageData,
-                        'pageNum': hit.pageNum,
-                        'highlightVerse': hit.verseNum,
-                      },
-                    );
-                  },
-                );
-              },
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                QuranSearchMentionCountWidget(
+                  mentionCount: state.searchMentionCount,
+                  verseCount: results.length,
+                ),
+                Expanded(
+                  child: ListView.builder(
+                    scrollCacheExtent: const ScrollCacheExtent.pixels(500),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 16.w,
+                      vertical: 10.h,
+                    ),
+                    itemCount: results.length,
+                    itemBuilder: (context, index) {
+                      final result = results[index];
+                      return QuranSearchResultCardWidget(
+                        result: result,
+                        onTap: (pageNum) {
+                          Navigator.of(context).pop(pageNum);
+                        },
+                        onTafseerTap: (hit) {
+                          final pageData = state.quranPages[hit.pageNum];
+                          context.pushNamed(
+                            AppRoutes.quranTafseer,
+                            extra: {
+                              'pageData': pageData,
+                              'pageNum': hit.pageNum,
+                              'highlightVerse': hit.verseNum,
+                            },
+                          );
+                        },
+                      );
+                    },
+                  ),
+                ),
+              ],
             );
           },
         ),

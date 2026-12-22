@@ -46,10 +46,7 @@ class HifzRecitationCubit extends Cubit<HifzRecitationState> {
     required this.recorderService,
     required this.radioPlayerService,
   }) : super(const HifzRecitationState()) {
-    _eventsSub = engine.events.listen(
-      _onEngineEvent,
-      onError: _onEngineError,
-    );
+    _eventsSub = engine.events.listen(_onEngineEvent, onError: _onEngineError);
     _progressSub = engine.progressStream.listen(
       _onDownloadProgress,
       onError: _onEngineError,
@@ -104,7 +101,7 @@ class HifzRecitationCubit extends Cubit<HifzRecitationState> {
             clearError: true,
           ),
         );
-        await engine.initialize(enablePronunciation: true);
+        await engine.initialize();
         if (isClosed) return;
         emit(state.copyWith(status: HifzRecitationStatus.ready));
         return;
@@ -136,7 +133,7 @@ class HifzRecitationCubit extends Cubit<HifzRecitationState> {
       ),
     );
     try {
-      await engine.initialize(enablePronunciation: true);
+      await engine.initialize();
       if (isClosed) return;
       final modelStatus = await engine.checkModelStatus();
       if (isClosed) return;
@@ -186,9 +183,7 @@ class HifzRecitationCubit extends Cubit<HifzRecitationState> {
     try {
       await engine.startMemorization(
         passage: passage,
-        policy: TilawaPolicy(
-          pronunciationEnabled: state.pronunciationEnabled,
-        ),
+        policy: TilawaPolicy(pronunciationEnabled: state.pronunciationEnabled),
       );
     } on TilawaException catch (e) {
       _sessionStartedAt = null;
@@ -280,9 +275,7 @@ class HifzRecitationCubit extends Cubit<HifzRecitationState> {
       );
     } catch (_) {
       if (isClosed) return;
-      emit(
-        state.copyWith(clearPlayingAyah: true, isPlayingAyahLoading: false),
-      );
+      emit(state.copyWith(clearPlayingAyah: true, isPlayingAyahLoading: false));
     }
   }
 
@@ -291,9 +284,7 @@ class HifzRecitationCubit extends Cubit<HifzRecitationState> {
       await audioHandler.stop();
     } catch (_) {}
     if (!isClosed) {
-      emit(
-        state.copyWith(clearPlayingAyah: true, isPlayingAyahLoading: false),
-      );
+      emit(state.copyWith(clearPlayingAyah: true, isPlayingAyahLoading: false));
     }
   }
 
@@ -357,7 +348,9 @@ class HifzRecitationCubit extends Cubit<HifzRecitationState> {
     }
 
     if (event is TilawaCheckerEvent) {
-      final nextMistakes = Map<String, TilawaMistake>.from(state.activeMistakes);
+      final nextMistakes = Map<String, TilawaMistake>.from(
+        state.activeMistakes,
+      );
       if (event.shouldDisplay) {
         nextMistakes[event.id] = TilawaMistake.fromCheckerEvent(event);
         emit(state.copyWith(activeMistakes: nextMistakes));

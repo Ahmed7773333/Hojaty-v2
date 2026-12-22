@@ -7,6 +7,7 @@ import 'package:hojaty/features/quran/data/models/page_data_model.dart';
 import 'package:hojaty/features/quran/domain/entities/qirat_type.dart';
 import 'package:hojaty/features/quran/presentation/bloc/quran_bloc.dart';
 import 'package:hojaty/features/quran/presentation/widgets/mushaf_night_mode_page_widget.dart';
+import 'package:hojaty/features/quran/presentation/widgets/mushaf_page_decorations_overlay_widget.dart';
 import 'package:hojaty/features/quran/presentation/widgets/quran_page_placeholder_widget.dart';
 import 'package:hojaty/features/quran/presentation/widgets/quran_verse_action_bottom_sheet_widget.dart';
 import 'package:hojaty/features/quran/presentation/widgets/quran_verse_highlight_painter.dart';
@@ -255,6 +256,13 @@ class _QuranPageImageWidgetState extends State<QuranPageImageWidget>
               fit: StackFit.expand,
               children: [
                 pageContent,
+                if (pageData != null)
+                  MushafPageDecorationsOverlayWidget(
+                    pageNumber: widget.pageNumber,
+                    pageData: pageData,
+                    qirat: widget.qirat,
+                    renderSize: renderSize,
+                  ),
                 if (bounds != null && bounds.isNotEmpty)
                   AnimatedBuilder(
                     animation: _highlightOpacityAnimation,

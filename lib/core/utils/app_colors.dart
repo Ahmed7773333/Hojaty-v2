@@ -86,6 +86,9 @@ class AppColors {
   static const Color mushafNightBackground = Color(0xFF121417);
   static const Color mushafNightText = Color(0xFFECEFF1);
   static const Color mushafNightAccent = Color(0xFFC5A059);
+  static const Color mushafDecorationLightFill = Color(0xFFF7F1E3);
+  static const Color mushafDecorationLightBorder = Color(0xFFA67C52);
+  static const Color mushafDecorationLightText = Color(0xFF2B2118);
 
   // Daily Story Card Palettes
   static const Color storyEmeraldTop = Color(0xFF122C28);

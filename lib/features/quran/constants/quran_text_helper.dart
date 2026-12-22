@@ -51,11 +51,18 @@ class QuranTextHelper {
     return QuranConstants.surahMap[surahNum];
   }
 
+  static String toArabicDigits(int number) {
+    return number
+        .toString()
+        .split('')
+        .map((d) => _arabicDigits[d] ?? d)
+        .join();
+  }
+
   static String getVerseEndSymbol(int verseNumber, {bool arabicNumeral = true}) {
     if (!arabicNumeral) return '\u06dd$verseNumber';
 
-    final digits = verseNumber.toString().split('');
-    final arabicNumeric = digits.map((d) => _arabicDigits[d] ?? d).join();
+    final arabicNumeric = toArabicDigits(verseNumber);
 
     return '\u06dd$arabicNumeric';
   }
@@ -129,5 +136,18 @@ class QuranTextHelper {
         .replaceAll('ـ', '');
 
     return normalized.replaceAll(_whitespaceRegex, ' ').trim();
+  }
+
+  static int countOccurrences(String normalizedText, String normalizedQuery) {
+    if (normalizedText.isEmpty || normalizedQuery.isEmpty) return 0;
+    int count = 0;
+    int start = 0;
+    while (true) {
+      final index = normalizedText.indexOf(normalizedQuery, start);
+      if (index == -1) break;
+      count++;
+      start = index + normalizedQuery.length;
+    }
+    return count;
   }
 }

@@ -17,6 +17,24 @@ class QuranJuzCatalog {
       for (final hizb in section.hizbs) ...hizb.quarters,
   ]);
 
+  static final Map<int, List<QuranQuarterItemModel>> _quartersByPage =
+      _buildQuartersByPage();
+
+  static Map<int, List<QuranQuarterItemModel>> _buildQuartersByPage() {
+    final map = <int, List<QuranQuarterItemModel>>{};
+    for (final quarter in allQuarters) {
+      map.putIfAbsent(quarter.pageNumber, () => []).add(quarter);
+    }
+    return Map.unmodifiable({
+      for (final entry in map.entries)
+        entry.key: List<QuranQuarterItemModel>.unmodifiable(entry.value),
+    });
+  }
+
+  static List<QuranQuarterItemModel> quartersForPage(int pageNumber) {
+    return _quartersByPage[pageNumber] ?? const [];
+  }
+
   static final RegExp _juzPrefixRegex = RegExp(
     r'^(?:juz|j|جزء|الجزء|ج)\s*(\d+)$',
     caseSensitive: false,
@@ -34,7 +52,7 @@ class QuranJuzCatalog {
     caseSensitive: false,
   );
   static final RegExp _latinSeparatorsRegex = RegExp(r'[\u2010-\u2015\-_]+');
-  static final RegExp _latinMarksRegex = RegExp(r"[ʼʻ’'`‘]+");
+  static final RegExp _latinMarksRegex = RegExp("[ʼʻ’'`‘]+");
   static final RegExp _whitespaceRegex = RegExp(r'\s+');
 
   static const Map<int, List<String>> _juzAliases = {
@@ -80,7 +98,9 @@ class QuranJuzCatalog {
         lastSurah,
         lastVerse,
       );
-      final endPage = computedEndPage >= startPage ? computedEndPage : startPage;
+      final endPage = computedEndPage >= startPage
+          ? computedEndPage
+          : startPage;
 
       final firstSurahNumber = juzInfo.surahs.first;
       final firstSurah = QuranConstants.surahMap[firstSurahNumber];

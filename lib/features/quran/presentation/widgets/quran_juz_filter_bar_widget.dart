@@ -1,11 +1,10 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:hojaty/config/theme/liquid_glass_border_edges.dart';
-import 'package:hojaty/config/theme/liquid_glass_surface_variant.dart';
 import 'package:hojaty/core/utils/app_colors.dart';
 import 'package:hojaty/core/utils/extensions/context_extensions.dart';
 import 'package:hojaty/core/utils/screen_util_like.dart';
 import 'package:hojaty/core/widgets/liquid_glass_container.dart';
 import 'package:hojaty/features/quran/presentation/widgets/quran_juz_chip_item_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 class QuranJuzFilterBarWidget extends StatelessWidget {
   final int? selectedJuz;
@@ -24,7 +23,6 @@ class QuranJuzFilterBarWidget extends StatelessWidget {
     final isDark = context.isDark;
 
     return LiquidGlassContainer(
-      variant: LiquidGlassSurfaceVariant.surface,
       borderEdges: LiquidGlassBorderEdges.bottomOnly,
       showShadow: false,
       fallbackDecoration: BoxDecoration(

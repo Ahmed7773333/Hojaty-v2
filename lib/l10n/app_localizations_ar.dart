@@ -752,6 +752,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quranNoResults => 'لا توجد نتائج بحث';
 
   @override
+  String quranSearchMentionCount(int mentions, int verses) {
+    String _temp0 = intl.Intl.pluralLogic(
+      mentions,
+      locale: localeName,
+      other: '$mentions مرة',
+      few: '$mentions مرات',
+      two: 'مرتين',
+      one: 'مرة واحدة',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      verses,
+      locale: localeName,
+      other: '$verses آية',
+      few: '$verses آيات',
+      two: 'آيتين',
+      one: 'آية واحدة',
+    );
+    return 'ذُكرت $_temp0 في $_temp1';
+  }
+
+  @override
   String get quranTafseer => 'التفسير';
 
   @override
@@ -2623,4 +2644,25 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get hifzSmartReciteLaunchSubtitle =>
       'سمّع الورد بصوتك واكتشف الأخطاء دون إنترنت';
+
+  @override
+  String get mushafSurahOrderLabel => 'ترتيبها';
+
+  @override
+  String get mushafSurahAyatLabel => 'آياتها';
+
+  @override
+  String get mushafJuzLabel => 'الجزء';
+
+  @override
+  String get mushafHizbLabel => 'الحزب';
+
+  @override
+  String get mushafQuarterLabel => 'ربع';
+
+  @override
+  String get mushafHalfLabel => 'نصف';
+
+  @override
+  String get mushafThreeQuartersLabel => 'ثلاثة أرباع';
 }

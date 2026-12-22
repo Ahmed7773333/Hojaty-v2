@@ -219,7 +219,7 @@ class QuranBloc extends Bloc<QuranEvent, QuranState> {
     final requestId = ++_searchRequestId;
     final query = event.query.trim();
     if (query.isEmpty || state.quranPages.isEmpty) {
-      emit(state.copyWith(searchResults: const []));
+      emit(state.copyWith(searchResults: const [], searchMentionCount: 0));
       return;
     }
 
@@ -227,10 +227,21 @@ class QuranBloc extends Bloc<QuranEvent, QuranState> {
     if (isClosed || requestId != _searchRequestId) return;
 
     final normalizedQuery = QuranTextHelper.normalizeArabic(query);
+    if (normalizedQuery.isEmpty) {
+      emit(state.copyWith(searchResults: const [], searchMentionCount: 0));
+      return;
+    }
+
     final List<QuranSearchResultModel> results = [];
+    int totalMentions = 0;
 
     for (final item in index) {
-      if (item.normalizedText.contains(normalizedQuery)) {
+      final occurrences = QuranTextHelper.countOccurrences(
+        item.normalizedText,
+        normalizedQuery,
+      );
+      if (occurrences > 0) {
+        totalMentions += occurrences;
         results.add(
           QuranSearchResultModel(
             surahNum: item.surahNum,
@@ -244,7 +255,7 @@ class QuranBloc extends Bloc<QuranEvent, QuranState> {
       }
     }
 
-    emit(state.copyWith(searchResults: results));
+    emit(state.copyWith(searchResults: results, searchMentionCount: totalMentions));
   }
 
   Future<void> _onSelectQirat(
@@ -267,28 +278,17 @@ class QuranBloc extends Bloc<QuranEvent, QuranState> {
   ) async {
     emit(state.copyWith(assetStatus: QuranAssetStatus.checking));
 
-    if (kDebugMode) {
-      final Map<QiratType, QuranAssetStatus> statuses = {
-        QiratType.hafs: QuranAssetStatus.downloaded,
-        for (final q in QiratType.values.where((q) => q != QiratType.hafs))
-          q: QuranAssetStatus.requiresDownload,
-      };
-      emit(
-        state.copyWith(
-          assetStatus: QuranAssetStatus.downloaded,
-          downloadProgress: 1.0,
-          qiratStatuses: statuses,
-        ),
-      );
-      return;
-    }
-
     try {
       final Map<QiratType, QuranAssetStatus> statuses = {};
+      AssetPackInfo? activeInfo;
+
       for (final q in QiratType.values) {
         final info = await PlayAssetDeliveryService.getAssetPackStatus(
           q.assetPackName,
         );
+        if (q == state.selectedQirat) {
+          activeInfo = info;
+        }
         if (info.isDownloaded && info.assetsPath != null) {
           statuses[q] = QuranAssetStatus.downloaded;
         } else {
@@ -296,11 +296,9 @@ class QuranBloc extends Bloc<QuranEvent, QuranState> {
         }
       }
 
-      final activePackName = state.selectedQirat.assetPackName;
-      final activeInfo = await PlayAssetDeliveryService.getAssetPackStatus(
-        activePackName,
-      );
-      if (activeInfo.isDownloaded && activeInfo.assetsPath != null) {
+      if (activeInfo != null &&
+          activeInfo.isDownloaded &&
+          activeInfo.assetsPath != null) {
         emit(
           state.copyWith(
             assetStatus: QuranAssetStatus.downloaded,
@@ -315,6 +313,7 @@ class QuranBloc extends Bloc<QuranEvent, QuranState> {
         emit(
           state.copyWith(
             assetStatus: QuranAssetStatus.requiresDownload,
+            clearAssetsPath: true,
             downloadProgress: 0.0,
             qiratStatuses: statuses,
           ),
@@ -324,6 +323,7 @@ class QuranBloc extends Bloc<QuranEvent, QuranState> {
       emit(
         state.copyWith(
           assetStatus: QuranAssetStatus.requiresDownload,
+          clearAssetsPath: true,
         ),
       );
     }
@@ -333,22 +333,41 @@ class QuranBloc extends Bloc<QuranEvent, QuranState> {
     StartDownloadQuranAssetEvent event,
     Emitter<QuranState> emit,
   ) async {
-    if (kDebugMode) {
-      final targetQirat = event.qirat ?? state.selectedQirat;
-      final updatedStatuses = Map<QiratType, QuranAssetStatus>.from(state.qiratStatuses);
-      updatedStatuses[targetQirat] = QuranAssetStatus.downloaded;
-      emit(
-        state.copyWith(
-          assetStatus: QuranAssetStatus.downloaded,
-          downloadProgress: 1.0,
-          qiratStatuses: updatedStatuses,
-        ),
-      );
-      return;
-    }
-
     final targetQirat = event.qirat ?? state.selectedQirat;
     final packName = targetQirat.assetPackName;
+
+    if (kDebugMode) {
+      final info = await PlayAssetDeliveryService.getAssetPackStatus(packName);
+      final isSelected = targetQirat == state.selectedQirat;
+      final updatedStatuses = Map<QiratType, QuranAssetStatus>.from(
+        state.qiratStatuses,
+      );
+      if (info.isDownloaded && info.assetsPath != null) {
+        updatedStatuses[targetQirat] = QuranAssetStatus.downloaded;
+        emit(
+          state.copyWith(
+            assetStatus: isSelected
+                ? QuranAssetStatus.downloaded
+                : state.assetStatus,
+            assetsPath: isSelected ? info.assetsPath : state.assetsPath,
+            downloadProgress: isSelected ? 1.0 : state.downloadProgress,
+            qiratStatuses: updatedStatuses,
+          ),
+        );
+      } else {
+        updatedStatuses[targetQirat] = QuranAssetStatus.downloaded;
+        emit(
+          state.copyWith(
+            assetStatus: isSelected
+                ? QuranAssetStatus.downloaded
+                : state.assetStatus,
+            downloadProgress: isSelected ? 1.0 : state.downloadProgress,
+            qiratStatuses: updatedStatuses,
+          ),
+        );
+      }
+      return;
+    }
 
     final updatedStatuses = Map<QiratType, QuranAssetStatus>.from(
       state.qiratStatuses,

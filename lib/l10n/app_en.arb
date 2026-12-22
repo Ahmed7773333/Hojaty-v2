@@ -264,6 +264,17 @@
   "quranSearch": "Search",
   "quranSearchHint": "Search Quran verses...",
   "quranNoResults": "No results found",
+  "quranSearchMentionCount": "{mentions, plural, =1{Mentioned 1 time} other{Mentioned {mentions} times}} in {verses, plural, =1{1 verse} other{{verses} verses}}",
+  "@quranSearchMentionCount": {
+    "placeholders": {
+      "mentions": {
+        "type": "int"
+      },
+      "verses": {
+        "type": "int"
+      }
+    }
+  },
   "quranTafseer": "Tafseer",
   "quranJuzs": "Juzs & Hizbs",
   "quranPageLabel": "Page",
@@ -1029,5 +1040,12 @@
   "googlePlayLabel": "Google Play",
   "appStoreLabel": "App Store",
   "shareQuranPageError": "Could not share page, please try again",
-  "hifzSmartReciteLaunchSubtitle": "Recite aloud & check mistakes offline"
+  "hifzSmartReciteLaunchSubtitle": "Recite aloud & check mistakes offline",
+  "mushafSurahOrderLabel": "ترتيبها",
+  "mushafSurahAyatLabel": "آياتها",
+  "mushafJuzLabel": "الجزء",
+  "mushafHizbLabel": "الحزب",
+  "mushafQuarterLabel": "ربع",
+  "mushafHalfLabel": "نصف",
+  "mushafThreeQuartersLabel": "ثلاثة أرباع"
 }

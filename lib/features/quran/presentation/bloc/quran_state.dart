@@ -20,6 +20,7 @@ class QuranState extends Equatable {
   final int currentPage;
   final bool isOverlayVisible;
   final List<QuranSearchResultModel> searchResults;
+  final int searchMentionCount;
   final QiratType selectedQirat;
   final QuranAssetStatus assetStatus;
   final String? assetsPath;
@@ -37,6 +38,7 @@ class QuranState extends Equatable {
     this.currentPage = 1,
     this.isOverlayVisible = true,
     this.searchResults = const [],
+    this.searchMentionCount = 0,
     this.selectedQirat = QiratType.hafs,
     this.assetStatus = QuranAssetStatus.checking,
     this.assetsPath,
@@ -55,6 +57,7 @@ class QuranState extends Equatable {
     int? currentPage,
     bool? isOverlayVisible,
     List<QuranSearchResultModel>? searchResults,
+    int? searchMentionCount,
     QiratType? selectedQirat,
     QuranAssetStatus? assetStatus,
     String? assetsPath,
@@ -74,6 +77,7 @@ class QuranState extends Equatable {
       currentPage: currentPage ?? this.currentPage,
       isOverlayVisible: isOverlayVisible ?? this.isOverlayVisible,
       searchResults: searchResults ?? this.searchResults,
+      searchMentionCount: searchMentionCount ?? this.searchMentionCount,
       selectedQirat: selectedQirat ?? this.selectedQirat,
       assetStatus: assetStatus ?? this.assetStatus,
       assetsPath: clearAssetsPath ? null : (assetsPath ?? this.assetsPath),
@@ -94,6 +98,7 @@ class QuranState extends Equatable {
         currentPage,
         isOverlayVisible,
         searchResults,
+        searchMentionCount,
         selectedQirat,
         assetStatus,
         assetsPath,

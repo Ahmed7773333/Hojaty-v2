@@ -1,7 +1,8 @@
 import 'dart:async';
 import 'dart:developer';
-import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'package:dio/dio.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hojaty/core/local/user_hive_helper.dart';
 import 'package:hojaty/core/utils/local_notification_service.dart';
 import 'package:hojaty/core/utils/location_service.dart';
@@ -49,8 +50,8 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
         final city = (data['city'] as String?)?.isNotEmpty == true
             ? data['city'] as String
             : (data['locality'] as String?)?.isNotEmpty == true
-                ? data['locality'] as String
-                : data['principalSubdivision'] as String?;
+            ? data['locality'] as String
+            : data['principalSubdivision'] as String?;
         final country = data['countryName'] as String?;
         if (city != null &&
             city.isNotEmpty &&
@@ -248,9 +249,7 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
     final windowOverrides = <PrayerType, ({String? start, String? end})>{};
 
     for (final type in PrayerType.values) {
-      notifOverrides[type] = UserHiveHelper.getPrayerNotification(
-        type.name,
-      );
+      notifOverrides[type] = UserHiveHelper.getPrayerNotification(type.name);
       final win = UserHiveHelper.getPrayerWindow(type.name);
       if (win != null) {
         windowOverrides[type] = (start: win['start'], end: win['end']);
@@ -268,11 +267,11 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
     final nextName = nextInfo.isSunrise
         ? (language == 'ar' ? 'الشروق' : 'Sunrise')
         : (nextInfo.nextType != null
-            ? PrayersHelper.getPrayerName(
-                nextInfo.nextType!,
-                language: language,
-              )
-            : '');
+              ? PrayersHelper.getPrayerName(
+                  nextInfo.nextType!,
+                  language: language,
+                )
+              : '');
     final progress = PrayersHelper.calculatePrayerProgress(
       now: now,
       previousTime: nextInfo.previousTime,
@@ -339,20 +338,23 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
             prayerSoundIds: UserHiveHelper.getAllPrayerAdhanSounds(),
             customMessageAr: UserHiveHelper.getAnaOsalyCustomMessageAr(),
             customMessageEn: UserHiveHelper.getAnaOsalyCustomMessageEn(),
-            isPreAdhanReminderEnabled: UserHiveHelper.getPreAdhanReminderEnabled(
-              defaultValue:
-                  HomeMockData.defaultAdhanSettings.isPreAdhanReminderEnabled,
-            ),
+            isPreAdhanReminderEnabled:
+                UserHiveHelper.getPreAdhanReminderEnabled(
+                  defaultValue: HomeMockData
+                      .defaultAdhanSettings
+                      .isPreAdhanReminderEnabled,
+                ),
             preAdhanReminderMinutes: UserHiveHelper.getPreAdhanReminderMinutes(
               defaultValue:
                   HomeMockData.defaultAdhanSettings.preAdhanReminderMinutes,
             ),
             prayerPreAdhanReminderMinutes:
                 UserHiveHelper.getAllPrayerPreAdhanReminderMinutes(
-              defaultMinutes:
-                  HomeMockData.defaultAdhanSettings.preAdhanReminderMinutes,
-            ),
-            isSalawatReminderEnabled: UserHiveHelper.getSalawatReminderEnabled(),
+                  defaultMinutes:
+                      HomeMockData.defaultAdhanSettings.preAdhanReminderMinutes,
+                ),
+            isSalawatReminderEnabled:
+                UserHiveHelper.getSalawatReminderEnabled(),
             isAyahReminderEnabled: UserHiveHelper.getAyahReminderEnabled(),
             asrMadhab: UserHiveHelper.getAsrMadhab(),
             prayerTimeOffsets: UserHiveHelper.getAllPrayerTimeOffsets(),
@@ -402,20 +404,23 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
             prayerSoundIds: UserHiveHelper.getAllPrayerAdhanSounds(),
             customMessageAr: UserHiveHelper.getAnaOsalyCustomMessageAr(),
             customMessageEn: UserHiveHelper.getAnaOsalyCustomMessageEn(),
-            isPreAdhanReminderEnabled: UserHiveHelper.getPreAdhanReminderEnabled(
-              defaultValue:
-                  HomeMockData.defaultAdhanSettings.isPreAdhanReminderEnabled,
-            ),
+            isPreAdhanReminderEnabled:
+                UserHiveHelper.getPreAdhanReminderEnabled(
+                  defaultValue: HomeMockData
+                      .defaultAdhanSettings
+                      .isPreAdhanReminderEnabled,
+                ),
             preAdhanReminderMinutes: UserHiveHelper.getPreAdhanReminderMinutes(
               defaultValue:
                   HomeMockData.defaultAdhanSettings.preAdhanReminderMinutes,
             ),
             prayerPreAdhanReminderMinutes:
                 UserHiveHelper.getAllPrayerPreAdhanReminderMinutes(
-              defaultMinutes:
-                  HomeMockData.defaultAdhanSettings.preAdhanReminderMinutes,
-            ),
-            isSalawatReminderEnabled: UserHiveHelper.getSalawatReminderEnabled(),
+                  defaultMinutes:
+                      HomeMockData.defaultAdhanSettings.preAdhanReminderMinutes,
+                ),
+            isSalawatReminderEnabled:
+                UserHiveHelper.getSalawatReminderEnabled(),
             isAyahReminderEnabled: UserHiveHelper.getAyahReminderEnabled(),
             asrMadhab: UserHiveHelper.getAsrMadhab(),
             prayerTimeOffsets: UserHiveHelper.getAllPrayerTimeOffsets(),
@@ -456,7 +461,9 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
       } catch (_) {}
     }
 
-    if (syncOccasionsData != null && getRamadanCheck != null && getOccasionsList != null) {
+    if (syncOccasionsData != null &&
+        getRamadanCheck != null &&
+        getOccasionsList != null) {
       await syncOccasionsData!();
       final updatedRamadan = await getRamadanCheck!(language: lang);
       final updatedOccasions = await getOccasionsList!(language: lang);
@@ -474,10 +481,7 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
           ),
         );
         _scheduleNotifications(state.prayerTimes, updatedOccasions, lang);
-        _syncHomeWidget(
-          language: lang,
-          hijriDate: updatedRamadan.hijriDate,
-        );
+        _syncHomeWidget(language: lang, hijriDate: updatedRamadan.hijriDate);
       }
     }
   }
@@ -512,7 +516,9 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
     CheckLocationUpdateEvent event,
     Emitter<HomelayoutState> emit,
   ) async {
-    final newCoords = await LocationService.getCurrentLocation(force: event.force);
+    final newCoords = await LocationService.getCurrentLocation(
+      force: event.force,
+    );
     if (newCoords != null) {
       final prayerData = _computePrayerState(
         dayOffset: state.selectedPrayerDayOffset,
@@ -535,7 +541,9 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
         longitude: newCoords.longitude,
       );
 
-      final resolvedCity = cityName.isNotEmpty ? cityName : state.prayerCityName;
+      final resolvedCity = cityName.isNotEmpty
+          ? cityName
+          : state.prayerCityName;
       emit(
         state.copyWith(
           prayerTimes: prayerData.prayerTimes,
@@ -624,9 +632,7 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
     }
     final isSalawatEnabled = UserHiveHelper.getSalawatReminderEnabled();
     if (isSalawatEnabled) {
-      LocalNotificationService.scheduleSalawatNotification(
-        language: language,
-      );
+      LocalNotificationService.scheduleSalawatNotification(language: language);
     }
     final isAyahReminderEnabled = UserHiveHelper.getAyahReminderEnabled();
     LocalNotificationService.scheduleAyahReminderNotification(
@@ -661,7 +667,9 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
           nextPrayerTime: prayerData.nextTime,
           nextPrayerType: prayerData.nextType,
           nextPrayerName: prayerData.nextName,
-          prayerCityName: cachedCityName.isNotEmpty ? cachedCityName : state.prayerCityName,
+          prayerCityName: cachedCityName.isNotEmpty
+              ? cachedCityName
+              : state.prayerCityName,
           previousPrayerTime: prayerData.previousTime,
           prayerProgress: prayerData.progress,
           banners: banners.isNotEmpty ? banners : state.banners,
@@ -690,7 +698,9 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
           nextPrayerTime: prayerData.nextTime,
           nextPrayerType: prayerData.nextType,
           nextPrayerName: prayerData.nextName,
-          prayerCityName: cachedCityName.isNotEmpty ? cachedCityName : state.prayerCityName,
+          prayerCityName: cachedCityName.isNotEmpty
+              ? cachedCityName
+              : state.prayerCityName,
           previousPrayerTime: prayerData.previousTime,
           prayerProgress: prayerData.progress,
           banners: banners.isNotEmpty ? banners : state.banners,
@@ -919,7 +929,9 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
     UserHiveHelper.setAsrMadhab(event.madhab);
     _recomputePrayersAfterSettingChange(
       emit,
-      updatedAdhanSettings: state.adhanSettings.copyWith(asrMadhab: event.madhab),
+      updatedAdhanSettings: state.adhanSettings.copyWith(
+        asrMadhab: event.madhab,
+      ),
     );
   }
 
@@ -1356,9 +1368,7 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
     );
     final lang = UserHiveHelper.getUser()?.language ?? 'ar';
     if (event.enabled) {
-      LocalNotificationService.scheduleSalawatNotification(
-        language: lang,
-      );
+      LocalNotificationService.scheduleSalawatNotification(language: lang);
     } else {
       LocalNotificationService.cancelSalawatNotification();
     }
@@ -1378,7 +1388,6 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
     );
     if (event.enabled) {
       LocalNotificationService.scheduleAyahReminderNotification(
-        enabled: true,
         forceReschedule: true,
       );
     } else {
@@ -1425,7 +1434,9 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
     SelectPrayerAdhanSoundEvent event,
     Emitter<HomelayoutState> emit,
   ) {
-    final updatedMap = Map<String, String>.from(state.adhanSettings.prayerSoundIds);
+    final updatedMap = Map<String, String>.from(
+      state.adhanSettings.prayerSoundIds,
+    );
     if (event.prayerType == null) {
       UserHiveHelper.setAllPrayersAdhanSound(event.soundId);
       const prayerNames = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];

@@ -48,39 +48,45 @@ void main() {
         const TilawaWordRef(surah: 1, ayah: 1, word: 2),
       );
 
-      final checkerConfirmed = TilawaEvent.fromJson({
-        'type': 'checker',
-        'id': 'm1',
-        'timeMs': 2400,
-        'state': 'confirmed',
-        'errorClass': 'wrong_word',
-        'location': {'surah': 1, 'ayah': 2, 'word': 3},
-        'confidence': 0.89,
-      }) as TilawaCheckerEvent;
+      final checkerConfirmed =
+          TilawaEvent.fromJson({
+                'type': 'checker',
+                'id': 'm1',
+                'timeMs': 2400,
+                'state': 'confirmed',
+                'errorClass': 'wrong_word',
+                'location': {'surah': 1, 'ayah': 2, 'word': 3},
+                'confidence': 0.89,
+              })
+              as TilawaCheckerEvent;
       expect(checkerConfirmed.shouldDisplay, isTrue);
       expect(checkerConfirmed.shouldDismiss, isFalse);
 
-      final checkerDue = TilawaEvent.fromJson({
-        'type': 'checker',
-        'id': 'm2',
-        'timeMs': 3100,
-        'state': 'suspected',
-        'due': true,
-        'errorClass': 'omitted_word',
-        'location': {'surah': 1, 'ayah': 2, 'word': 4},
-        'confidence': 0.81,
-      }) as TilawaCheckerEvent;
+      final checkerDue =
+          TilawaEvent.fromJson({
+                'type': 'checker',
+                'id': 'm2',
+                'timeMs': 3100,
+                'state': 'suspected',
+                'due': true,
+                'errorClass': 'omitted_word',
+                'location': {'surah': 1, 'ayah': 2, 'word': 4},
+                'confidence': 0.81,
+              })
+              as TilawaCheckerEvent;
       expect(checkerDue.shouldDisplay, isTrue);
 
-      final checkerResolved = TilawaEvent.fromJson({
-        'type': 'checker',
-        'id': 'm2',
-        'timeMs': 4000,
-        'state': 'resolved',
-        'errorClass': 'omitted_word',
-        'location': {'surah': 1, 'ayah': 2, 'word': 4},
-        'confidence': 0.81,
-      }) as TilawaCheckerEvent;
+      final checkerResolved =
+          TilawaEvent.fromJson({
+                'type': 'checker',
+                'id': 'm2',
+                'timeMs': 4000,
+                'state': 'resolved',
+                'errorClass': 'omitted_word',
+                'location': {'surah': 1, 'ayah': 2, 'word': 4},
+                'confidence': 0.81,
+              })
+              as TilawaCheckerEvent;
       expect(checkerResolved.shouldDismiss, isTrue);
 
       final unknown = TilawaEvent.fromJson({'type': 'future_event'});
@@ -88,7 +94,7 @@ void main() {
     });
 
     test('maps download progress keys to stages', () {
-      final refProgress = TilawaDownloadProgress.fromJson({
+      final refProgress = TilawaDownloadProgress.fromJson(const {
         'key': 'reference/ref-v3.json',
         'loaded': 400,
         'total': 800,
@@ -96,7 +102,7 @@ void main() {
       expect(refProgress.stage, TilawaDownloadStage.reference);
       expect(refProgress.fraction, 0.5);
 
-      final modelProgress = TilawaDownloadProgress.fromJson({
+      final modelProgress = TilawaDownloadProgress.fromJson(const {
         'key': 'tilawa-v3-lite-c16-l256-int8@1/model.onnx',
         'loaded': 100,
         'total': 100,
@@ -111,13 +117,17 @@ void main() {
       final words = TilawaWordAligner.alignAyah(
         surahId: 2,
         ayahNumber: 2,
-        uthmaniText: 'ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ',
+        uthmaniText:
+            'ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ',
       );
       final counted = words.where((w) => !w.isMarkOnly).toList();
       final marks = words.where((w) => w.isMarkOnly).toList();
       expect(marks.length, 2);
       expect(counted.length, 6);
-      expect(counted.first.ref, const TilawaWordRef(surah: 2, ayah: 2, word: 1));
+      expect(
+        counted.first.ref,
+        const TilawaWordRef(surah: 2, ayah: 2, word: 1),
+      );
       expect(counted.last.ref, const TilawaWordRef(surah: 2, ayah: 2, word: 6));
     });
 
@@ -176,4 +186,3 @@ void main() {
     });
   });
 }
-

@@ -45,7 +45,6 @@ class HifzRecitationMistakeRow extends StatelessWidget {
               uthmaniText: ayah!.uthmaniText,
             ),
             mistake.location,
-            radius: 3,
           )
         : const <TilawaAlignedWord>[];
 
@@ -56,9 +55,7 @@ class HifzRecitationMistakeRow extends StatelessWidget {
             ? AppColors.darkCardUnselected
             : AppColors.lightCardSelected,
         borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(
-          color: accentColor.withValues(alpha: 0.35),
-        ),
+        border: Border.all(color: accentColor.withValues(alpha: 0.35)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -136,7 +133,9 @@ class HifzRecitationMistakeRow extends StatelessWidget {
                                 ? Icons.stop_circle_rounded
                                 : Icons.volume_up_rounded,
                             size: 20.r,
-                            color: isPlaying ? accentColor : AppColors.accentGold,
+                            color: isPlaying
+                                ? accentColor
+                                : AppColors.accentGold,
                           ),
                   ),
                 ),

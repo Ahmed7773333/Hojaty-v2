@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
-import 'dart:ui' show Rect;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -155,8 +154,9 @@ class BooksRepository {
           ShareParams(
             files: [XFile(file.path)],
             text: book.titleAr,
-            sharePositionOrigin:
-                Platform.isIOS ? const Rect.fromLTWH(0, 0, 1, 1) : null,
+            sharePositionOrigin: Platform.isIOS
+                ? const Rect.fromLTWH(0, 0, 1, 1)
+                : null,
           ),
         );
         return true;
