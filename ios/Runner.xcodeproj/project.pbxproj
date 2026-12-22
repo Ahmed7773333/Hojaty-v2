@@ -463,6 +463,7 @@
 				950AEC47B930769940C4E123 /* Embed Foundation Extensions */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 				FBCF0E39484C9CF27CFB77FB /* [CP] Embed Pods Frameworks */,
+				A7E3C91D2D10000000000001 /* Patch onnxruntime MinimumOSVersion */,
 			);
 			buildRules = (
 			);
@@ -743,6 +744,21 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build";
+		};
+		A7E3C91D2D10000000000001 /* Patch onnxruntime MinimumOSVersion */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "Patch onnxruntime MinimumOSVersion";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nORT_FW=\"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/onnxruntime.framework\"\nORT_PLIST=\"${ORT_FW}/Info.plist\"\nif [ -f \"${ORT_PLIST}\" ]; then\n  OLD_MIN=$(/usr/libexec/PlistBuddy -c \"Print :MinimumOSVersion\" \"${ORT_PLIST}\" 2>/dev/null || echo \"<missing>\")\n  echo \"onnxruntime.framework MinimumOSVersion before: ${OLD_MIN} (target: ${IPHONEOS_DEPLOYMENT_TARGET})\"\n  /usr/libexec/PlistBuddy -c \"Set :MinimumOSVersion ${IPHONEOS_DEPLOYMENT_TARGET}\" \"${ORT_PLIST}\" 2>/dev/null || /usr/libexec/PlistBuddy -c \"Add :MinimumOSVersion string ${IPHONEOS_DEPLOYMENT_TARGET}\" \"${ORT_PLIST}\"\n  NEW_MIN=$(/usr/libexec/PlistBuddy -c \"Print :MinimumOSVersion\" \"${ORT_PLIST}\" 2>/dev/null || echo \"<missing>\")\n  echo \"onnxruntime.framework MinimumOSVersion after: ${NEW_MIN}\"\n  if [ \"${CODE_SIGNING_ALLOWED:-NO}\" = \"YES\" ] && [ -n \"${EXPANDED_CODE_SIGN_IDENTITY:-}\" ]; then\n    /usr/bin/codesign --force --sign \"${EXPANDED_CODE_SIGN_IDENTITY}\" --preserve-metadata=identifier,entitlements,flags \"${ORT_FW}\"\n  fi\nfi\n";
 		};
 		FBCF0E39484C9CF27CFB77FB /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;

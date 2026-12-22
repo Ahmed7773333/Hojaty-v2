@@ -17,6 +17,44 @@ class QuranJuzCatalog {
       for (final hizb in section.hizbs) ...hizb.quarters,
   ]);
 
+  static final RegExp _juzPrefixRegex = RegExp(
+    r'^(?:juz|j|جزء|الجزء|ج)\s*(\d+)$',
+    caseSensitive: false,
+  );
+  static final RegExp _hizbPrefixRegex = RegExp(
+    r'^(?:hizb|h|حزب|الحزب|ح)\s*(\d+)$',
+    caseSensitive: false,
+  );
+  static final RegExp _pagePrefixRegex = RegExp(
+    r'^(?:page|pg|p|صفحه|صفحة|ص)\s*(\d+)$',
+    caseSensitive: false,
+  );
+  static final RegExp _stripJuzWordRegex = RegExp(
+    r'^(?:juz|جزء|الجزء)\s+',
+    caseSensitive: false,
+  );
+  static final RegExp _latinSeparatorsRegex = RegExp(r'[\u2010-\u2015\-_]+');
+  static final RegExp _latinMarksRegex = RegExp(r"[ʼʻ’'`‘]+");
+  static final RegExp _whitespaceRegex = RegExp(r'\s+');
+
+  static const Map<int, List<String>> _juzAliases = {
+    29: ['tabarak', 'تبارك'],
+    30: ['amma', 'عم'],
+  };
+
+  static const Map<String, String> _transliterationMap = {
+    'ā': 'a',
+    'ī': 'i',
+    'ū': 'u',
+    'ē': 'e',
+    'ō': 'o',
+    'ṣ': 's',
+    'ḍ': 'd',
+    'ṭ': 't',
+    'ẓ': 'z',
+    'ḥ': 'h',
+  };
+
   static List<QuranJuzSectionModel> _buildSections() {
     final result = <QuranJuzSectionModel>[];
 
@@ -124,6 +162,22 @@ class QuranJuzCatalog {
     return active;
   }
 
+  static String _normalizeEnglish(String text) {
+    if (text.isEmpty) return '';
+    final buffer = StringBuffer();
+    final lower = QuranTextHelper.normalizeDigits(text).toLowerCase();
+    for (int i = 0; i < lower.length; i++) {
+      final ch = lower[i];
+      buffer.write(_transliterationMap[ch] ?? ch);
+    }
+    return buffer
+        .toString()
+        .replaceAll(_latinMarksRegex, '')
+        .replaceAll(_latinSeparatorsRegex, ' ')
+        .replaceAll(_whitespaceRegex, ' ')
+        .trim();
+  }
+
   static List<QuranJuzSectionModel> filter({
     int? selectedJuz,
     String query = '',
@@ -134,20 +188,83 @@ class QuranJuzCatalog {
       list = list.where((section) => section.juzNumber == selectedJuz);
     }
 
-    final trimmed = query.trim();
-    if (trimmed.isEmpty) {
+    final normalizedDigits = QuranTextHelper.normalizeDigits(query).trim();
+    if (normalizedDigits.isEmpty) {
       return list.toList(growable: false);
     }
 
-    final lower = trimmed.toLowerCase();
-    final normalizedArabic = QuranTextHelper.normalizeArabic(trimmed);
-    final parsedNumber = int.tryParse(trimmed);
+    // 1. Explicit scoped numeric queries: "juz 3", "الجزء ٣", "hizb 4", "صفحة 100"
+    final juzMatch = _juzPrefixRegex.firstMatch(normalizedDigits);
+    if (juzMatch != null) {
+      final target = int.tryParse(juzMatch.group(1)!);
+      return list
+          .where((section) => section.juzNumber == target)
+          .toList(growable: false);
+    }
 
-    return list.where((section) {
-      if (parsedNumber != null) {
-        if (section.juzNumber == parsedNumber) return true;
-        if (section.containsPage(parsedNumber)) return true;
-        if (section.hizbs.any((h) => h.hizbNumber == parsedNumber)) return true;
+    final hizbMatch = _hizbPrefixRegex.firstMatch(normalizedDigits);
+    if (hizbMatch != null) {
+      final target = int.tryParse(hizbMatch.group(1)!);
+      return list
+          .where((section) => section.hizbs.any((h) => h.hizbNumber == target))
+          .toList(growable: false);
+    }
+
+    final pageMatch = _pagePrefixRegex.firstMatch(normalizedDigits);
+    if (pageMatch != null) {
+      final target = int.tryParse(pageMatch.group(1)!);
+      if (target == null) return const [];
+      return list
+          .where((section) => section.containsPage(target))
+          .toList(growable: false);
+    }
+
+    // 2. Bare numeric query in any numeral script (e.g. "2", "٢", "۲", "05")
+    final parsedNumber = int.tryParse(normalizedDigits);
+    if (parsedNumber != null) {
+      final ranked = <(int score, QuranJuzSectionModel section)>[];
+      for (final section in list) {
+        if (section.juzNumber == parsedNumber) {
+          ranked.add((0, section));
+        } else if (section.hizbs.any((h) => h.hizbNumber == parsedNumber)) {
+          ranked.add((1, section));
+        } else if (section.containsPage(parsedNumber)) {
+          ranked.add((2, section));
+        }
+      }
+      ranked.sort((a, b) {
+        final byScore = a.$1.compareTo(b.$1);
+        return byScore != 0
+            ? byScore
+            : a.$2.juzNumber.compareTo(b.$2.juzNumber);
+      });
+      return ranked.map((e) => e.$2).toList(growable: false);
+    }
+
+    // 3. Text query: Arabic ordinals, aliases, Arabic/English surah names
+    final strippedText = normalizedDigits.replaceFirst(_stripJuzWordRegex, '');
+    final normalizedArabic = QuranTextHelper.normalizeArabic(strippedText);
+    final normalizedEnglish = _normalizeEnglish(strippedText);
+    final compactEnglish = normalizedEnglish.replaceAll(' ', '');
+
+    final ranked = <(int score, QuranJuzSectionModel section)>[];
+    for (final section in list) {
+      int? bestScore;
+
+      final aliases = _juzAliases[section.juzNumber];
+      if (aliases != null) {
+        for (final alias in aliases) {
+          if (normalizedArabic == alias || normalizedEnglish == alias) {
+            bestScore = 0;
+            break;
+          }
+          if ((normalizedArabic.isNotEmpty &&
+                  alias.contains(normalizedArabic)) ||
+              (normalizedEnglish.isNotEmpty &&
+                  alias.contains(normalizedEnglish))) {
+            bestScore = _minScore(bestScore, 1);
+          }
+        }
       }
 
       final arabicOrdinal = QuranTextHelper.normalizeArabic(
@@ -155,26 +272,40 @@ class QuranJuzCatalog {
       );
       if (normalizedArabic.isNotEmpty &&
           arabicOrdinal.contains(normalizedArabic)) {
-        return true;
-      }
-
-      if ('juz ${section.juzNumber}'.contains(lower)) {
-        return true;
+        bestScore = _minScore(bestScore, 1);
       }
 
       for (final surahNumber in section.surahNumbers) {
         final surah = QuranConstants.surahMap[surahNumber];
         if (surah == null) continue;
-        if (surah.englishName.toLowerCase().contains(lower)) return true;
-        if (normalizedArabic.isNotEmpty &&
-            QuranTextHelper.normalizeArabic(
-              surah.name,
-            ).contains(normalizedArabic)) {
-          return true;
+
+        final isStartSurah = surahNumber == section.startSurahNumber;
+        final arName = QuranTextHelper.normalizeArabic(surah.name);
+        if (normalizedArabic.isNotEmpty && arName.contains(normalizedArabic)) {
+          bestScore = _minScore(bestScore, isStartSurah ? 1 : 2);
+        }
+
+        final enName = _normalizeEnglish(surah.englishName);
+        final enCompact = enName.replaceAll(' ', '');
+        if (normalizedEnglish.isNotEmpty &&
+            (enName.contains(normalizedEnglish) ||
+                enCompact.contains(compactEnglish))) {
+          bestScore = _minScore(bestScore, isStartSurah ? 1 : 2);
         }
       }
 
-      return false;
-    }).toList(growable: false);
+      if (bestScore != null) {
+        ranked.add((bestScore, section));
+      }
+    }
+
+    ranked.sort((a, b) {
+      final byScore = a.$1.compareTo(b.$1);
+      return byScore != 0 ? byScore : a.$2.juzNumber.compareTo(b.$2.juzNumber);
+    });
+    return ranked.map((e) => e.$2).toList(growable: false);
   }
+
+  static int _minScore(int? current, int candidate) =>
+      current == null || candidate < current ? candidate : current;
 }
