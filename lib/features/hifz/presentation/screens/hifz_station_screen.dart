@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hojaty/config/routes/app_router.dart';
 import 'package:hojaty/core/di/injector.dart';
 import 'package:hojaty/core/utils/app_colors.dart';
 import 'package:hojaty/core/utils/app_share_helper.dart';
@@ -7,6 +8,7 @@ import 'package:hojaty/core/utils/screen_util_like.dart';
 import 'package:hojaty/core/widgets/liquid_glass_backdrop.dart';
 import 'package:hojaty/features/hifz/domain/entities/day_slice.dart';
 import 'package:hojaty/features/hifz/domain/entities/hifz_ayah_content.dart';
+import 'package:hojaty/features/hifz/domain/entities/hifz_recitation_route_args.dart';
 import 'package:hojaty/features/hifz/domain/entities/hifz_station_route_args.dart';
 import 'package:hojaty/features/hifz/presentation/cubits/hifz_hub_cubit.dart';
 import 'package:hojaty/features/hifz/presentation/cubits/hifz_hub_state.dart';
@@ -18,6 +20,7 @@ import 'package:hojaty/features/hifz/presentation/widgets/station/hifz_day_ayah_
 import 'package:hojaty/features/hifz/presentation/widgets/station/hifz_day_checklist_tile.dart';
 import 'package:hojaty/features/hifz/presentation/widgets/station/hifz_day_section_header.dart';
 import 'package:hojaty/features/hifz/presentation/widgets/station/hifz_scoped_mushaf_view.dart';
+import 'package:hojaty/features/hifz/presentation/widgets/station/hifz_smart_recite_launch_button.dart';
 import 'package:hojaty/features/hifz/presentation/widgets/station/hifz_station_tab_selector.dart';
 import 'package:hojaty/shared/widgets/custom_elevated_button.dart';
 import 'package:material_ui/material_ui.dart';
@@ -65,6 +68,24 @@ class _HifzStationBody extends StatelessWidget {
       builder: (_) => BlocProvider<HifzStationCubit>.value(
         value: stationCubit,
         child: HifzRecordingsSheet(day: day),
+      ),
+    );
+  }
+
+  void _openSmartRecite(
+    BuildContext context,
+    DaySlice day,
+    List<HifzAyahContent> ayahs,
+  ) {
+    if (ayahs.isEmpty) return;
+    context.pushNamed<void>(
+      AppRoutes.hifzRecitation,
+      extra: HifzRecitationRouteArgs(
+        surahId: args.surahId,
+        surahNameAr: ayahs.first.surahNameAr,
+        surahNameEn: ayahs.first.surahNameEn,
+        day: day,
+        ayahs: ayahs,
       ),
     );
   }
@@ -239,6 +260,19 @@ class _HifzStationBody extends StatelessWidget {
                                 ),
                               ),
                               10.ver,
+                              HifzSmartReciteLaunchButton(
+                                onPressed: (state.ayahsByDay[day.dayNumber] ??
+                                            const <HifzAyahContent>[])
+                                        .isEmpty
+                                    ? null
+                                    : () => _openSmartRecite(
+                                          context,
+                                          day,
+                                          state.ayahsByDay[day.dayNumber] ??
+                                              const <HifzAyahContent>[],
+                                        ),
+                              ),
+                              10.ver,
                               for (final ayah in (state.ayahsByDay[day.dayNumber] ??
                                   const <HifzAyahContent>[])) ...[
                                 HifzDayAyahCard(
@@ -305,6 +339,18 @@ class _HifzStationBody extends StatelessWidget {
                           onToggleHide: () => stationCubit
                               .toggleHideDay(selectedMushafDay.dayNumber),
                           onTapAyah: stationCubit.toggleRevealAyah,
+                          onStartSmartRecite: (state.ayahsByDay[
+                                          selectedMushafDay.dayNumber] ??
+                                      const <HifzAyahContent>[])
+                                  .isEmpty
+                              ? null
+                              : () => _openSmartRecite(
+                                    context,
+                                    selectedMushafDay,
+                                    state.ayahsByDay[
+                                            selectedMushafDay.dayNumber] ??
+                                        const <HifzAyahContent>[],
+                                  ),
                         ),
                       )
                     else

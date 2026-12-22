@@ -12,6 +12,8 @@ class QuranBottomBarWidget extends StatelessWidget {
   final VoidCallback onListenTap;
   final VoidCallback onQiraatTap;
   final VoidCallback onCheckpointsTap;
+  final VoidCallback onSharePageTap;
+  final bool isSharingPage;
   final int currentPage;
 
   const QuranBottomBarWidget({
@@ -21,6 +23,8 @@ class QuranBottomBarWidget extends StatelessWidget {
     required this.onListenTap,
     required this.onQiraatTap,
     required this.onCheckpointsTap,
+    required this.onSharePageTap,
+    this.isSharingPage = false,
     required this.currentPage,
   });
 
@@ -37,10 +41,10 @@ class QuranBottomBarWidget extends StatelessWidget {
       child: LiquidGlassContainer(
         borderEdges: LiquidGlassBorderEdges.topOnly,
         padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).padding.bottom + 8.h,
+          bottom: MediaQuery.paddingOf(context).bottom + 8.h,
           top: 10.h,
-          left: 24.w,
-          right: 24.w,
+          left: 12.w,
+          right: 12.w,
         ),
         fallbackDecoration: BoxDecoration(
           color: isDark
@@ -63,22 +67,35 @@ class QuranBottomBarWidget extends StatelessWidget {
           ),
         ),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            QuranBarItemWidget(
-              label: context.strings.navHome,
-              icon: Icons.home_rounded,
-              onTap: onHomeTap,
+            Expanded(
+              child: QuranBarItemWidget(
+                label: context.strings.navHome,
+                icon: Icons.home_rounded,
+                onTap: onHomeTap,
+              ),
             ),
-            QuranBarItemWidget(
-              label: context.strings.quranCheckpoints,
-              icon: Icons.bookmark_rounded,
-              onTap: onCheckpointsTap,
+            Expanded(
+              child: QuranBarItemWidget(
+                label: context.strings.quranCheckpoints,
+                icon: Icons.bookmark_rounded,
+                onTap: onCheckpointsTap,
+              ),
             ),
-            QuranBarItemWidget(
-              label: context.strings.listenToSurah,
-              icon: Icons.radio,
-              onTap: onListenTap,
+            Expanded(
+              child: QuranBarItemWidget(
+                label: context.strings.listenToSurah,
+                icon: Icons.radio,
+                onTap: onListenTap,
+              ),
+            ),
+            Expanded(
+              child: QuranBarItemWidget(
+                label: context.strings.shareQuranPage,
+                icon: Icons.share_rounded,
+                isLoading: isSharingPage,
+                onTap: onSharePageTap,
+              ),
             ),
           ],
         ),

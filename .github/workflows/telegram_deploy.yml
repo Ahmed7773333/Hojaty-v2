@@ -2,7 +2,7 @@ name: Android Google Play Deployment
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, dev, tartil ]
   workflow_dispatch:
     inputs:
       track:

@@ -28,11 +28,25 @@ android {
         applicationId = "com.wolfdev.hojaty"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        // Tilawa's onnxruntime-android requires API 24+.
+        minSdk = 24
         targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         multiDexEnabled = true
+    }
+
+    flavorDimensions += "env"
+    productFlavors {
+        create("dev") {
+            dimension = "env"
+            applicationIdSuffix = ".debug"
+            manifestPlaceholders["appName"] = "حچتي Dev"
+        }
+        create("prod") {
+            dimension = "env"
+            manifestPlaceholders["appName"] = "حچتي"
+        }
     }
 
     signingConfigs {
@@ -126,6 +140,7 @@ dependencies {
     implementation("com.google.android.play:asset-delivery:2.2.2")
     implementation("com.google.android.play:asset-delivery-ktx:2.2.2")
     implementation("androidx.core:core-ktx:1.13.1")
+    implementation("dev.tilawa:tilawa-android:2.5.1")
 }
 
 kotlin {

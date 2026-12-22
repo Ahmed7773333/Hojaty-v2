@@ -74,7 +74,7 @@
 		<key>NSLocationAlwaysUsageDescription</key>
 		<string>نحتاج إذن تحديد الموقع لتحديث مواقيت الصلاة بدقة وإرسال التنبيهات في مواعيدها</string>
 		<key>NSMicrophoneUsageDescription</key>
-		<string>نحتاج إذن الميكروفون لاستخدام ميزة البحث والتفاعل الصوتي</string>
+		<string>نحتاج إذن الميكروفون للبحث الصوتي والتسميع الذكي دون إنترنت. لا يغادر صوت التلاوة جهازك أبداً.</string>
 		<key>NSSpeechRecognitionUsageDescription</key>
 		<string>نحتاج إذن التعرف على الصوت للبحث الصوتي داخل التطبيق</string>
 		<key>NSPhotoLibraryUsageDescription</key>

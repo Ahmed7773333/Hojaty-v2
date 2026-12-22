@@ -3,8 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hojaty/features/quran/constants/quran_text_helper.dart';
 import 'package:hojaty/config/routes/app_router.dart';
+import 'package:hojaty/core/di/injector.dart';
 import 'package:hojaty/core/utils/app_colors.dart';
+import 'package:hojaty/core/utils/app_share_helper.dart';
 import 'package:hojaty/core/utils/extensions/context_extensions.dart';
+import 'package:hojaty/core/utils/snackbar_helper.dart';
+import 'package:hojaty/features/quran/data/services/quran_page_share_service.dart';
 import 'package:hojaty/features/quran/presentation/bloc/quran_bloc.dart';
 import 'package:hojaty/features/quran/presentation/bloc/quran_event.dart';
 import 'package:hojaty/features/quran/presentation/bloc/quran_state.dart';
@@ -30,6 +34,43 @@ class QuranReaderPage extends StatefulWidget {
 class _QuranReaderPageState extends State<QuranReaderPage> {
   int? _highlightPage;
   int? _highlightVerseIndex;
+  bool _isSharingPage = false;
+
+  Future<void> _shareCurrentPage() async {
+    if (_isSharingPage) return;
+
+    final state = context.read<QuranBloc>().state;
+    final isDark = context.isDark;
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final shareOrigin = AppShareHelper.sharePositionOriginFor(context);
+    final shareText = QuranPageShareService.buildShareText(
+      strings: context.strings,
+      pageNumber: state.currentPage,
+      isArabic: isArabic,
+    );
+
+    setState(() => _isSharingPage = true);
+    try {
+      await injector<QuranPageShareService>().sharePage(
+        pageNumber: state.currentPage,
+        qirat: state.selectedQirat,
+        isDark: isDark,
+        shareText: shareText,
+        basePath: state.assetsPath,
+        sharePositionOrigin: shareOrigin,
+      );
+    } catch (_) {
+      if (!mounted) return;
+      SnackbarHelper.showError(
+        context,
+        message: context.strings.shareQuranPageError,
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isSharingPage = false);
+      }
+    }
+  }
 
   @override
   void initState() {
@@ -200,8 +241,10 @@ class _QuranReaderPageState extends State<QuranReaderPage> {
                           return QuranBottomBarWidget(
                             isVisible: bottomBarState.isOverlayVisible,
                             currentPage: bottomBarState.currentPage,
+                            isSharingPage: _isSharingPage,
+                            onSharePageTap: _shareCurrentPage,
                             onHomeTap: () {
-                              Navigator.of(context).pop();
+                              context.pop();
                             },
                             onCheckpointsTap: () async {
                               final result = await context

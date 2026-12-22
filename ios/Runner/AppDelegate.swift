@@ -61,6 +61,9 @@ import AVFoundation
         let compassChannel = FlutterEventChannel(name: AppDelegate.channelCompass, binaryMessenger: messenger)
         HojatyCompassHandler.shared.register(channel: compassChannel)
 
+        // 2b. Tilawa Offline Recitation Engine
+        TilawaChannelHandler.shared.attach(messenger: messenger)
+
         // 3. Notifications & Alarms Channel
         notificationMethodChannel = FlutterMethodChannel(name: AppDelegate.channelNotification, binaryMessenger: messenger)
         notificationMethodChannel?.setMethodCallHandler { (call, result) in

@@ -35,6 +35,11 @@ class HifzActiveJourneyBanner extends StatelessWidget {
     return LiquidGlassContainer(
       borderRadius: BorderRadius.circular(24.r),
       padding: EdgeInsets.all(18.w),
+      customTintColor: (isDark
+              ? AppColors.primaryDarkHeader
+              : AppColors.primaryDark)
+          .withValues(alpha: 0.88),
+      customBorderColor: AppColors.accentGold,
       fallbackDecoration: BoxDecoration(
         gradient: LinearGradient(
           begin: AlignmentDirectional.topStart,

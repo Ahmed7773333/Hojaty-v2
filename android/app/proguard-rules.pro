@@ -54,5 +54,15 @@
     public <init>();
 }
 
+# Tilawa & ONNX Runtime (JNI callbacks)
+-keep class dev.tilawa.QuickJs {
+    native <methods>;
+    private java.lang.Object host(java.lang.String, java.lang.String, java.nio.ByteBuffer[]);
+}
+-keep class dev.tilawa.** { *; }
+-keep class ai.onnxruntime.** { *; }
+-dontwarn ai.onnxruntime.**
+
+
 
 

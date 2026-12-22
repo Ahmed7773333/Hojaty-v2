@@ -2365,4 +2365,262 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ayahReminderDisabledSubtitle => 'معطّل';
+
+  @override
+  String get hifzSmartReciteTitle => 'التسميع الذكي';
+
+  @override
+  String get hifzSmartReciteTooltip => 'فحص التلاوة دون إنترنت';
+
+  @override
+  String get hifzSmartReciteDownloadTitle => 'تحميل مساعد التسميع دون إنترنت';
+
+  @override
+  String get hifzSmartReciteDownloadBody =>
+      'يتم تحميل نحو ٣٥ ميجابايت لمرة واحدة لمتابعة تلاوتك كلمةً بكلمة ورصد أخطاء الحفظ على جهازك بالكامل. لا يغادر صوتك جهازك أبداً.';
+
+  @override
+  String get hifzSmartReciteDownloadButton => 'تحميل والبدء';
+
+  @override
+  String get hifzSmartReciteStageModel => 'جاري تحميل نموذج التلاوة…';
+
+  @override
+  String get hifzSmartReciteStageReference => 'جاري تحميل فهرس كلمات القرآن…';
+
+  @override
+  String get hifzSmartReciteStageVerifier => 'جاري تحميل مدقق النطق…';
+
+  @override
+  String get hifzSmartReciteStageWarmup => 'جاري تجهيز المحرك على الجهاز…';
+
+  @override
+  String get hifzSmartReciteReady => 'جاهز للاستماع';
+
+  @override
+  String get hifzSmartReciteStart => 'ابدأ التسميع';
+
+  @override
+  String get hifzSmartReciteStop => 'إيقاف وعرض الملخص';
+
+  @override
+  String get hifzSmartReciteRetry => 'إعادة المقطع';
+
+  @override
+  String get hifzSmartReciteAcquiring => 'جاري تحديد موضعك…';
+
+  @override
+  String get hifzSmartReciteListening => 'جاري الاستماع…';
+
+  @override
+  String get hifzSmartReciteAmbiguous => 'موضع متشابه — واصل التلاوة';
+
+  @override
+  String get hifzSmartReciteLost => 'تعذر التتبع — أعد من آخر آية';
+
+  @override
+  String get hifzSmartReciteBlindMode => 'إخفاء';
+
+  @override
+  String get hifzSmartReciteFollowMode => 'متابعة';
+
+  @override
+  String get hifzSmartRecitePronunciationToggle => 'النطق والتجويد';
+
+  @override
+  String get hifzSmartRecitePronunciationHint =>
+      'يفحص الحركات والشدة والمد والغنة والتفخيم والترقيق';
+
+  @override
+  String get hifzSmartReciteMistakeWrongWord => 'كلمة خاطئة';
+
+  @override
+  String get hifzSmartReciteMistakeOmittedWord => 'كلمة محذوفة';
+
+  @override
+  String get hifzSmartReciteMistakeAddedWord => 'كلمة زائدة';
+
+  @override
+  String get hifzSmartReciteMistakeSkippedPassage => 'مقطع متجاوز';
+
+  @override
+  String get hifzSmartReciteMistakePronunciation => 'نطق / تجويد';
+
+  @override
+  String get hifzSmartReciteSummaryTitle => 'ملخص التسميع';
+
+  @override
+  String get hifzSmartReciteSummaryNoMistakes =>
+      'ما شاء الله! لم تُرصد أي أخطاء في الحفظ.';
+
+  @override
+  String hifzSmartReciteSummaryMistakesCount(int count) {
+    return 'تم رصد $count خطأ';
+  }
+
+  @override
+  String hifzSmartReciteSummaryWordsReached(int count) {
+    return 'تمت متابعة $count كلمة';
+  }
+
+  @override
+  String get hifzSmartReciteMicDenied =>
+      'إذن الميكروفون مطلوب لبدء التسميع الذكي.';
+
+  @override
+  String get hifzSmartReciteUnavailable =>
+      'التسميع الذكي غير متاح على هذه المنصة حالياً.';
+
+  @override
+  String get hifzSmartReciteOfflineModelTitle => 'نموذج التسميع دون إنترنت';
+
+  @override
+  String hifzSmartReciteOfflineModelSize(String size) {
+    return '$size ميجابايت محفوظة';
+  }
+
+  @override
+  String get hifzSmartReciteDeleteModel => 'حذف';
+
+  @override
+  String get hifzSmartReciteModelNotDownloaded => 'غير محمل بعد (~٣٥ ميجابايت)';
+
+  @override
+  String get hifzSmartReciteModelDeleted => 'تم حذف نموذج التسميع دون إنترنت';
+
+  @override
+  String get hifzSmartReciteAccuracyLabel => 'الدقة';
+
+  @override
+  String get hifzSmartReciteCoverageLabel => 'التغطية';
+
+  @override
+  String get hifzSmartReciteDurationLabel => 'المدة';
+
+  @override
+  String hifzSmartReciteSelfCorrected(int count) {
+    return 'صحّحت $count بنفسك';
+  }
+
+  @override
+  String get hifzSmartReciteFilterAll => 'الكل';
+
+  @override
+  String get hifzSmartReciteFilterMemorization => 'الحفظ';
+
+  @override
+  String get hifzSmartReciteFilterTajweed => 'التجويد';
+
+  @override
+  String get hifzSmartReciteLowConfidence => 'محتمل';
+
+  @override
+  String get hifzSmartRecitePlayAyahTooltip => 'استمع إلى هذه الآية';
+
+  @override
+  String get hifzSmartReciteMistakeShortVowel => 'خطأ في التشكيل';
+
+  @override
+  String get hifzSmartReciteMistakeConsonant => 'مخرج حرف';
+
+  @override
+  String get hifzSmartReciteMistakeMissingShadda => 'شدة ناقصة';
+
+  @override
+  String get hifzSmartReciteMistakeMadd => 'مد قصير';
+
+  @override
+  String get hifzSmartReciteMistakeTafkheem => 'تفخيم / ترقيق';
+
+  @override
+  String get hifzSmartReciteMistakeGhunna => 'غنة قصيرة';
+
+  @override
+  String get hifzSmartReciteMistakeQalqalah => 'قلقلة ناقصة';
+
+  @override
+  String get hifzSmartReciteTipWrongWord =>
+      'راجع نطق هذه الكلمة ومطابقتها للمصحف.';
+
+  @override
+  String get hifzSmartReciteTipOmittedWord =>
+      'تم تجاوز هذه الكلمة أثناء التلاوة.';
+
+  @override
+  String get hifzSmartReciteTipAddedWord =>
+      'تمت إضافة كلمة زائدة في هذا الموضع.';
+
+  @override
+  String get hifzSmartReciteTipSkippedPassage =>
+      'تم تجاوز جزء أو آية بدءاً من هذا الموضع.';
+
+  @override
+  String get hifzSmartReciteTipShortVowel =>
+      'انتبه للفتحة أو الكسرة أو الضمة في هذه الكلمة.';
+
+  @override
+  String get hifzSmartReciteTipConsonant =>
+      'ركز على مخرج الحرف وتمييزه عن الحروف القريبة.';
+
+  @override
+  String get hifzSmartReciteTipMissingShadda =>
+      'أظهر تشديد الحرف (الشدة) بوضوح.';
+
+  @override
+  String get hifzSmartReciteTipMadd => 'أطل زمن المد الواجب هنا أكثر.';
+
+  @override
+  String get hifzSmartReciteTipTafkheem => 'تحقق من تفخيم الحرف أو ترقيقه.';
+
+  @override
+  String get hifzSmartReciteTipGhunna => 'أطل زمن الغنة بمقدار حركتين.';
+
+  @override
+  String get hifzSmartReciteTipQalqalah => 'أظهر نبرة القلقلة في هذا الحرف.';
+
+  @override
+  String get quranJuzsShort => 'الأجزاء';
+
+  @override
+  String get quranJuzsQuartersTitle => 'الأجزاء والأرباع';
+
+  @override
+  String get quranJuzsSubtitle => '٣٠ جزءاً • ٦٠ حزباً • ٢٤٠ ربعاً';
+
+  @override
+  String get searchJuzsHint => 'ابحث برقم الجزء أو السورة أو الصفحة...';
+
+  @override
+  String get allJuzs => 'الكل';
+
+  @override
+  String get currentReadingPosition => 'الحالي';
+
+  @override
+  String pageRangeLabel(int start, int end) {
+    return 'صفحة $start–$end';
+  }
+
+  @override
+  String get openJuz => 'فتح';
+
+  @override
+  String get shareQuranPage => 'مشاركة الصفحة';
+
+  @override
+  String get shareQuranPageCaption => 'اقرأ القرآن الكريم عبر تطبيق حجتي';
+
+  @override
+  String get googlePlayLabel => 'جوجل بلاي';
+
+  @override
+  String get appStoreLabel => 'آب ستور';
+
+  @override
+  String get shareQuranPageError =>
+      'تعذر مشاركة الصفحة، يرجى المحاولة مرة أخرى';
+
+  @override
+  String get hifzSmartReciteLaunchSubtitle =>
+      'سمّع الورد بصوتك واكتشف الأخطاء دون إنترنت';
 }

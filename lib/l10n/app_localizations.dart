@@ -4447,6 +4447,474 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Disabled'**
   String get ayahReminderDisabledSubtitle;
+
+  /// No description provided for @hifzSmartReciteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Recitation'**
+  String get hifzSmartReciteTitle;
+
+  /// No description provided for @hifzSmartReciteTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline recitation check'**
+  String get hifzSmartReciteTooltip;
+
+  /// No description provided for @hifzSmartReciteDownloadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download Offline Recitation Assistant'**
+  String get hifzSmartReciteDownloadTitle;
+
+  /// No description provided for @hifzSmartReciteDownloadBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads ~35 MB once to follow your recitation word by word and detect memorization mistakes completely offline. Audio never leaves your device.'**
+  String get hifzSmartReciteDownloadBody;
+
+  /// No description provided for @hifzSmartReciteDownloadButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Download & Start'**
+  String get hifzSmartReciteDownloadButton;
+
+  /// No description provided for @hifzSmartReciteStageModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading recitation model…'**
+  String get hifzSmartReciteStageModel;
+
+  /// No description provided for @hifzSmartReciteStageReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading Quran word index…'**
+  String get hifzSmartReciteStageReference;
+
+  /// No description provided for @hifzSmartReciteStageVerifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading pronunciation verifier…'**
+  String get hifzSmartReciteStageVerifier;
+
+  /// No description provided for @hifzSmartReciteStageWarmup.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing engine on device…'**
+  String get hifzSmartReciteStageWarmup;
+
+  /// No description provided for @hifzSmartReciteReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to listen'**
+  String get hifzSmartReciteReady;
+
+  /// No description provided for @hifzSmartReciteStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Recitation'**
+  String get hifzSmartReciteStart;
+
+  /// No description provided for @hifzSmartReciteStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop & View Summary'**
+  String get hifzSmartReciteStop;
+
+  /// No description provided for @hifzSmartReciteRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry Passage'**
+  String get hifzSmartReciteRetry;
+
+  /// No description provided for @hifzSmartReciteAcquiring.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your place…'**
+  String get hifzSmartReciteAcquiring;
+
+  /// No description provided for @hifzSmartReciteListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening…'**
+  String get hifzSmartReciteListening;
+
+  /// No description provided for @hifzSmartReciteAmbiguous.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeated phrase — keep reciting'**
+  String get hifzSmartReciteAmbiguous;
+
+  /// No description provided for @hifzSmartReciteLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not lock — repeat from last ayah'**
+  String get hifzSmartReciteLost;
+
+  /// No description provided for @hifzSmartReciteBlindMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Blind'**
+  String get hifzSmartReciteBlindMode;
+
+  /// No description provided for @hifzSmartReciteFollowMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow'**
+  String get hifzSmartReciteFollowMode;
+
+  /// No description provided for @hifzSmartRecitePronunciationToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pronunciation & Tajweed'**
+  String get hifzSmartRecitePronunciationToggle;
+
+  /// No description provided for @hifzSmartRecitePronunciationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks vowels, shadda, madd, ghunna, and heavy/light letters'**
+  String get hifzSmartRecitePronunciationHint;
+
+  /// No description provided for @hifzSmartReciteMistakeWrongWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong word'**
+  String get hifzSmartReciteMistakeWrongWord;
+
+  /// No description provided for @hifzSmartReciteMistakeOmittedWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Omitted word'**
+  String get hifzSmartReciteMistakeOmittedWord;
+
+  /// No description provided for @hifzSmartReciteMistakeAddedWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Added word'**
+  String get hifzSmartReciteMistakeAddedWord;
+
+  /// No description provided for @hifzSmartReciteMistakeSkippedPassage.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped passage'**
+  String get hifzSmartReciteMistakeSkippedPassage;
+
+  /// No description provided for @hifzSmartReciteMistakePronunciation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pronunciation / Tajweed'**
+  String get hifzSmartReciteMistakePronunciation;
+
+  /// No description provided for @hifzSmartReciteSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recitation Summary'**
+  String get hifzSmartReciteSummaryTitle;
+
+  /// No description provided for @hifzSmartReciteSummaryNoMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'MashaAllah! No memorization mistakes detected.'**
+  String get hifzSmartReciteSummaryNoMistakes;
+
+  /// No description provided for @hifzSmartReciteSummaryMistakesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} mistake(s) detected'**
+  String hifzSmartReciteSummaryMistakesCount(int count);
+
+  /// No description provided for @hifzSmartReciteSummaryWordsReached.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} word(s) followed'**
+  String hifzSmartReciteSummaryWordsReached(int count);
+
+  /// No description provided for @hifzSmartReciteMicDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone permission is required for Smart Recitation.'**
+  String get hifzSmartReciteMicDenied;
+
+  /// No description provided for @hifzSmartReciteUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Recitation is not available on this platform yet.'**
+  String get hifzSmartReciteUnavailable;
+
+  /// No description provided for @hifzSmartReciteOfflineModelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline Recitation Model'**
+  String get hifzSmartReciteOfflineModelTitle;
+
+  /// No description provided for @hifzSmartReciteOfflineModelSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} MB cached'**
+  String hifzSmartReciteOfflineModelSize(String size);
+
+  /// No description provided for @hifzSmartReciteDeleteModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get hifzSmartReciteDeleteModel;
+
+  /// No description provided for @hifzSmartReciteModelNotDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not downloaded yet (~35 MB)'**
+  String get hifzSmartReciteModelNotDownloaded;
+
+  /// No description provided for @hifzSmartReciteModelDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline recitation model deleted'**
+  String get hifzSmartReciteModelDeleted;
+
+  /// No description provided for @hifzSmartReciteAccuracyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Accuracy'**
+  String get hifzSmartReciteAccuracyLabel;
+
+  /// No description provided for @hifzSmartReciteCoverageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get hifzSmartReciteCoverageLabel;
+
+  /// No description provided for @hifzSmartReciteDurationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get hifzSmartReciteDurationLabel;
+
+  /// No description provided for @hifzSmartReciteSelfCorrected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} self-corrected'**
+  String hifzSmartReciteSelfCorrected(int count);
+
+  /// No description provided for @hifzSmartReciteFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get hifzSmartReciteFilterAll;
+
+  /// No description provided for @hifzSmartReciteFilterMemorization.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorization'**
+  String get hifzSmartReciteFilterMemorization;
+
+  /// No description provided for @hifzSmartReciteFilterTajweed.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed'**
+  String get hifzSmartReciteFilterTajweed;
+
+  /// No description provided for @hifzSmartReciteLowConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible'**
+  String get hifzSmartReciteLowConfidence;
+
+  /// No description provided for @hifzSmartRecitePlayAyahTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to this ayah'**
+  String get hifzSmartRecitePlayAyahTooltip;
+
+  /// No description provided for @hifzSmartReciteMistakeShortVowel.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong vowel (harakah)'**
+  String get hifzSmartReciteMistakeShortVowel;
+
+  /// No description provided for @hifzSmartReciteMistakeConsonant.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter pronunciation'**
+  String get hifzSmartReciteMistakeConsonant;
+
+  /// No description provided for @hifzSmartReciteMistakeMissingShadda.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing shadda'**
+  String get hifzSmartReciteMistakeMissingShadda;
+
+  /// No description provided for @hifzSmartReciteMistakeMadd.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortened madd'**
+  String get hifzSmartReciteMistakeMadd;
+
+  /// No description provided for @hifzSmartReciteMistakeTafkheem.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy/light letter'**
+  String get hifzSmartReciteMistakeTafkheem;
+
+  /// No description provided for @hifzSmartReciteMistakeGhunna.
+  ///
+  /// In en, this message translates to:
+  /// **'Short ghunna'**
+  String get hifzSmartReciteMistakeGhunna;
+
+  /// No description provided for @hifzSmartReciteMistakeQalqalah.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing qalqalah'**
+  String get hifzSmartReciteMistakeQalqalah;
+
+  /// No description provided for @hifzSmartReciteTipWrongWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare this word carefully with the Mushaf.'**
+  String get hifzSmartReciteTipWrongWord;
+
+  /// No description provided for @hifzSmartReciteTipOmittedWord.
+  ///
+  /// In en, this message translates to:
+  /// **'This word was skipped during recitation.'**
+  String get hifzSmartReciteTipOmittedWord;
+
+  /// No description provided for @hifzSmartReciteTipAddedWord.
+  ///
+  /// In en, this message translates to:
+  /// **'An extra word was recited here.'**
+  String get hifzSmartReciteTipAddedWord;
+
+  /// No description provided for @hifzSmartReciteTipSkippedPassage.
+  ///
+  /// In en, this message translates to:
+  /// **'One or more ayahs were skipped from this point.'**
+  String get hifzSmartReciteTipSkippedPassage;
+
+  /// No description provided for @hifzSmartReciteTipShortVowel.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the fathah, kasrah, or dammah on this word.'**
+  String get hifzSmartReciteTipShortVowel;
+
+  /// No description provided for @hifzSmartReciteTipConsonant.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus on the articulation point (makhraj) of the letter.'**
+  String get hifzSmartReciteTipConsonant;
+
+  /// No description provided for @hifzSmartReciteTipMissingShadda.
+  ///
+  /// In en, this message translates to:
+  /// **'Emphasize and hold the doubled letter (shadda).'**
+  String get hifzSmartReciteTipMissingShadda;
+
+  /// No description provided for @hifzSmartReciteTipMadd.
+  ///
+  /// In en, this message translates to:
+  /// **'Extend this obligatory madd longer.'**
+  String get hifzSmartReciteTipMadd;
+
+  /// No description provided for @hifzSmartReciteTipTafkheem.
+  ///
+  /// In en, this message translates to:
+  /// **'Check whether the letter should be heavy or light.'**
+  String get hifzSmartReciteTipTafkheem;
+
+  /// No description provided for @hifzSmartReciteTipGhunna.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the nasal sound (ghunna) for two counts.'**
+  String get hifzSmartReciteTipGhunna;
+
+  /// No description provided for @hifzSmartReciteTipQalqalah.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this letter a clear echoing bounce (qalqalah).'**
+  String get hifzSmartReciteTipQalqalah;
+
+  /// No description provided for @quranJuzsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Juzs'**
+  String get quranJuzsShort;
+
+  /// No description provided for @quranJuzsQuartersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Juzs & Quarters'**
+  String get quranJuzsQuartersTitle;
+
+  /// No description provided for @quranJuzsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'30 Juz • 60 Hizb • 240 Quarters'**
+  String get quranJuzsSubtitle;
+
+  /// No description provided for @searchJuzsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by juz, surah, or page...'**
+  String get searchJuzsHint;
+
+  /// No description provided for @allJuzs.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allJuzs;
+
+  /// No description provided for @currentReadingPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get currentReadingPosition;
+
+  /// No description provided for @pageRangeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages {start}–{end}'**
+  String pageRangeLabel(int start, int end);
+
+  /// No description provided for @openJuz.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get openJuz;
+
+  /// No description provided for @shareQuranPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Page'**
+  String get shareQuranPage;
+
+  /// No description provided for @shareQuranPageCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the Holy Quran on Hojaty'**
+  String get shareQuranPageCaption;
+
+  /// No description provided for @googlePlayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play'**
+  String get googlePlayLabel;
+
+  /// No description provided for @appStoreLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'App Store'**
+  String get appStoreLabel;
+
+  /// No description provided for @shareQuranPageError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not share page, please try again'**
+  String get shareQuranPageError;
+
+  /// No description provided for @hifzSmartReciteLaunchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recite aloud & check mistakes offline'**
+  String get hifzSmartReciteLaunchSubtitle;
 }
 
 class _AppLocalizationsDelegate

@@ -8,6 +8,7 @@ import 'package:hojaty/features/hifz/presentation/cubits/hifz_hub_cubit.dart';
 import 'package:hojaty/features/hifz/presentation/cubits/hifz_hub_state.dart';
 import 'package:hojaty/features/hifz/presentation/widgets/hifz_storage_surah_tile.dart';
 import 'package:hojaty/features/hifz/presentation/widgets/hifz_surah_picker_dropdown.dart';
+import 'package:hojaty/features/hifz/presentation/widgets/recitation/hifz_tilawa_storage_tile.dart';
 import 'package:hojaty/shared/widgets/custom_elevated_button.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -78,6 +79,7 @@ class _AudioStorageSheetState extends State<AudioStorageSheet> {
                   ),
                 ),
                 14.ver,
+                const HifzTilawaStorageTile(),
                 DropdownButtonFormField<String>(
                   initialValue: _selectedReciter.id,
                   decoration: InputDecoration(

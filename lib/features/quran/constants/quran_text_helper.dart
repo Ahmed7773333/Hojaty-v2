@@ -91,9 +91,32 @@ class QuranTextHelper {
   );
   static final RegExp _whitespaceRegex = RegExp(r'\s+');
 
+  /// Converts localized numeral systems (Arabic-Indic, Persian/Urdu, Fullwidth,
+  /// Devanagari, Bengali) to ASCII digits `0`-`9`.
+  static String normalizeDigits(String text) {
+    if (text.isEmpty) return '';
+    final buffer = StringBuffer();
+    for (final rune in text.runes) {
+      final int? digit = switch (rune) {
+        >= 0x0660 && <= 0x0669 => rune - 0x0660, // Arabic-Indic ٠-٩
+        >= 0x06F0 && <= 0x06F9 => rune - 0x06F0, // Extended Arabic-Indic ۰-۹
+        >= 0xFF10 && <= 0xFF19 => rune - 0xFF10, // Fullwidth ０-９
+        >= 0x0966 && <= 0x096F => rune - 0x0966, // Devanagari ०-९
+        >= 0x09E6 && <= 0x09EF => rune - 0x09E6, // Bengali ০-৯
+        _ => null,
+      };
+      if (digit != null) {
+        buffer.write(digit);
+      } else {
+        buffer.writeCharCode(rune);
+      }
+    }
+    return buffer.toString();
+  }
+
   static String normalizeArabic(String text) {
     if (text.isEmpty) return '';
-    String normalized = text.replaceAll(_diacriticRegex, '');
+    String normalized = normalizeDigits(text).replaceAll(_diacriticRegex, '');
     normalized = normalized
         .replaceAll('ٱ', 'ا')
         .replaceAll('آ', 'ا')

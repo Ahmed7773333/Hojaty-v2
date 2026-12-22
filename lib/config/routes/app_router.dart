@@ -9,7 +9,9 @@ import 'package:hojaty/features/books/presentation/pages/book_hadiths_page.dart'
 import 'package:hojaty/features/books/presentation/pages/book_reader_page.dart';
 import 'package:hojaty/features/books/presentation/pages/books_page.dart';
 import 'package:hojaty/features/daily_story/presentation/pages/daily_story_preview_page.dart';
+import 'package:hojaty/features/hifz/domain/entities/hifz_recitation_route_args.dart';
 import 'package:hojaty/features/hifz/domain/entities/hifz_station_route_args.dart';
+import 'package:hojaty/features/hifz/presentation/screens/hifz_recitation_session_screen.dart';
 import 'package:hojaty/features/hifz/presentation/screens/hifz_station_screen.dart';
 import 'package:hojaty/features/hifz/presentation/screens/hifz_surah_road_screen.dart';
 import 'package:hojaty/features/hojaty_ai/presentation/pages/hojaty_ai_page.dart';
@@ -100,6 +102,7 @@ class AppRoutes {
   static const String dailyStory = '/daily-story';
   static const String hifzSurahRoad = '/hifz-surah-road';
   static const String hifzStation = '/hifz-station';
+  static const String hifzRecitation = '/hifz-recitation';
 }
 
 class AppRouter {
@@ -422,6 +425,12 @@ class AppRouter {
         final args = settings.arguments as HifzStationRouteArgs;
         return MaterialPageRoute(
           builder: (_) => HifzStationScreen(args: args),
+          settings: settings,
+        );
+      case AppRoutes.hifzRecitation:
+        final args = settings.arguments as HifzRecitationRouteArgs;
+        return MaterialPageRoute(
+          builder: (_) => HifzRecitationSessionScreen(args: args),
           settings: settings,
         );
       default:
