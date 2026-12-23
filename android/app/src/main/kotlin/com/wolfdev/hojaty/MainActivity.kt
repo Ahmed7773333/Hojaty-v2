@@ -350,12 +350,18 @@ class MainActivity : AudioServiceActivity() {
                     }
                     "scheduleSalawat" -> {
                         val enabled = call.argument<Boolean>("enabled") ?: true
-                        HojatyAlarmScheduler.setSalawatEnabled(applicationContext, enabled)
+                        val intervalMinutes = call.argument<Int>("intervalMinutes")
+                        HojatyAlarmScheduler.setSalawatEnabled(
+                            applicationContext,
+                            enabled,
+                            intervalMinutes
+                        )
                         result.success(true)
                     }
                     "scheduleAyahReminder" -> {
                         val enabled = call.argument<Boolean>("enabled") ?: true
                         val forceReschedule = call.argument<Boolean>("forceReschedule") ?: false
+                        val intervalMinutes = call.argument<Int>("intervalMinutes")
                         val rawAyahs = call.argument<List<Map<String, Any?>>>("ayahs")
                         val ayahsJson = rawAyahs?.let { list ->
                             val array = org.json.JSONArray()
@@ -372,7 +378,8 @@ class MainActivity : AudioServiceActivity() {
                             context = applicationContext,
                             enabled = enabled,
                             ayahsJson = ayahsJson,
-                            forceReschedule = forceReschedule
+                            forceReschedule = forceReschedule,
+                            intervalMinutes = intervalMinutes
                         )
                         result.success(true)
                     }

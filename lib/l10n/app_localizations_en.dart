@@ -2398,7 +2398,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ayahReminderSectionTitle => 'Quranic Ayah Reminder';
 
   @override
-  String get ayahReminderSwitchLabel => 'Random Ayah Every 30 Minutes';
+  String get ayahReminderSwitchLabel => 'Random Ayah Reminder';
 
   @override
   String get ayahReminderActiveSubtitle =>
@@ -2406,6 +2406,93 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ayahReminderDisabledSubtitle => 'Disabled';
+
+  @override
+  String get reminderIntervalCardTitle => 'Reminder Frequency';
+
+  @override
+  String get reminderIntervalCardSubtitle =>
+      'Choose how often you receive a reminder';
+
+  @override
+  String get reminderEveryHalfHour => 'Every 30 min';
+
+  @override
+  String get reminderEveryOneHour => 'Every 1 hour';
+
+  @override
+  String get reminderEveryOneAndHalfHours => 'Every 1.5 hours';
+
+  @override
+  String get reminderEveryTwoHours => 'Every 2 hours';
+
+  @override
+  String get reminderEveryTwoAndHalfHours => 'Every 2.5 hours';
+
+  @override
+  String reminderEveryHours(int hours) {
+    return 'Every $hours hours';
+  }
+
+  @override
+  String reminderEveryHoursAndHalf(int hours) {
+    return 'Every $hours.5 hours';
+  }
+
+  @override
+  String salawatReminderActiveWithInterval(String interval) {
+    return 'Active • $interval with Salli Ala Muhammad audio';
+  }
+
+  @override
+  String ayahReminderActiveWithInterval(String interval) {
+    return 'Active • Sends a random Quranic verse $interval';
+  }
+
+  @override
+  String get ayahReminderSettingsTileTitle => 'Ayah Reminder Settings';
+
+  @override
+  String get ayahReminderSettingsTitle => 'Quranic Ayah Reminder';
+
+  @override
+  String get ayahReminderSettingsSubtitle =>
+      'Periodic random Quranic verses for reflection';
+
+  @override
+  String get ayahReminderHeroSource => 'Surah Sad • Ayah 29';
+
+  @override
+  String get ayahReminderHeroText =>
+      '«This is a blessed Book which We have revealed to you, that they might reflect upon its verses and that those of understanding would be reminded»';
+
+  @override
+  String get ayahReminderToggleTitle => 'Enable Ayah Reminder';
+
+  @override
+  String get ayahReminderToggleSubtitle =>
+      'Send periodic notifications with random Quranic verses for daily reflection';
+
+  @override
+  String get ayahReminderPreviewTitle => 'Notification Preview';
+
+  @override
+  String get ayahReminderPreviewSubtitle =>
+      'How the Ayah notification appears on your phone screen';
+
+  @override
+  String get ayahReminderPreviewAppName => 'Hojaty';
+
+  @override
+  String get ayahReminderPreviewTimeNow => '• Now';
+
+  @override
+  String get ayahReminderPreviewSampleTitle =>
+      'Ayah & Reflection • Surah Ar-Ra\'d';
+
+  @override
+  String get ayahReminderPreviewSampleBody =>
+      '«Unquestionably, by the remembrance of Allah hearts are assured»';
 
   @override
   String get hifzSmartReciteTitle => 'Smart Recitation';

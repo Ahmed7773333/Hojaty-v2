@@ -396,7 +396,28 @@ class UserHiveHelper {
     } catch (_) {}
   }
 
-  // --------------------- Periodic Ayah Reminder (30 min) ---------------------
+  static int getSalawatReminderIntervalMinutes({int defaultValue = 60}) {
+    try {
+      final raw = prayersBox.get(
+        'salawat_reminder_interval_minutes',
+        defaultValue: defaultValue,
+      );
+      if (raw is int && raw >= 60 && raw <= 360 && raw % 60 == 0) {
+        return raw;
+      }
+      return defaultValue;
+    } catch (_) {
+      return defaultValue;
+    }
+  }
+
+  static void setSalawatReminderIntervalMinutes(int minutes) {
+    try {
+      prayersBox.put('salawat_reminder_interval_minutes', minutes);
+    } catch (_) {}
+  }
+
+  // --------------------- Periodic Ayah Reminder (default 30 min) ---------------------
   static bool getAyahReminderEnabled({bool defaultValue = true}) {
     try {
       return prayersBox.get(
@@ -411,6 +432,27 @@ class UserHiveHelper {
   static void setAyahReminderEnabled(bool enabled) {
     try {
       prayersBox.put('ayah_reminder_enabled', enabled);
+    } catch (_) {}
+  }
+
+  static int getAyahReminderIntervalMinutes({int defaultValue = 30}) {
+    try {
+      final raw = prayersBox.get(
+        'ayah_reminder_interval_minutes',
+        defaultValue: defaultValue,
+      );
+      if (raw is int && raw >= 30 && raw <= 360 && raw % 30 == 0) {
+        return raw;
+      }
+      return defaultValue;
+    } catch (_) {
+      return defaultValue;
+    }
+  }
+
+  static void setAyahReminderIntervalMinutes(int minutes) {
+    try {
+      prayersBox.put('ayah_reminder_interval_minutes', minutes);
     } catch (_) {}
   }
 

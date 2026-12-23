@@ -287,34 +287,39 @@ class LocalNotificationService {
     }
   }
 
-  /// Schedules an hourly recurring notification for Salawat on the Prophet ﷺ
+  /// Schedules a recurring notification for Salawat on the Prophet ﷺ
   static Future<void> scheduleSalawatNotification({
     required String language,
     bool enabled = true,
+    int intervalMinutes = 60,
   }) async {
     if (!isSupportedPlatform) return;
     try {
       if (Platform.isAndroid || Platform.isIOS) {
         await _notifChannel.invokeMethod('scheduleSalawat', {
           'enabled': enabled,
+          'intervalMinutes': intervalMinutes,
         });
       }
-      log('Salawat notification schedule updated: enabled=$enabled');
+      log(
+        'Salawat notification schedule updated: enabled=$enabled, intervalMinutes=$intervalMinutes',
+      );
     } catch (e, st) {
       log('Error scheduling Salawat notification: $e\n$st');
     }
   }
 
-  /// Cancels the hourly Salawat notification
+  /// Cancels the recurring Salawat notification
   static Future<void> cancelSalawatNotification() async {
     await scheduleSalawatNotification(language: 'ar', enabled: false);
   }
 
-  /// Schedules or cancels the periodic random Ayah notification (every 30 min)
+  /// Schedules or cancels the periodic random Ayah notification
   /// sourced from `assets/data/daily_stories.json` (`category == "ayah"`).
   static Future<void> scheduleAyahReminderNotification({
     bool enabled = true,
     bool forceReschedule = false,
+    int intervalMinutes = 30,
   }) async {
     if (!isSupportedPlatform) return;
     try {
@@ -324,6 +329,7 @@ class LocalNotificationService {
         await _notifChannel.invokeMethod('scheduleAyahReminder', {
           'enabled': false,
           'forceReschedule': false,
+          'intervalMinutes': intervalMinutes,
         });
         log('Ayah reminder notification cancelled.');
         return;
@@ -355,10 +361,11 @@ class LocalNotificationService {
       await _notifChannel.invokeMethod('scheduleAyahReminder', {
         'enabled': true,
         'forceReschedule': forceReschedule,
+        'intervalMinutes': intervalMinutes,
         'ayahs': ayahs,
       });
       log(
-        'Ayah reminder schedule updated: enabled=true, count=${ayahs.length}',
+        'Ayah reminder schedule updated: enabled=true, intervalMinutes=$intervalMinutes, count=${ayahs.length}',
       );
     } catch (e, st) {
       log('Error scheduling Ayah reminder notification: $e\n$st');

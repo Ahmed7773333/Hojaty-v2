@@ -6,6 +6,7 @@ enum SettingSearchDestination {
   locationSettingsPage,
   adhanSoundsLibraryPage,
   salawatSettingsPage,
+  ayahReminderSettingsPage,
   themeSettingsPage,
   languageSettingsPage,
 }
@@ -39,13 +40,13 @@ class SettingSearchItem extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        titleAr,
-        titleEn,
-        breadcrumbAr,
-        breadcrumbEn,
-        synonymsAndTags,
-        routeOrSectionKey,
-        destination,
-      ];
+    id,
+    titleAr,
+    titleEn,
+    breadcrumbAr,
+    breadcrumbEn,
+    synonymsAndTags,
+    routeOrSectionKey,
+    destination,
+  ];
 }

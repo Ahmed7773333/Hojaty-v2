@@ -121,11 +121,16 @@ import AVFoundation
 
             case "scheduleSalawat":
                 let enabled = args?["enabled"] as? Bool ?? true
-                HojatyNotificationManager.shared.setSalawatEnabled(enabled)
+                let intervalMinutes = args?["intervalMinutes"] as? Int
+                HojatyNotificationManager.shared.setSalawatEnabled(
+                    enabled,
+                    intervalMinutes: intervalMinutes
+                )
                 result(true)
 
             case "scheduleAyahReminder":
                 let enabled = args?["enabled"] as? Bool ?? true
+                let intervalMinutes = args?["intervalMinutes"] as? Int
                 let rawAyahs = args?["ayahs"] as? [[String: Any]] ?? []
                 let ayahs: [[String: String]] = rawAyahs.map { item in
                     [
@@ -134,7 +139,11 @@ import AVFoundation
                         "body": item["body"] as? String ?? ""
                     ]
                 }
-                HojatyNotificationManager.shared.setAyahReminderEnabled(enabled, ayahs: ayahs)
+                HojatyNotificationManager.shared.setAyahReminderEnabled(
+                    enabled,
+                    ayahs: ayahs,
+                    intervalMinutes: intervalMinutes
+                )
                 result(true)
 
             case "scheduleOccasion":

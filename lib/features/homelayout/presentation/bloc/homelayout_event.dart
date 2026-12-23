@@ -281,6 +281,15 @@ class ToggleSalawatReminderEvent extends HomelayoutEvent {
   List<Object?> get props => [enabled];
 }
 
+class ChangeSalawatReminderIntervalEvent extends HomelayoutEvent {
+  final int intervalMinutes;
+
+  const ChangeSalawatReminderIntervalEvent(this.intervalMinutes);
+
+  @override
+  List<Object?> get props => [intervalMinutes];
+}
+
 class ToggleAyahReminderEvent extends HomelayoutEvent {
   final bool enabled;
 
@@ -288,6 +297,15 @@ class ToggleAyahReminderEvent extends HomelayoutEvent {
 
   @override
   List<Object?> get props => [enabled];
+}
+
+class ChangeAyahReminderIntervalEvent extends HomelayoutEvent {
+  final int intervalMinutes;
+
+  const ChangeAyahReminderIntervalEvent(this.intervalMinutes);
+
+  @override
+  List<Object?> get props => [intervalMinutes];
 }
 
 class RefreshActiveAdhkarEvent extends HomelayoutEvent {

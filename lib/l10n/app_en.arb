@@ -942,9 +942,45 @@
     "placeholders": { "name": { "type": "String" } }
   },
   "ayahReminderSectionTitle": "Quranic Ayah Reminder",
-  "ayahReminderSwitchLabel": "Random Ayah Every 30 Minutes",
+  "ayahReminderSwitchLabel": "Random Ayah Reminder",
   "ayahReminderActiveSubtitle": "Active • Sends a random Quranic verse every 30 minutes",
   "ayahReminderDisabledSubtitle": "Disabled",
+  "reminderIntervalCardTitle": "Reminder Frequency",
+  "reminderIntervalCardSubtitle": "Choose how often you receive a reminder",
+  "reminderEveryHalfHour": "Every 30 min",
+  "reminderEveryOneHour": "Every 1 hour",
+  "reminderEveryOneAndHalfHours": "Every 1.5 hours",
+  "reminderEveryTwoHours": "Every 2 hours",
+  "reminderEveryTwoAndHalfHours": "Every 2.5 hours",
+  "reminderEveryHours": "Every {hours} hours",
+  "@reminderEveryHours": {
+    "placeholders": { "hours": { "type": "int" } }
+  },
+  "reminderEveryHoursAndHalf": "Every {hours}.5 hours",
+  "@reminderEveryHoursAndHalf": {
+    "placeholders": { "hours": { "type": "int" } }
+  },
+  "salawatReminderActiveWithInterval": "Active • {interval} with Salli Ala Muhammad audio",
+  "@salawatReminderActiveWithInterval": {
+    "placeholders": { "interval": { "type": "String" } }
+  },
+  "ayahReminderActiveWithInterval": "Active • Sends a random Quranic verse {interval}",
+  "@ayahReminderActiveWithInterval": {
+    "placeholders": { "interval": { "type": "String" } }
+  },
+  "ayahReminderSettingsTileTitle": "Ayah Reminder Settings",
+  "ayahReminderSettingsTitle": "Quranic Ayah Reminder",
+  "ayahReminderSettingsSubtitle": "Periodic random Quranic verses for reflection",
+  "ayahReminderHeroSource": "Surah Sad • Ayah 29",
+  "ayahReminderHeroText": "«This is a blessed Book which We have revealed to you, that they might reflect upon its verses and that those of understanding would be reminded»",
+  "ayahReminderToggleTitle": "Enable Ayah Reminder",
+  "ayahReminderToggleSubtitle": "Send periodic notifications with random Quranic verses for daily reflection",
+  "ayahReminderPreviewTitle": "Notification Preview",
+  "ayahReminderPreviewSubtitle": "How the Ayah notification appears on your phone screen",
+  "ayahReminderPreviewAppName": "Hojaty",
+  "ayahReminderPreviewTimeNow": "• Now",
+  "ayahReminderPreviewSampleTitle": "Ayah & Reflection • Surah Ar-Ra'd",
+  "ayahReminderPreviewSampleBody": "«Unquestionably, by the remembrance of Allah hearts are assured»",
   "hifzSmartReciteTitle": "Smart Recitation",
   "hifzSmartReciteTooltip": "Offline recitation check",
   "hifzSmartReciteDownloadTitle": "Download Offline Recitation Assistant",

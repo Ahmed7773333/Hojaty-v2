@@ -15,15 +15,17 @@ object HojatyAlarmScheduler {
     private const val TAG = "HojatyAlarmScheduler"
     private const val PREFS_NAME = "hojaty_notifications_prefs"
     private const val KEY_SALAWAT_ENABLED = "salawat_enabled"
+    private const val KEY_SALAWAT_INTERVAL_MINUTES = "salawat_interval_minutes"
     private const val KEY_AYAH_REMINDER_ENABLED = "ayah_reminder_enabled"
+    private const val KEY_AYAH_REMINDER_INTERVAL_MINUTES = "ayah_reminder_interval_minutes"
     private const val KEY_AYAH_REMINDER_ITEMS = "ayah_reminder_items"
     private const val KEY_LAST_AYAH_ID = "ayah_reminder_last_id"
 
     const val SALAWAT_ALARM_ID = 777
-    const val SALAWAT_INTERVAL_MS = 3600_000L // 1 hour
+    const val DEFAULT_SALAWAT_INTERVAL_MINUTES = 60
 
     const val AYAH_REMINDER_ALARM_ID = 778
-    const val AYAH_REMINDER_INTERVAL_MS = 1_800_000L // 30 minutes
+    const val DEFAULT_AYAH_REMINDER_INTERVAL_MINUTES = 30
 
     private fun getPrefs(context: Context): SharedPreferences {
         return context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -147,16 +149,30 @@ object HojatyAlarmScheduler {
     }
 
     // -------------------------------------------------------------------------
-    // Salawat Hourly Reminder
+    // Salawat Periodic Reminder
     // -------------------------------------------------------------------------
 
-    fun setSalawatEnabled(context: Context, enabled: Boolean) {
-        getPrefs(context).edit().putBoolean(KEY_SALAWAT_ENABLED, enabled).apply()
+    fun setSalawatEnabled(
+        context: Context,
+        enabled: Boolean,
+        intervalMinutes: Int? = null
+    ) {
+        val editor = getPrefs(context).edit().putBoolean(KEY_SALAWAT_ENABLED, enabled)
+        if (intervalMinutes != null) {
+            editor.putInt(KEY_SALAWAT_INTERVAL_MINUTES, intervalMinutes.coerceIn(60, 360))
+        }
+        editor.apply()
         if (enabled) {
             scheduleNextHourlySalawat(context)
         } else {
             cancelAlarm(context, SALAWAT_ALARM_ID)
         }
+    }
+
+    fun getSalawatIntervalMinutes(context: Context): Int {
+        return getPrefs(context)
+            .getInt(KEY_SALAWAT_INTERVAL_MINUTES, DEFAULT_SALAWAT_INTERVAL_MINUTES)
+            .coerceIn(60, 360)
     }
 
     fun isSalawatEnabled(context: Context): Boolean {
@@ -166,7 +182,8 @@ object HojatyAlarmScheduler {
     fun scheduleNextHourlySalawat(context: Context) {
         if (!isSalawatEnabled(context)) return
 
-        val triggerAtMillis = System.currentTimeMillis() + SALAWAT_INTERVAL_MS
+        val intervalMinutes = getSalawatIntervalMinutes(context)
+        val triggerAtMillis = System.currentTimeMillis() + intervalMinutes * 60_000L
         val intent = Intent(context, HojatyAlarmReceiver::class.java).apply {
             putExtra("id", SALAWAT_ALARM_ID)
             putExtra("type", "salawat")
@@ -174,22 +191,26 @@ object HojatyAlarmScheduler {
             putExtra("body", "اللهم صلِّ وسلِّم وبارك على سيدنا محمد وعلى آله وصحبه أجمعين")
         }
         setAlarm(context, SALAWAT_ALARM_ID, triggerAtMillis, intent)
-        Log.i(TAG, "Scheduled next hourly Salawat alarm for $triggerAtMillis")
+        Log.i(TAG, "Scheduled next Salawat alarm in ${intervalMinutes}m at $triggerAtMillis")
     }
 
     // -------------------------------------------------------------------------
-    // Periodic Ayah Reminder (every 30 minutes)
+    // Periodic Ayah Reminder
     // -------------------------------------------------------------------------
 
     fun setAyahReminderEnabled(
         context: Context,
         enabled: Boolean,
         ayahsJson: String? = null,
-        forceReschedule: Boolean = false
+        forceReschedule: Boolean = false,
+        intervalMinutes: Int? = null
     ) {
         val editor = getPrefs(context).edit().putBoolean(KEY_AYAH_REMINDER_ENABLED, enabled)
         if (!ayahsJson.isNullOrBlank()) {
             editor.putString(KEY_AYAH_REMINDER_ITEMS, ayahsJson)
+        }
+        if (intervalMinutes != null) {
+            editor.putInt(KEY_AYAH_REMINDER_INTERVAL_MINUTES, intervalMinutes.coerceIn(30, 360))
         }
         editor.apply()
 
@@ -202,6 +223,12 @@ object HojatyAlarmScheduler {
         }
     }
 
+    fun getAyahReminderIntervalMinutes(context: Context): Int {
+        return getPrefs(context)
+            .getInt(KEY_AYAH_REMINDER_INTERVAL_MINUTES, DEFAULT_AYAH_REMINDER_INTERVAL_MINUTES)
+            .coerceIn(30, 360)
+    }
+
     fun isAyahReminderEnabled(context: Context): Boolean {
         return getPrefs(context).getBoolean(KEY_AYAH_REMINDER_ENABLED, true)
     }
@@ -209,13 +236,14 @@ object HojatyAlarmScheduler {
     fun scheduleNextAyahReminder(context: Context) {
         if (!isAyahReminderEnabled(context)) return
 
-        val triggerAtMillis = System.currentTimeMillis() + AYAH_REMINDER_INTERVAL_MS
+        val intervalMinutes = getAyahReminderIntervalMinutes(context)
+        val triggerAtMillis = System.currentTimeMillis() + intervalMinutes * 60_000L
         val intent = Intent(context, HojatyAlarmReceiver::class.java).apply {
             putExtra("id", AYAH_REMINDER_ALARM_ID)
             putExtra("type", "ayah_reminder")
         }
         setAlarm(context, AYAH_REMINDER_ALARM_ID, triggerAtMillis, intent)
-        Log.i(TAG, "Scheduled next 30-min Ayah reminder alarm for $triggerAtMillis")
+        Log.i(TAG, "Scheduled next Ayah reminder alarm in ${intervalMinutes}m at $triggerAtMillis")
     }
 
     fun pickRandomAyah(context: Context): Pair<String, String>? {

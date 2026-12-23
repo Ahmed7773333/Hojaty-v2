@@ -101,4 +101,10 @@ class HijriDateModel extends Equatable {
     final comma = isArabic ? '،' : ',';
     return '${day.title}$comma ${day.number} ${month.title} $year';
   }
+
+  String get formattedWithEra {
+    final isArabic = RegExp(r'[\u0600-\u06FF]').hasMatch(month.title);
+    final era = isArabic ? 'هـ' : 'AH';
+    return '$formatted $era';
+  }
 }

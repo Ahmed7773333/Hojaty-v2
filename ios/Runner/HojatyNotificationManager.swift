@@ -18,7 +18,9 @@ class HojatyNotificationManager: NSObject, UNUserNotificationCenterDelegate {
     static let actionDismiss = "ACTION_DISMISS"
 
     private let userDefaultsKeySalawat = "hojaty_salawat_enabled"
+    private let userDefaultsKeySalawatIntervalMinutes = "hojaty_salawat_interval_minutes"
     private let userDefaultsKeyAyahReminder = "hojaty_ayah_reminder_enabled"
+    private let userDefaultsKeyAyahReminderIntervalMinutes = "hojaty_ayah_reminder_interval_minutes"
     private let ayahReminderBatchCount = 16
 
     func setupNotificationCategories() {
@@ -193,10 +195,19 @@ class HojatyNotificationManager: NSObject, UNUserNotificationCenterDelegate {
         UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: identifiers)
     }
 
-    // MARK: - Salawat Hourly Reminder
-    func setSalawatEnabled(_ enabled: Bool) {
-        UserDefaults.standard.set(enabled, forKey: userDefaultsKeySalawat)
+    // MARK: - Salawat Periodic Reminder
+    func setSalawatEnabled(_ enabled: Bool, intervalMinutes: Int? = nil) {
+        let defaults = UserDefaults.standard
+        defaults.set(enabled, forKey: userDefaultsKeySalawat)
+        if let intervalMinutes = intervalMinutes {
+            let clamped = min(max(intervalMinutes, 60), 360)
+            defaults.set(clamped, forKey: userDefaultsKeySalawatIntervalMinutes)
+        }
+        let storedInterval = defaults.integer(forKey: userDefaultsKeySalawatIntervalMinutes)
+        let effectiveIntervalMinutes = storedInterval > 0 ? min(max(storedInterval, 60), 360) : 60
         let identifier = "salawat_hourly"
+
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [identifier])
 
         if enabled {
             let content = UNMutableNotificationContent()
@@ -206,20 +217,29 @@ class HojatyNotificationManager: NSObject, UNUserNotificationCenterDelegate {
             content.sound = UNNotificationSound(named: UNNotificationSoundName("salli_ala_muhammad.wav"))
             content.userInfo = ["id": 777, "type": "salawat"]
 
-            // Repeating interval: 3600 seconds (1 hour)
-            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 3600, repeats: true)
+            let trigger = UNTimeIntervalNotificationTrigger(
+                timeInterval: TimeInterval(effectiveIntervalMinutes * 60),
+                repeats: true
+            )
             let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
 
             UNUserNotificationCenter.current().add(request)
         } else {
-            UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [identifier])
             UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [identifier])
         }
     }
 
-    // MARK: - Periodic Ayah Reminder (every 30 minutes)
-    func setAyahReminderEnabled(_ enabled: Bool, ayahs: [[String: String]]) {
-        UserDefaults.standard.set(enabled, forKey: userDefaultsKeyAyahReminder)
+    // MARK: - Periodic Ayah Reminder
+    func setAyahReminderEnabled(_ enabled: Bool, ayahs: [[String: String]], intervalMinutes: Int? = nil) {
+        let defaults = UserDefaults.standard
+        defaults.set(enabled, forKey: userDefaultsKeyAyahReminder)
+        if let intervalMinutes = intervalMinutes {
+            let clamped = min(max(intervalMinutes, 30), 360)
+            defaults.set(clamped, forKey: userDefaultsKeyAyahReminderIntervalMinutes)
+        }
+        let storedInterval = defaults.integer(forKey: userDefaultsKeyAyahReminderIntervalMinutes)
+        let effectiveIntervalMinutes = storedInterval > 0 ? min(max(storedInterval, 30), 360) : 30
+
         let center = UNUserNotificationCenter.current()
         let identifiers = (0..<ayahReminderBatchCount).map { "ayah_reminder_\($0)" }
         center.removePendingNotificationRequests(withIdentifiers: identifiers)
@@ -253,9 +273,8 @@ class HojatyNotificationManager: NSObject, UNUserNotificationCenterDelegate {
                 "route": "dailyStory"
             ]
 
-            // 30-minute intervals: 1800s, 3600s, 5400s, ...
             let trigger = UNTimeIntervalNotificationTrigger(
-                timeInterval: TimeInterval((index + 1) * 1800),
+                timeInterval: TimeInterval((index + 1) * effectiveIntervalMinutes * 60),
                 repeats: false
             )
             let request = UNNotificationRequest(

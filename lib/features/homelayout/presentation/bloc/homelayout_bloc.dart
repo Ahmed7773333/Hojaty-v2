@@ -172,7 +172,9 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
     on<CheckLocationUpdateEvent>(_onCheckLocationUpdate);
     on<SelectPrayerCityEvent>(_onSelectPrayerCity);
     on<ToggleSalawatReminderEvent>(_onToggleSalawatReminder);
+    on<ChangeSalawatReminderIntervalEvent>(_onChangeSalawatReminderInterval);
     on<ToggleAyahReminderEvent>(_onToggleAyahReminder);
+    on<ChangeAyahReminderIntervalEvent>(_onChangeAyahReminderInterval);
     on<RefreshActiveAdhkarEvent>(_onRefreshActiveAdhkar);
     on<ChangeAsrMadhabEvent>(_onChangeAsrMadhab);
     on<ChangePrayerTimeOffsetEvent>(_onChangePrayerTimeOffset);
@@ -351,7 +353,11 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
                 ),
             isSalawatReminderEnabled:
                 UserHiveHelper.getSalawatReminderEnabled(),
+            salawatReminderIntervalMinutes:
+                UserHiveHelper.getSalawatReminderIntervalMinutes(),
             isAyahReminderEnabled: UserHiveHelper.getAyahReminderEnabled(),
+            ayahReminderIntervalMinutes:
+                UserHiveHelper.getAyahReminderIntervalMinutes(),
             asrMadhab: UserHiveHelper.getAsrMadhab(),
             prayerTimeOffsets: UserHiveHelper.getAllPrayerTimeOffsets(),
           ),
@@ -417,7 +423,11 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
                 ),
             isSalawatReminderEnabled:
                 UserHiveHelper.getSalawatReminderEnabled(),
+            salawatReminderIntervalMinutes:
+                UserHiveHelper.getSalawatReminderIntervalMinutes(),
             isAyahReminderEnabled: UserHiveHelper.getAyahReminderEnabled(),
+            ayahReminderIntervalMinutes:
+                UserHiveHelper.getAyahReminderIntervalMinutes(),
             asrMadhab: UserHiveHelper.getAsrMadhab(),
             prayerTimeOffsets: UserHiveHelper.getAllPrayerTimeOffsets(),
           ),
@@ -628,11 +638,15 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
     }
     final isSalawatEnabled = UserHiveHelper.getSalawatReminderEnabled();
     if (isSalawatEnabled) {
-      LocalNotificationService.scheduleSalawatNotification(language: language);
+      LocalNotificationService.scheduleSalawatNotification(
+        language: language,
+        intervalMinutes: UserHiveHelper.getSalawatReminderIntervalMinutes(),
+      );
     }
     final isAyahReminderEnabled = UserHiveHelper.getAyahReminderEnabled();
     LocalNotificationService.scheduleAyahReminderNotification(
       enabled: isAyahReminderEnabled,
+      intervalMinutes: UserHiveHelper.getAyahReminderIntervalMinutes(),
     );
   }
 
@@ -1369,9 +1383,33 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
     );
     final lang = UserHiveHelper.getUser()?.language ?? 'ar';
     if (event.enabled) {
-      LocalNotificationService.scheduleSalawatNotification(language: lang);
+      LocalNotificationService.scheduleSalawatNotification(
+        language: lang,
+        intervalMinutes: state.adhanSettings.salawatReminderIntervalMinutes,
+      );
     } else {
       LocalNotificationService.cancelSalawatNotification();
+    }
+  }
+
+  void _onChangeSalawatReminderInterval(
+    ChangeSalawatReminderIntervalEvent event,
+    Emitter<HomelayoutState> emit,
+  ) {
+    UserHiveHelper.setSalawatReminderIntervalMinutes(event.intervalMinutes);
+    emit(
+      state.copyWith(
+        adhanSettings: state.adhanSettings.copyWith(
+          salawatReminderIntervalMinutes: event.intervalMinutes,
+        ),
+      ),
+    );
+    if (state.adhanSettings.isSalawatReminderEnabled) {
+      final lang = UserHiveHelper.getUser()?.language ?? 'ar';
+      LocalNotificationService.scheduleSalawatNotification(
+        language: lang,
+        intervalMinutes: event.intervalMinutes,
+      );
     }
   }
 
@@ -1390,9 +1428,30 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
     if (event.enabled) {
       LocalNotificationService.scheduleAyahReminderNotification(
         forceReschedule: true,
+        intervalMinutes: state.adhanSettings.ayahReminderIntervalMinutes,
       );
     } else {
       LocalNotificationService.cancelAyahReminderNotification();
+    }
+  }
+
+  void _onChangeAyahReminderInterval(
+    ChangeAyahReminderIntervalEvent event,
+    Emitter<HomelayoutState> emit,
+  ) {
+    UserHiveHelper.setAyahReminderIntervalMinutes(event.intervalMinutes);
+    emit(
+      state.copyWith(
+        adhanSettings: state.adhanSettings.copyWith(
+          ayahReminderIntervalMinutes: event.intervalMinutes,
+        ),
+      ),
+    );
+    if (state.adhanSettings.isAyahReminderEnabled) {
+      LocalNotificationService.scheduleAyahReminderNotification(
+        forceReschedule: true,
+        intervalMinutes: event.intervalMinutes,
+      );
     }
   }
 

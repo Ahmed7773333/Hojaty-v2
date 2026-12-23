@@ -34,6 +34,7 @@ import 'package:hojaty/features/homelayout/presentation/pages/location_settings_
 import 'package:hojaty/features/homelayout/presentation/pages/occasion_detail_page.dart';
 import 'package:hojaty/features/homelayout/presentation/pages/prayer_calculation_settings_page.dart';
 import 'package:hojaty/features/homelayout/presentation/pages/prayer_times_page.dart';
+import 'package:hojaty/features/homelayout/presentation/pages/ayah_reminder_settings_page.dart';
 import 'package:hojaty/features/homelayout/presentation/pages/salawat_settings_page.dart';
 import 'package:hojaty/features/homelayout/presentation/pages/sebha_page.dart';
 import 'package:hojaty/features/onboarding/presentation/pages/language_selection_page.dart';
@@ -100,6 +101,7 @@ class AppRoutes {
   static const String qibla = '/qibla';
   static const String adhanSoundsLibrary = '/adhan-sounds-library';
   static const String salawatSettings = '/salawat-settings';
+  static const String ayahReminderSettings = '/ayah-reminder-settings';
   static const String dailyStory = '/daily-story';
   static const String hifzSurahRoad = '/hifz-surah-road';
   static const String hifzStation = '/hifz-station';
@@ -219,6 +221,11 @@ class AppRouter {
       case AppRoutes.salawatSettings:
         return MaterialPageRoute(
           builder: (_) => const SalawatSettingsPage(),
+          settings: settings,
+        );
+      case AppRoutes.ayahReminderSettings:
+        return MaterialPageRoute(
+          builder: (_) => const AyahReminderSettingsPage(),
           settings: settings,
         );
       case AppRoutes.adhanSoundsLibrary:

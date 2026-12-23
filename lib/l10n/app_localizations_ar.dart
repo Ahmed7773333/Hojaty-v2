@@ -2375,10 +2375,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get ayahReminderSectionTitle => 'آية وتدبر كل نصف ساعة';
+  String get ayahReminderSectionTitle => 'آية وتدبر';
 
   @override
-  String get ayahReminderSwitchLabel => 'إشعار بآية عشوائية كل 30 دقيقة';
+  String get ayahReminderSwitchLabel => 'تذكير بآية عشوائية';
 
   @override
   String get ayahReminderActiveSubtitle =>
@@ -2386,6 +2386,92 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ayahReminderDisabledSubtitle => 'معطّل';
+
+  @override
+  String get reminderIntervalCardTitle => 'تكرار التذكير';
+
+  @override
+  String get reminderIntervalCardSubtitle =>
+      'اختر الفترة الزمنية بين كل تذكير والآخر';
+
+  @override
+  String get reminderEveryHalfHour => 'كل نصف ساعة';
+
+  @override
+  String get reminderEveryOneHour => 'كل ساعة';
+
+  @override
+  String get reminderEveryOneAndHalfHours => 'كل ساعة ونصف';
+
+  @override
+  String get reminderEveryTwoHours => 'كل ساعتين';
+
+  @override
+  String get reminderEveryTwoAndHalfHours => 'كل ساعتين ونصف';
+
+  @override
+  String reminderEveryHours(int hours) {
+    return 'كل $hours ساعات';
+  }
+
+  @override
+  String reminderEveryHoursAndHalf(int hours) {
+    return 'كل $hours ساعات ونصف';
+  }
+
+  @override
+  String salawatReminderActiveWithInterval(String interval) {
+    return 'مفعل • $interval بصوت صَلِّ عَلَى مُحَمَّد';
+  }
+
+  @override
+  String ayahReminderActiveWithInterval(String interval) {
+    return 'مفعل • يرسل لك آية قرآنية عشوائية $interval';
+  }
+
+  @override
+  String get ayahReminderSettingsTileTitle => 'إعدادات تذكير الآيات';
+
+  @override
+  String get ayahReminderSettingsTitle => 'آية وتدبر';
+
+  @override
+  String get ayahReminderSettingsSubtitle =>
+      'تذكير دوري بآيات قرآنية عشوائية للتدبر والذكر';
+
+  @override
+  String get ayahReminderHeroSource => 'سورة ص • آية ٢٩';
+
+  @override
+  String get ayahReminderHeroText =>
+      '﴿ كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِّيَدَّبَّرُوا آيَاتِهِ وَلِيَتَذَكَّرَ أُولُو الْأَلْبَابِ ﴾';
+
+  @override
+  String get ayahReminderToggleTitle => 'تفعيل تذكير الآيات';
+
+  @override
+  String get ayahReminderToggleSubtitle =>
+      'إرسال إشعار دوري بآية قرآنية عشوائية للتدبر وتذكير القلب بالقرآن';
+
+  @override
+  String get ayahReminderPreviewTitle => 'معاينة الإشعار';
+
+  @override
+  String get ayahReminderPreviewSubtitle =>
+      'شكل إشعار الآية كما سيظهر على شاشة هاتفك';
+
+  @override
+  String get ayahReminderPreviewAppName => 'حچتي';
+
+  @override
+  String get ayahReminderPreviewTimeNow => '• الآن';
+
+  @override
+  String get ayahReminderPreviewSampleTitle => 'آية وتدبر • سورة الرعد';
+
+  @override
+  String get ayahReminderPreviewSampleBody =>
+      '﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾';
 
   @override
   String get hifzSmartReciteTitle => 'التسميع الذكي';

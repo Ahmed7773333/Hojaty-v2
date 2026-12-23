@@ -1,17 +1,20 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:hojaty/config/theme/liquid_glass_surface_variant.dart';
 import 'package:hojaty/core/utils/app_colors.dart';
 import 'package:hojaty/core/utils/extensions/context_extensions.dart';
 import 'package:hojaty/core/utils/screen_util_like.dart';
 import 'package:hojaty/core/widgets/liquid_glass_container.dart';
+import 'package:hojaty/features/homelayout/presentation/widgets/shared/reminder_interval_formatter.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SalawatToggleCardWidget extends StatelessWidget {
   final bool isEnabled;
+  final int intervalMinutes;
   final ValueChanged<bool> onChanged;
 
   const SalawatToggleCardWidget({
     super.key,
     required this.isEnabled,
+    required this.intervalMinutes,
     required this.onChanged,
   });
 
@@ -81,7 +84,7 @@ class SalawatToggleCardWidget extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8.r),
                       ),
                       child: Text(
-                        context.strings.salawatRepeatInterval,
+                        formatReminderInterval(context, intervalMinutes),
                         style: context.textTheme.labelSmall?.copyWith(
                           color: isDark
                               ? AppColors.accentGold

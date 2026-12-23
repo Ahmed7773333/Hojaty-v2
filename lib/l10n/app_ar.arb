@@ -941,10 +941,46 @@
   "@hifzMemorizeSurahHeading": {
     "placeholders": { "name": { "type": "String" } }
   },
-  "ayahReminderSectionTitle": "آية وتدبر كل نصف ساعة",
-  "ayahReminderSwitchLabel": "إشعار بآية عشوائية كل 30 دقيقة",
+  "ayahReminderSectionTitle": "آية وتدبر",
+  "ayahReminderSwitchLabel": "تذكير بآية عشوائية",
   "ayahReminderActiveSubtitle": "مفعل • يرسل لك آية قرآنية عشوائية كل 30 دقيقة",
   "ayahReminderDisabledSubtitle": "معطّل",
+  "reminderIntervalCardTitle": "تكرار التذكير",
+  "reminderIntervalCardSubtitle": "اختر الفترة الزمنية بين كل تذكير والآخر",
+  "reminderEveryHalfHour": "كل نصف ساعة",
+  "reminderEveryOneHour": "كل ساعة",
+  "reminderEveryOneAndHalfHours": "كل ساعة ونصف",
+  "reminderEveryTwoHours": "كل ساعتين",
+  "reminderEveryTwoAndHalfHours": "كل ساعتين ونصف",
+  "reminderEveryHours": "كل {hours} ساعات",
+  "@reminderEveryHours": {
+    "placeholders": { "hours": { "type": "int" } }
+  },
+  "reminderEveryHoursAndHalf": "كل {hours} ساعات ونصف",
+  "@reminderEveryHoursAndHalf": {
+    "placeholders": { "hours": { "type": "int" } }
+  },
+  "salawatReminderActiveWithInterval": "مفعل • {interval} بصوت صَلِّ عَلَى مُحَمَّد",
+  "@salawatReminderActiveWithInterval": {
+    "placeholders": { "interval": { "type": "String" } }
+  },
+  "ayahReminderActiveWithInterval": "مفعل • يرسل لك آية قرآنية عشوائية {interval}",
+  "@ayahReminderActiveWithInterval": {
+    "placeholders": { "interval": { "type": "String" } }
+  },
+  "ayahReminderSettingsTileTitle": "إعدادات تذكير الآيات",
+  "ayahReminderSettingsTitle": "آية وتدبر",
+  "ayahReminderSettingsSubtitle": "تذكير دوري بآيات قرآنية عشوائية للتدبر والذكر",
+  "ayahReminderHeroSource": "سورة ص • آية ٢٩",
+  "ayahReminderHeroText": "﴿ كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِّيَدَّبَّرُوا آيَاتِهِ وَلِيَتَذَكَّرَ أُولُو الْأَلْبَابِ ﴾",
+  "ayahReminderToggleTitle": "تفعيل تذكير الآيات",
+  "ayahReminderToggleSubtitle": "إرسال إشعار دوري بآية قرآنية عشوائية للتدبر وتذكير القلب بالقرآن",
+  "ayahReminderPreviewTitle": "معاينة الإشعار",
+  "ayahReminderPreviewSubtitle": "شكل إشعار الآية كما سيظهر على شاشة هاتفك",
+  "ayahReminderPreviewAppName": "حچتي",
+  "ayahReminderPreviewTimeNow": "• الآن",
+  "ayahReminderPreviewSampleTitle": "آية وتدبر • سورة الرعد",
+  "ayahReminderPreviewSampleBody": "﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾",
   "hifzSmartReciteTitle": "التسميع الذكي",
   "hifzSmartReciteTooltip": "فحص التلاوة دون إنترنت",
   "hifzSmartReciteDownloadTitle": "تحميل مساعد التسميع دون إنترنت",

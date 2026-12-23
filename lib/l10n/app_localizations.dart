@@ -4439,7 +4439,7 @@ abstract class AppLocalizations {
   /// No description provided for @ayahReminderSwitchLabel.
   ///
   /// In en, this message translates to:
-  /// **'Random Ayah Every 30 Minutes'**
+  /// **'Random Ayah Reminder'**
   String get ayahReminderSwitchLabel;
 
   /// No description provided for @ayahReminderActiveSubtitle.
@@ -4453,6 +4453,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Disabled'**
   String get ayahReminderDisabledSubtitle;
+
+  /// No description provided for @reminderIntervalCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder Frequency'**
+  String get reminderIntervalCardTitle;
+
+  /// No description provided for @reminderIntervalCardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how often you receive a reminder'**
+  String get reminderIntervalCardSubtitle;
+
+  /// No description provided for @reminderEveryHalfHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 30 min'**
+  String get reminderEveryHalfHour;
+
+  /// No description provided for @reminderEveryOneHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 1 hour'**
+  String get reminderEveryOneHour;
+
+  /// No description provided for @reminderEveryOneAndHalfHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 1.5 hours'**
+  String get reminderEveryOneAndHalfHours;
+
+  /// No description provided for @reminderEveryTwoHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 2 hours'**
+  String get reminderEveryTwoHours;
+
+  /// No description provided for @reminderEveryTwoAndHalfHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 2.5 hours'**
+  String get reminderEveryTwoAndHalfHours;
+
+  /// No description provided for @reminderEveryHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {hours} hours'**
+  String reminderEveryHours(int hours);
+
+  /// No description provided for @reminderEveryHoursAndHalf.
+  ///
+  /// In en, this message translates to:
+  /// **'Every {hours}.5 hours'**
+  String reminderEveryHoursAndHalf(int hours);
+
+  /// No description provided for @salawatReminderActiveWithInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Active • {interval} with Salli Ala Muhammad audio'**
+  String salawatReminderActiveWithInterval(String interval);
+
+  /// No description provided for @ayahReminderActiveWithInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Active • Sends a random Quranic verse {interval}'**
+  String ayahReminderActiveWithInterval(String interval);
+
+  /// No description provided for @ayahReminderSettingsTileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah Reminder Settings'**
+  String get ayahReminderSettingsTileTitle;
+
+  /// No description provided for @ayahReminderSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quranic Ayah Reminder'**
+  String get ayahReminderSettingsTitle;
+
+  /// No description provided for @ayahReminderSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Periodic random Quranic verses for reflection'**
+  String get ayahReminderSettingsSubtitle;
+
+  /// No description provided for @ayahReminderHeroSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah Sad • Ayah 29'**
+  String get ayahReminderHeroSource;
+
+  /// No description provided for @ayahReminderHeroText.
+  ///
+  /// In en, this message translates to:
+  /// **'«This is a blessed Book which We have revealed to you, that they might reflect upon its verses and that those of understanding would be reminded»'**
+  String get ayahReminderHeroText;
+
+  /// No description provided for @ayahReminderToggleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Ayah Reminder'**
+  String get ayahReminderToggleTitle;
+
+  /// No description provided for @ayahReminderToggleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send periodic notifications with random Quranic verses for daily reflection'**
+  String get ayahReminderToggleSubtitle;
+
+  /// No description provided for @ayahReminderPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification Preview'**
+  String get ayahReminderPreviewTitle;
+
+  /// No description provided for @ayahReminderPreviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How the Ayah notification appears on your phone screen'**
+  String get ayahReminderPreviewSubtitle;
+
+  /// No description provided for @ayahReminderPreviewAppName.
+  ///
+  /// In en, this message translates to:
+  /// **'Hojaty'**
+  String get ayahReminderPreviewAppName;
+
+  /// No description provided for @ayahReminderPreviewTimeNow.
+  ///
+  /// In en, this message translates to:
+  /// **'• Now'**
+  String get ayahReminderPreviewTimeNow;
+
+  /// No description provided for @ayahReminderPreviewSampleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah & Reflection • Surah Ar-Ra\'d'**
+  String get ayahReminderPreviewSampleTitle;
+
+  /// No description provided for @ayahReminderPreviewSampleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'«Unquestionably, by the remembrance of Allah hearts are assured»'**
+  String get ayahReminderPreviewSampleBody;
 
   /// No description provided for @hifzSmartReciteTitle.
   ///

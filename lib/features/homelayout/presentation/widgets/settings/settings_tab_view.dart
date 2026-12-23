@@ -1,6 +1,5 @@
 // ignore_for_file: unused_field
 
-import 'package:material_ui/material_ui.dart';
 import 'package:hojaty/config/routes/app_router.dart';
 import 'package:hojaty/core/local/user_hive_helper.dart';
 import 'package:hojaty/core/utils/app_colors.dart';
@@ -25,6 +24,7 @@ import 'package:hojaty/features/homelayout/presentation/widgets/settings/setting
 import 'package:hojaty/features/homelayout/presentation/widgets/settings/settings_tile_widget.dart';
 import 'package:hojaty/features/homelayout/presentation/widgets/settings/theme_settings_tile_widget.dart';
 import 'package:hojaty/features/homelayout/presentation/widgets/shared/highlightable_section_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SettingsTabView extends StatefulWidget {
   const SettingsTabView({super.key});
@@ -97,6 +97,8 @@ class _SettingsTabViewState extends State<SettingsTabView> {
         context.pushNamed(AppRoutes.adhanSoundsLibrary);
       case SettingSearchDestination.salawatSettingsPage:
         context.pushNamed(AppRoutes.salawatSettings);
+      case SettingSearchDestination.ayahReminderSettingsPage:
+        context.pushNamed(AppRoutes.ayahReminderSettings);
       case SettingSearchDestination.themeSettingsPage:
         context.pushNamed(AppRoutes.themeSettings);
       case SettingSearchDestination.languageSettingsPage:
@@ -117,153 +119,157 @@ class _SettingsTabViewState extends State<SettingsTabView> {
       body: LiquidGlassBackdrop(
         child: Column(
           children: [
-          const SettingsHeaderWidget(),
-          Expanded(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(
-                20.w,
-                16.h,
-                20.w,
-                16.h + MediaQuery.paddingOf(context).bottom,
+            const SettingsHeaderWidget(),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.fromLTRB(
+                  20.w,
+                  16.h,
+                  20.w,
+                  16.h + MediaQuery.paddingOf(context).bottom,
+                ),
+                child: Column(
+                  children: [
+                    SettingsSearchBarWidget(
+                      onResultSelected: _onSearchResultSelected,
+                    ),
+                    16.ver,
+                    const SettingsAppCardWidget(),
+                    18.ver,
+                    KeyedSubtree(
+                      key:
+                          _sectionKeys[SettingsSearchIndex
+                              .keySettingsAdhanShortcut],
+                      child: HighlightableSectionWidget(
+                        isHighlighted:
+                            _highlightedSectionKey ==
+                            SettingsSearchIndex.keySettingsAdhanShortcut,
+                        highlightTrigger: _highlightTrigger,
+                        child: const SettingsAdhanShortcutCardWidget(),
+                      ),
+                    ),
+                    18.ver,
+                    KeyedSubtree(
+                      key: _sectionKeys[SettingsSearchIndex.keySettingsSalawat],
+                      child: HighlightableSectionWidget(
+                        isHighlighted:
+                            _highlightedSectionKey ==
+                            SettingsSearchIndex.keySettingsSalawat,
+                        highlightTrigger: _highlightTrigger,
+                        child: SettingsSectionCardWidget(
+                          title: context.strings.salawatSectionTitle,
+                          children: const [SalawatSettingsTileWidget()],
+                        ),
+                      ),
+                    ),
+                    18.ver,
+                    KeyedSubtree(
+                      key:
+                          _sectionKeys[SettingsSearchIndex
+                              .keySettingsAyahReminder],
+                      child: HighlightableSectionWidget(
+                        isHighlighted:
+                            _highlightedSectionKey ==
+                            SettingsSearchIndex.keySettingsAyahReminder,
+                        highlightTrigger: _highlightTrigger,
+                        child: SettingsSectionCardWidget(
+                          title: context.strings.ayahReminderSectionTitle,
+                          children: const [AyahReminderSettingsTileWidget()],
+                        ),
+                      ),
+                    ),
+                    18.ver,
+                    KeyedSubtree(
+                      key:
+                          _sectionKeys[SettingsSearchIndex
+                              .keySettingsThemeLanguage],
+                      child: HighlightableSectionWidget(
+                        isHighlighted:
+                            _highlightedSectionKey ==
+                            SettingsSearchIndex.keySettingsThemeLanguage,
+                        highlightTrigger: _highlightTrigger,
+                        child: SettingsSectionCardWidget(
+                          title: context.strings.languageAndThemeSection,
+                          children: [
+                            const ThemeSettingsTileWidget(),
+                            const LiquidGlassSettingsTileWidget(),
+                            SettingsTileWidget(
+                              title: context.strings.languageLabel,
+                              subtitle:
+                                  UserHiveHelper.getUser()?.language == 'en'
+                                  ? context.strings.englishLanguage
+                                  : context.strings.arabicLanguage,
+                              onTap: () {
+                                context.pushNamed(AppRoutes.languageSettings);
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    18.ver,
+                    KeyedSubtree(
+                      key: _sectionKeys[SettingsSearchIndex.keySettingsAbout],
+                      child: HighlightableSectionWidget(
+                        isHighlighted:
+                            _highlightedSectionKey ==
+                            SettingsSearchIndex.keySettingsAbout,
+                        highlightTrigger: _highlightTrigger,
+                        child: SettingsSectionCardWidget(
+                          title: context.strings.aboutAppSection,
+                          children: [
+                            SettingsTileWidget(
+                              title: context.strings.shareApp,
+                              trailing: const SettingsQrButtonWidget(),
+                              onTap: () {
+                                AppShareHelper.shareApp(context);
+                              },
+                            ),
+                            SettingsTileWidget(
+                              title: context.strings.rateAppLabel,
+                              onTap: () {
+                                RateAppHelper.openStoreForRating();
+                              },
+                            ),
+                            SettingsTileWidget(
+                              title: context.strings.privacyPolicyLabel,
+                              onTap: () {
+                                context.pushNamed(
+                                  AppRoutes.appInfoContent,
+                                  extra: {
+                                    'contentType': AppContentType.privacyPolicy,
+                                    'title': context.strings.privacyPolicyLabel,
+                                    'content':
+                                        context.strings.privacyPolicyContent,
+                                  },
+                                );
+                              },
+                            ),
+                            SettingsTileWidget(
+                              title: context.strings.termsAndConditionsLabel,
+                              onTap: () {
+                                context.pushNamed(
+                                  AppRoutes.appInfoContent,
+                                  extra: {
+                                    'contentType':
+                                        AppContentType.termsAndConditions,
+                                    'title':
+                                        context.strings.termsAndConditionsLabel,
+                                    'content': context
+                                        .strings
+                                        .termsAndConditionsContent,
+                                  },
+                                );
+                              },
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    28.ver,
+                  ],
+                ),
               ),
-              child: Column(
-                children: [
-                  SettingsSearchBarWidget(
-                    onResultSelected: _onSearchResultSelected,
-                  ),
-                  16.ver,
-                  const SettingsAppCardWidget(),
-                  18.ver,
-                  KeyedSubtree(
-                    key: _sectionKeys[
-                        SettingsSearchIndex.keySettingsAdhanShortcut],
-                    child: HighlightableSectionWidget(
-                      isHighlighted:
-                          _highlightedSectionKey ==
-                          SettingsSearchIndex.keySettingsAdhanShortcut,
-                      highlightTrigger: _highlightTrigger,
-                      child: const SettingsAdhanShortcutCardWidget(),
-                    ),
-                  ),
-                  18.ver,
-                  KeyedSubtree(
-                    key: _sectionKeys[SettingsSearchIndex.keySettingsSalawat],
-                    child: HighlightableSectionWidget(
-                      isHighlighted:
-                          _highlightedSectionKey ==
-                          SettingsSearchIndex.keySettingsSalawat,
-                      highlightTrigger: _highlightTrigger,
-                      child: SettingsSectionCardWidget(
-                        title: context.strings.salawatSectionTitle,
-                        children: const [SalawatSettingsTileWidget()],
-                      ),
-                    ),
-                  ),
-                  18.ver,
-                  KeyedSubtree(
-                    key: _sectionKeys[
-                        SettingsSearchIndex.keySettingsAyahReminder],
-                    child: HighlightableSectionWidget(
-                      isHighlighted:
-                          _highlightedSectionKey ==
-                          SettingsSearchIndex.keySettingsAyahReminder,
-                      highlightTrigger: _highlightTrigger,
-                      child: SettingsSectionCardWidget(
-                        title: context.strings.ayahReminderSectionTitle,
-                        children: const [AyahReminderSettingsTileWidget()],
-                      ),
-                    ),
-                  ),
-                  18.ver,
-                  KeyedSubtree(
-                    key: _sectionKeys[
-                        SettingsSearchIndex.keySettingsThemeLanguage],
-                    child: HighlightableSectionWidget(
-                      isHighlighted:
-                          _highlightedSectionKey ==
-                          SettingsSearchIndex.keySettingsThemeLanguage,
-                      highlightTrigger: _highlightTrigger,
-                      child: SettingsSectionCardWidget(
-                        title: context.strings.languageAndThemeSection,
-                        children: [
-                          const ThemeSettingsTileWidget(),
-                          const LiquidGlassSettingsTileWidget(),
-                          SettingsTileWidget(
-                            title: context.strings.languageLabel,
-                            subtitle: UserHiveHelper.getUser()?.language == 'en'
-                                ? context.strings.englishLanguage
-                                : context.strings.arabicLanguage,
-                            onTap: () {
-                              context.pushNamed(AppRoutes.languageSettings);
-                            },
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  18.ver,
-                  KeyedSubtree(
-                    key: _sectionKeys[SettingsSearchIndex.keySettingsAbout],
-                    child: HighlightableSectionWidget(
-                      isHighlighted:
-                          _highlightedSectionKey ==
-                          SettingsSearchIndex.keySettingsAbout,
-                      highlightTrigger: _highlightTrigger,
-                      child: SettingsSectionCardWidget(
-                        title: context.strings.aboutAppSection,
-                        children: [
-                          SettingsTileWidget(
-                            title: context.strings.shareApp,
-                            trailing: const SettingsQrButtonWidget(),
-                            onTap: () {
-                              AppShareHelper.shareApp(context);
-                            },
-                          ),
-                          SettingsTileWidget(
-                            title: context.strings.rateAppLabel,
-                            onTap: () {
-                              RateAppHelper.openStoreForRating();
-                            },
-                          ),
-                          SettingsTileWidget(
-                            title: context.strings.privacyPolicyLabel,
-                            onTap: () {
-                              context.pushNamed(
-                                AppRoutes.appInfoContent,
-                                extra: {
-                                  'contentType': AppContentType.privacyPolicy,
-                                  'title': context.strings.privacyPolicyLabel,
-                                  'content':
-                                      context.strings.privacyPolicyContent,
-                                },
-                              );
-                            },
-                          ),
-                          SettingsTileWidget(
-                            title: context.strings.termsAndConditionsLabel,
-                            onTap: () {
-                              context.pushNamed(
-                                AppRoutes.appInfoContent,
-                                extra: {
-                                  'contentType':
-                                      AppContentType.termsAndConditions,
-                                  'title':
-                                      context.strings.termsAndConditionsLabel,
-                                  'content': context
-                                      .strings
-                                      .termsAndConditionsContent,
-                                },
-                              );
-                            },
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  28.ver,
-                ],
-              ),
-            ),
             ),
           ],
         ),

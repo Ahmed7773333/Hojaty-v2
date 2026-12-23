@@ -15,7 +15,9 @@ class AdhanSettingModel extends Equatable {
   final int preAdhanReminderMinutes;
   final Map<String, int> prayerPreAdhanReminderMinutes;
   final bool isSalawatReminderEnabled;
+  final int salawatReminderIntervalMinutes;
   final bool isAyahReminderEnabled;
+  final int ayahReminderIntervalMinutes;
   final AsrMadhab asrMadhab;
   final Map<String, int> prayerTimeOffsets;
 
@@ -32,7 +34,9 @@ class AdhanSettingModel extends Equatable {
     this.preAdhanReminderMinutes = 5,
     this.prayerPreAdhanReminderMinutes = const {},
     this.isSalawatReminderEnabled = true,
+    this.salawatReminderIntervalMinutes = 60,
     this.isAyahReminderEnabled = true,
+    this.ayahReminderIntervalMinutes = 30,
     this.asrMadhab = AsrMadhab.shafi,
     this.prayerTimeOffsets = const {},
   });
@@ -65,7 +69,9 @@ class AdhanSettingModel extends Equatable {
     int? preAdhanReminderMinutes,
     Map<String, int>? prayerPreAdhanReminderMinutes,
     bool? isSalawatReminderEnabled,
+    int? salawatReminderIntervalMinutes,
     bool? isAyahReminderEnabled,
+    int? ayahReminderIntervalMinutes,
     AsrMadhab? asrMadhab,
     Map<String, int>? prayerTimeOffsets,
   }) {
@@ -86,8 +92,12 @@ class AdhanSettingModel extends Equatable {
           prayerPreAdhanReminderMinutes ?? this.prayerPreAdhanReminderMinutes,
       isSalawatReminderEnabled:
           isSalawatReminderEnabled ?? this.isSalawatReminderEnabled,
+      salawatReminderIntervalMinutes:
+          salawatReminderIntervalMinutes ?? this.salawatReminderIntervalMinutes,
       isAyahReminderEnabled:
           isAyahReminderEnabled ?? this.isAyahReminderEnabled,
+      ayahReminderIntervalMinutes:
+          ayahReminderIntervalMinutes ?? this.ayahReminderIntervalMinutes,
       asrMadhab: asrMadhab ?? this.asrMadhab,
       prayerTimeOffsets: prayerTimeOffsets ?? this.prayerTimeOffsets,
     );
@@ -107,7 +117,9 @@ class AdhanSettingModel extends Equatable {
     preAdhanReminderMinutes,
     prayerPreAdhanReminderMinutes,
     isSalawatReminderEnabled,
+    salawatReminderIntervalMinutes,
     isAyahReminderEnabled,
+    ayahReminderIntervalMinutes,
     asrMadhab,
     prayerTimeOffsets,
   ];
