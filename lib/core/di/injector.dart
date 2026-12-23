@@ -10,6 +10,7 @@ import 'package:hojaty/features/onboarding/di/onboarding_injector.dart';
 import 'package:hojaty/features/qibla/di/qibla_injector.dart';
 import 'package:hojaty/features/quran/di/quran_injector.dart';
 import 'package:hojaty/features/radio/di/radio_injector.dart';
+import 'package:hojaty/features/zakat/di/zakat_injector.dart';
 import 'package:hojaty/core/network/api_consumer.dart';
 import 'package:hojaty/core/network/dio_client.dart';
 
@@ -33,4 +34,5 @@ Future<void> setupInjector() async {
   await initQiblaInjector();
   await initDailyStoryInjector();
   await initHifzInjector();
+  await initZakatInjector();
 }

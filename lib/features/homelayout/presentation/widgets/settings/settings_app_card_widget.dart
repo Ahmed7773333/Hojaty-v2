@@ -7,6 +7,7 @@ import 'package:hojaty/core/utils/assets.dart';
 import 'package:hojaty/core/utils/extensions/context_extensions.dart';
 import 'package:hojaty/core/utils/screen_util_like.dart';
 import 'package:hojaty/core/widgets/liquid_glass_container.dart';
+import 'package:hojaty/features/homelayout/data/models/hijri_calendar_helper.dart';
 import 'package:hojaty/features/homelayout/presentation/bloc/homelayout_bloc.dart';
 import 'package:hojaty/features/homelayout/presentation/bloc/homelayout_state.dart';
 import 'package:hojaty/features/homelayout/presentation/widgets/settings/settings_app_version_badge_widget.dart';
@@ -18,9 +19,13 @@ class SettingsAppCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<HomelayoutBloc, HomelayoutState>(
       builder: (context, state) {
+        final lang = Localizations.localeOf(context).languageCode;
         final dynamicHijriDate =
             state.ramadanCheckData?.hijriDate.formatted ??
-            context.strings.homeHijriDate;
+            HijriCalendarHelper.fromGregorian(
+              DateTime.now(),
+              language: lang,
+            ).formatted;
         final locationName = state.prayerCityName.isNotEmpty
             ? state.prayerCityName
             : '';

@@ -6,6 +6,7 @@ import 'package:hojaty/core/utils/assets.dart';
 import 'package:hojaty/core/utils/extensions/context_extensions.dart';
 import 'package:hojaty/core/utils/screen_util_like.dart';
 import 'package:hojaty/core/widgets/liquid_glass_container.dart';
+import 'package:hojaty/features/homelayout/data/models/hijri_calendar_helper.dart';
 import 'package:hojaty/features/homelayout/data/models/live_time_helper.dart';
 import 'package:hojaty/features/homelayout/presentation/bloc/homelayout_bloc.dart';
 import 'package:hojaty/features/homelayout/presentation/bloc/homelayout_state.dart';
@@ -21,21 +22,26 @@ class RamadanHeroCardWidget extends StatelessWidget {
           prev.ramadanCheckData != curr.ramadanCheckData ||
           prev.currentLanguage != curr.currentLanguage,
       builder: (context, state) {
-        final data = state.ramadanCheckData;
-        final nextRamadan = data?.nextRamadan;
-        final targetEnd = nextRamadan?.targetDateTime ?? DateTime(2027, 2, 8);
-        final isRamadan = data?.isRamadan ?? false;
-        final hijriDate = data?.hijriDate;
-
         final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+        final lang = isArabic ? 'ar' : 'en';
+        final data =
+            state.ramadanCheckData ??
+            HijriCalendarHelper.calculateRamadanCheck(language: lang);
+        final nextRamadan = data.nextRamadan;
+        final targetEnd = nextRamadan.targetDateTime;
+        final isRamadan = data.isRamadan;
+        final hijriDate = data.hijriDate;
+        final nextRamadanYear = hijriDate.monthNumber < 9
+            ? hijriDate.yearNumber
+            : hijriDate.yearNumber + 1;
 
         final ramadanDateStr = isRamadan
             ? (isArabic
-                  ? '${hijriDate?.dayNumber ?? 1} رمضان ${hijriDate?.year ?? 1448} هـ'
-                  : '${hijriDate?.dayNumber ?? 1} Ramadan ${hijriDate?.year ?? 1448} AH')
+                  ? '${hijriDate.dayNumber} رمضان ${hijriDate.yearNumber} هـ'
+                  : '${hijriDate.dayNumber} Ramadan ${hijriDate.yearNumber} AH')
             : (isArabic
-                  ? '1 رمضان ${hijriDate?.year ?? 1448} هـ (${nextRamadan?.date ?? '08-02-2027'})'
-                  : '1 Ramadan ${hijriDate?.year ?? 1448} AH (${nextRamadan?.date ?? '08-02-2027'})');
+                  ? '1 رمضان $nextRamadanYear هـ (${nextRamadan.date})'
+                  : '1 Ramadan $nextRamadanYear AH (${nextRamadan.date})');
 
         final remainingDays = targetEnd.difference(DateTime.now()).inDays;
 
@@ -76,8 +82,8 @@ class RamadanHeroCardWidget extends StatelessWidget {
               Text(
                 isRamadan
                     ? (isArabic
-                          ? 'اليوم ${hijriDate?.dayNumber ?? 1} من رمضان'
-                          : 'Day ${hijriDate?.dayNumber ?? 1} of Ramadan')
+                          ? 'اليوم ${hijriDate.dayNumber} من رمضان'
+                          : 'Day ${hijriDate.dayNumber} of Ramadan')
                     : context.strings.ramadanDay1Title,
                 style: context.textTheme.headlineMedium?.copyWith(
                   color: AppColors.white,
@@ -127,12 +133,7 @@ class RamadanHeroCardWidget extends StatelessWidget {
                         8.hor,
                         if (!isRamadan)
                           Text(
-                            nextRamadan?.formattedTimeLeft(
-                                  language: isArabic ? 'ar' : 'en',
-                                ) ??
-                                (isArabic
-                                    ? '5 أشهر و 12 يوم'
-                                    : '5 months 12 days'),
+                            nextRamadan.formattedTimeLeft(language: lang),
                             style: context.textTheme.bodySmall?.copyWith(
                               color: AppColors.accentGoldLight,
                               fontWeight: FontWeight.w600,

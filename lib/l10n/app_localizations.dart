@@ -4963,6 +4963,1548 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'ثلاثة أرباع'**
   String get mushafThreeQuartersLabel;
+
+  /// No description provided for @zakatQuickAccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat Calculator'**
+  String get zakatQuickAccessTitle;
+
+  /// No description provided for @zakatQuickAccessSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash, Gold, Business, Stocks, Crops & more'**
+  String get zakatQuickAccessSubtitle;
+
+  /// No description provided for @zakatQuickAccessAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate'**
+  String get zakatQuickAccessAction;
+
+  /// No description provided for @zakatScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat Calculator'**
+  String get zakatScreenTitle;
+
+  /// No description provided for @zakatSettingsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiqh & Nisab Settings'**
+  String get zakatSettingsTooltip;
+
+  /// No description provided for @zakatHistoryTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Records'**
+  String get zakatHistoryTooltip;
+
+  /// No description provided for @zakatNisabBannerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Nisab: {amount} {currency} ({standard})'**
+  String zakatNisabBannerLabel(String amount, String currency, String standard);
+
+  /// No description provided for @zakatNisabGoldShort.
+  ///
+  /// In en, this message translates to:
+  /// **'85g Gold'**
+  String get zakatNisabGoldShort;
+
+  /// No description provided for @zakatNisabSilverShort.
+  ///
+  /// In en, this message translates to:
+  /// **'595g Silver'**
+  String get zakatNisabSilverShort;
+
+  /// No description provided for @zakatEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get zakatEdit;
+
+  /// No description provided for @zakatHijriShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri 2.5%'**
+  String get zakatHijriShort;
+
+  /// No description provided for @zakatGregorianShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Gregorian 2.5775%'**
+  String get zakatGregorianShort;
+
+  /// No description provided for @zakatCategoryCombined.
+  ///
+  /// In en, this message translates to:
+  /// **'Combined'**
+  String get zakatCategoryCombined;
+
+  /// No description provided for @zakatCategoryCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get zakatCategoryCash;
+
+  /// No description provided for @zakatCategoryGoldSilver.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold & Silver'**
+  String get zakatCategoryGoldSilver;
+
+  /// No description provided for @zakatCategoryBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get zakatCategoryBusiness;
+
+  /// No description provided for @zakatCategoryStocks.
+  ///
+  /// In en, this message translates to:
+  /// **'Stocks'**
+  String get zakatCategoryStocks;
+
+  /// No description provided for @zakatCategoryRealEstate.
+  ///
+  /// In en, this message translates to:
+  /// **'Real Estate'**
+  String get zakatCategoryRealEstate;
+
+  /// No description provided for @zakatCategoryCrops.
+  ///
+  /// In en, this message translates to:
+  /// **'Crops'**
+  String get zakatCategoryCrops;
+
+  /// No description provided for @zakatCategoryLivestock.
+  ///
+  /// In en, this message translates to:
+  /// **'Livestock'**
+  String get zakatCategoryLivestock;
+
+  /// No description provided for @zakatCategoryRikaz.
+  ///
+  /// In en, this message translates to:
+  /// **'Rikaz'**
+  String get zakatCategoryRikaz;
+
+  /// No description provided for @zakatCategoryFitr.
+  ///
+  /// In en, this message translates to:
+  /// **'Fitr'**
+  String get zakatCategoryFitr;
+
+  /// No description provided for @zakatBelowNisabTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Below Nisab — No Zakat Due'**
+  String get zakatBelowNisabTitle;
+
+  /// No description provided for @zakatBelowNisabSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of Nisab threshold'**
+  String zakatBelowNisabSubtitle(String percent);
+
+  /// No description provided for @zakatNisabReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Nisab Reached'**
+  String get zakatNisabReached;
+
+  /// No description provided for @zakatNoNisabRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'No Nisab Required'**
+  String get zakatNoNisabRequired;
+
+  /// No description provided for @zakatDueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat Due'**
+  String get zakatDueLabel;
+
+  /// No description provided for @zakatViewBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'View Breakdown'**
+  String get zakatViewBreakdown;
+
+  /// No description provided for @zakatOfNisab.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {nisab}'**
+  String zakatOfNisab(String current, String nisab);
+
+  /// No description provided for @zakatResetSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get zakatResetSection;
+
+  /// No description provided for @zakatSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiqh & Nisab Settings'**
+  String get zakatSettingsTitle;
+
+  /// No description provided for @zakatSettingsCurrencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency Code'**
+  String get zakatSettingsCurrencyLabel;
+
+  /// No description provided for @zakatSettingsCurrencyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. EGP, SAR, USD'**
+  String get zakatSettingsCurrencyHint;
+
+  /// No description provided for @zakatSettingsGoldPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'24K Gold Price / gram'**
+  String get zakatSettingsGoldPriceLabel;
+
+  /// No description provided for @zakatSettingsSilverPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'999 Silver Price / gram'**
+  String get zakatSettingsSilverPriceLabel;
+
+  /// No description provided for @zakatSettingsNisabStandardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nisab Standard'**
+  String get zakatSettingsNisabStandardTitle;
+
+  /// No description provided for @zakatSettingsNisabGoldOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold (85g)'**
+  String get zakatSettingsNisabGoldOption;
+
+  /// No description provided for @zakatSettingsNisabSilverOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Silver (595g)'**
+  String get zakatSettingsNisabSilverOption;
+
+  /// No description provided for @zakatSettingsCalendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar Year'**
+  String get zakatSettingsCalendarTitle;
+
+  /// No description provided for @zakatSettingsCalendarHijriOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijri (2.5%)'**
+  String get zakatSettingsCalendarHijriOption;
+
+  /// No description provided for @zakatSettingsCalendarGregorianOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Gregorian (2.5775%)'**
+  String get zakatSettingsCalendarGregorianOption;
+
+  /// No description provided for @zakatSettingsJewelryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Women\'s Personal Jewelry'**
+  String get zakatSettingsJewelryTitle;
+
+  /// No description provided for @zakatSettingsJewelryExempt.
+  ///
+  /// In en, this message translates to:
+  /// **'Exempt (Majority: Shafi\'i, Maliki, Hanbali)'**
+  String get zakatSettingsJewelryExempt;
+
+  /// No description provided for @zakatSettingsJewelryIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Included (Hanafi opinion)'**
+  String get zakatSettingsJewelryIncluded;
+
+  /// No description provided for @zakatSettingsCdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank Certificates (CDs)'**
+  String get zakatSettingsCdTitle;
+
+  /// No description provided for @zakatSettingsCdPrincipalPlusProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'2.5% on Principal + Remaining Profit'**
+  String get zakatSettingsCdPrincipalPlusProfit;
+
+  /// No description provided for @zakatSettingsCdPrincipalPlusProfitSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Majority & AAOIFI Standard 35'**
+  String get zakatSettingsCdPrincipalPlusProfitSub;
+
+  /// No description provided for @zakatSettingsCdProfitOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'10% on Profit Only'**
+  String get zakatSettingsCdProfitOnly;
+
+  /// No description provided for @zakatSettingsCdProfitOnlySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptian Dar al-Ifta (for living income)'**
+  String get zakatSettingsCdProfitOnlySub;
+
+  /// No description provided for @zakatSettingsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Settings'**
+  String get zakatSettingsSave;
+
+  /// No description provided for @zakatSettingsResetDefaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Defaults'**
+  String get zakatSettingsResetDefaults;
+
+  /// No description provided for @zakatFieldInfoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiqh Ruling'**
+  String get zakatFieldInfoTitle;
+
+  /// No description provided for @zakatClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get zakatClose;
+
+  /// No description provided for @zakatDebtsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts (Receivables & Payables)'**
+  String get zakatDebtsSectionTitle;
+
+  /// No description provided for @zakatDebtsSectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add money owed to you and current-year debts'**
+  String get zakatDebtsSectionSubtitle;
+
+  /// No description provided for @zakatReceivablesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Receivables (Owed to you)'**
+  String get zakatReceivablesLabel;
+
+  /// No description provided for @zakatReceivablesTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Money others owe you. Only strong, collectible debts on solvent debtors are added to your Zakatable pool each year. Doubtful debts are Zakated for one year once actually collected.'**
+  String get zakatReceivablesTip;
+
+  /// No description provided for @zakatReceivablesCollectibleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely to be repaid (included)'**
+  String get zakatReceivablesCollectibleTitle;
+
+  /// No description provided for @zakatReceivablesDoubtfulSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Doubtful debt — excluded until collected'**
+  String get zakatReceivablesDoubtfulSub;
+
+  /// No description provided for @zakatPayablesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payables (Due within 12 months)'**
+  String get zakatPayablesLabel;
+
+  /// No description provided for @zakatPayablesHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Include only immediate debts and installments due during the current Zakat year, not the full multi-year loan balance.'**
+  String get zakatPayablesHelper;
+
+  /// No description provided for @zakatPayablesTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediate obligations and only the next 12 months of long-term installments (mortgages, car loans) are deducted from your Zakatable pool per contemporary Fiqh councils.'**
+  String get zakatPayablesTip;
+
+  /// No description provided for @zakatCombinedCashSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash, Bank & Savings'**
+  String get zakatCombinedCashSection;
+
+  /// No description provided for @zakatCombinedGoldSilverSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold & Silver'**
+  String get zakatCombinedGoldSilverSection;
+
+  /// No description provided for @zakatCombinedBusinessSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Trade & Business Goods'**
+  String get zakatCombinedBusinessSection;
+
+  /// No description provided for @zakatCashOnHandLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash on Hand'**
+  String get zakatCashOnHandLabel;
+
+  /// No description provided for @zakatCashOnHandTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical paper currency kept at home, wallet, or safe.'**
+  String get zakatCashOnHandTip;
+
+  /// No description provided for @zakatBankBalancesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank Accounts (Checking / Savings)'**
+  String get zakatBankBalancesLabel;
+
+  /// No description provided for @zakatBankBalancesTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Total available balance across all current and savings accounts.'**
+  String get zakatBankBalancesTip;
+
+  /// No description provided for @zakatEWalletsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'E-Wallets & Digital Cash'**
+  String get zakatEWalletsLabel;
+
+  /// No description provided for @zakatEWalletsTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances stored in mobile wallets, prepaid cards, or payment apps.'**
+  String get zakatEWalletsTip;
+
+  /// No description provided for @zakatCdPrincipalAndProfitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificates / CDs (Principal + Profit)'**
+  String get zakatCdPrincipalAndProfitLabel;
+
+  /// No description provided for @zakatCdProfitOnlyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual CD Profit Received'**
+  String get zakatCdProfitOnlyLabel;
+
+  /// No description provided for @zakatCdBadgePrincipal.
+  ///
+  /// In en, this message translates to:
+  /// **'Active: 2.5% Principal + Profit'**
+  String get zakatCdBadgePrincipal;
+
+  /// No description provided for @zakatCdBadgeProfitOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Active: 10% Profit Only'**
+  String get zakatCdBadgeProfitOnly;
+
+  /// No description provided for @zakatCdTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the ruling badge to switch between the majority/AAOIFI ruling (2.5% on principal + remaining profit after Hawl) and the 10% on profit-only ruling.'**
+  String get zakatCdTip;
+
+  /// No description provided for @zakatPureGoldChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Pure 24K Gold: {grams}g / 85g Nisab'**
+  String zakatPureGoldChip(String grams);
+
+  /// No description provided for @zakatPureSilverChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Pure 999 Silver: {grams}g / 595g Nisab'**
+  String zakatPureSilverChip(String grams);
+
+  /// No description provided for @zakatAddMetalButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Gold / Silver'**
+  String get zakatAddMetalButton;
+
+  /// No description provided for @zakatNoMetalsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No gold or silver items added yet'**
+  String get zakatNoMetalsYet;
+
+  /// No description provided for @zakatNoMetalsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add bullion, coins, or jewelry and karat conversion is handled automatically.'**
+  String get zakatNoMetalsSubtitle;
+
+  /// No description provided for @zakatMetalItemSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{weight}g ({karat}) → {pure}g pure'**
+  String zakatMetalItemSummary(String weight, String karat, String pure);
+
+  /// No description provided for @zakatMetalGoldLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get zakatMetalGoldLabel;
+
+  /// No description provided for @zakatMetalSilverLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Silver'**
+  String get zakatMetalSilverLabel;
+
+  /// No description provided for @zakatMetalPurposeSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings / Bullion'**
+  String get zakatMetalPurposeSavings;
+
+  /// No description provided for @zakatMetalPurposeJewelry.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Jewelry'**
+  String get zakatMetalPurposeJewelry;
+
+  /// No description provided for @zakatMetalExemptTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Exempt per settings'**
+  String get zakatMetalExemptTag;
+
+  /// No description provided for @zakatAddMetalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Gold or Silver Item'**
+  String get zakatAddMetalTitle;
+
+  /// No description provided for @zakatMetalTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Metal'**
+  String get zakatMetalTypeLabel;
+
+  /// No description provided for @zakatKaratLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Karat / Purity'**
+  String get zakatKaratLabel;
+
+  /// No description provided for @zakatWeightGramsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (grams)'**
+  String get zakatWeightGramsLabel;
+
+  /// No description provided for @zakatWeightGramsTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the net weight of gold or silver excluding stones/gems when calculating Zakat value.'**
+  String get zakatWeightGramsTip;
+
+  /// No description provided for @zakatPurposeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Purpose'**
+  String get zakatPurposeLabel;
+
+  /// No description provided for @zakatSaveItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Item'**
+  String get zakatSaveItem;
+
+  /// No description provided for @zakatInvalidWeightError.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid weight greater than zero.'**
+  String get zakatInvalidWeightError;
+
+  /// No description provided for @zakatDeleteItemTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove item'**
+  String get zakatDeleteItemTooltip;
+
+  /// No description provided for @zakatBusinessFixedAssetsBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed assets (buildings, machinery, work vehicles, furniture) are exempt from Zakat — do not include them.'**
+  String get zakatBusinessFixedAssetsBanner;
+
+  /// No description provided for @zakatBusinessAssetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakatable Business Assets'**
+  String get zakatBusinessAssetsTitle;
+
+  /// No description provided for @zakatBusinessLiabilitiesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deductible Business Liabilities'**
+  String get zakatBusinessLiabilitiesTitle;
+
+  /// No description provided for @zakatBusinessCashLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Business Cash & Bank'**
+  String get zakatBusinessCashLabel;
+
+  /// No description provided for @zakatBusinessCashTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash register and corporate bank balances available on your Zakat date.'**
+  String get zakatBusinessCashTip;
+
+  /// No description provided for @zakatBusinessInventoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Inventory (at market selling price)'**
+  String get zakatBusinessInventoryLabel;
+
+  /// No description provided for @zakatBusinessInventoryTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Value finished goods held for sale at current wholesale/market selling price on the Zakat date — not original purchase cost.'**
+  String get zakatBusinessInventoryTip;
+
+  /// No description provided for @zakatBusinessReceivablesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Collectible Customer Receivables'**
+  String get zakatBusinessReceivablesLabel;
+
+  /// No description provided for @zakatBusinessReceivablesTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed amounts owed by creditworthy customers.'**
+  String get zakatBusinessReceivablesTip;
+
+  /// No description provided for @zakatBusinessPayablesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Due Debts, Suppliers & Salaries'**
+  String get zakatBusinessPayablesLabel;
+
+  /// No description provided for @zakatBusinessPayablesTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediate supplier invoices, accrued wages, taxes due, and loan installments falling due within the current 12 months.'**
+  String get zakatBusinessPayablesTip;
+
+  /// No description provided for @zakatStocksTraderMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Trader'**
+  String get zakatStocksTraderMode;
+
+  /// No description provided for @zakatStocksInvestorMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Investor'**
+  String get zakatStocksInvestorMode;
+
+  /// No description provided for @zakatStocksMarketValueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Market Value (Hawl Date)'**
+  String get zakatStocksMarketValueLabel;
+
+  /// No description provided for @zakatStocksMarketValueTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares bought for short-term trading are treated as trade goods: Zakat is due on their full market value on the Hawl date.'**
+  String get zakatStocksMarketValueTip;
+
+  /// No description provided for @zakatStocksInvestorMethodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Investor Calculation Method'**
+  String get zakatStocksInvestorMethodTitle;
+
+  /// No description provided for @zakatStocksAaoifiOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact (AAOIFI Standard)'**
+  String get zakatStocksAaoifiOption;
+
+  /// No description provided for @zakatStocksAaoifiSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares × Zakatable assets per share (2.5%)'**
+  String get zakatStocksAaoifiSub;
+
+  /// No description provided for @zakatStocksPrecautionOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Market Value (Precaution)'**
+  String get zakatStocksPrecautionOption;
+
+  /// No description provided for @zakatStocksPrecautionSub.
+  ///
+  /// In en, this message translates to:
+  /// **'2.5% of total market value when financials are unavailable'**
+  String get zakatStocksPrecautionSub;
+
+  /// No description provided for @zakatStocksDividendsOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Dividends Only (10%)'**
+  String get zakatStocksDividendsOption;
+
+  /// No description provided for @zakatStocksDividendsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'10% of annual dividends for pure industrial/service firms'**
+  String get zakatStocksDividendsSub;
+
+  /// No description provided for @zakatStocksSharesCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of Shares'**
+  String get zakatStocksSharesCountLabel;
+
+  /// No description provided for @zakatStocksSharesCountTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Total shares held for long-term investment.'**
+  String get zakatStocksSharesCountTip;
+
+  /// No description provided for @zakatStocksAssetsPerShareLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakatable Assets per Share'**
+  String get zakatStocksAssetsPerShareLabel;
+
+  /// No description provided for @zakatStocksAssetsPerShareTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Company\'s (Cash + Inventory + Receivables - Liabilities) divided by total issued shares, usually published in annual reports.'**
+  String get zakatStocksAssetsPerShareTip;
+
+  /// No description provided for @zakatStocksDividendsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual Dividends Received'**
+  String get zakatStocksDividendsLabel;
+
+  /// No description provided for @zakatStocksDividendsTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Total cash dividends received during the year.'**
+  String get zakatStocksDividendsTip;
+
+  /// No description provided for @zakatRealEstatePersonalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Residence / Use'**
+  String get zakatRealEstatePersonalTitle;
+
+  /// No description provided for @zakatRealEstatePersonalSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned for living or private use'**
+  String get zakatRealEstatePersonalSub;
+
+  /// No description provided for @zakatRealEstatePersonalEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No Zakat is due on properties owned for personal residence or private use.'**
+  String get zakatRealEstatePersonalEmpty;
+
+  /// No description provided for @zakatRealEstateTradeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'For Trade (Selling / Flipping)'**
+  String get zakatRealEstateTradeTitle;
+
+  /// No description provided for @zakatRealEstateTradeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Bought with intent to resell for profit'**
+  String get zakatRealEstateTradeSub;
+
+  /// No description provided for @zakatRealEstateTradeValueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Market Value'**
+  String get zakatRealEstateTradeValueLabel;
+
+  /// No description provided for @zakatRealEstateTradeValueTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Properties held for sale are treated as trade goods and Zakated at their current market selling price on the Hawl date.'**
+  String get zakatRealEstateTradeValueTip;
+
+  /// No description provided for @zakatRealEstateRentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'For Rent (Investment)'**
+  String get zakatRealEstateRentTitle;
+
+  /// No description provided for @zakatRealEstateRentSub.
+  ///
+  /// In en, this message translates to:
+  /// **'No Zakat on property value; Zakat is on rent'**
+  String get zakatRealEstateRentSub;
+
+  /// No description provided for @zakatRealEstateRentRulingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental Income Ruling'**
+  String get zakatRealEstateRentRulingTitle;
+
+  /// No description provided for @zakatRealEstateRentMajority.
+  ///
+  /// In en, this message translates to:
+  /// **'Majority: 2.5% on saved net rent after Hawl'**
+  String get zakatRealEstateRentMajority;
+
+  /// No description provided for @zakatRealEstateRentImmediateNet.
+  ///
+  /// In en, this message translates to:
+  /// **'10% on net rent immediately upon receipt'**
+  String get zakatRealEstateRentImmediateNet;
+
+  /// No description provided for @zakatRealEstateRentImmediateGross.
+  ///
+  /// In en, this message translates to:
+  /// **'5% on gross rent immediately upon receipt'**
+  String get zakatRealEstateRentImmediateGross;
+
+  /// No description provided for @zakatRealEstateNetRentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Rental Income'**
+  String get zakatRealEstateNetRentLabel;
+
+  /// No description provided for @zakatRealEstateGrossRentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross Rental Income'**
+  String get zakatRealEstateGrossRentLabel;
+
+  /// No description provided for @zakatRealEstateRentTip.
+  ///
+  /// In en, this message translates to:
+  /// **'No Zakat is due on the value of a rented building itself. Zakat applies only to the rental income according to the selected opinion.'**
+  String get zakatRealEstateRentTip;
+
+  /// No description provided for @zakatCropsNoHawlBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'No Hawl required — Zakat is due on harvest day.'**
+  String get zakatCropsNoHawlBadge;
+
+  /// No description provided for @zakatCropsWeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest Weight (kg)'**
+  String get zakatCropsWeightLabel;
+
+  /// No description provided for @zakatCropsWeightTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to storable dry crops and fruits (wheat, rice, dates, raisins, corn). Nisab is 5 Awsuq ≈ 653 kg.'**
+  String get zakatCropsWeightTip;
+
+  /// No description provided for @zakatCropsNisabProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{weight} kg / 653 kg Nisab'**
+  String zakatCropsNisabProgress(String weight);
+
+  /// No description provided for @zakatCropsIrrigationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Irrigation Method'**
+  String get zakatCropsIrrigationTitle;
+
+  /// No description provided for @zakatCropsNaturalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Natural / Rain (10%)'**
+  String get zakatCropsNaturalTitle;
+
+  /// No description provided for @zakatCropsNaturalSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain, rivers, or free-flowing water without cost'**
+  String get zakatCropsNaturalSub;
+
+  /// No description provided for @zakatCropsArtificialTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Artificial / Paid (5%)'**
+  String get zakatCropsArtificialTitle;
+
+  /// No description provided for @zakatCropsArtificialSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Pumps, machinery, or purchased irrigation water'**
+  String get zakatCropsArtificialSub;
+
+  /// No description provided for @zakatCropsMixedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed Irrigation (7.5%)'**
+  String get zakatCropsMixedTitle;
+
+  /// No description provided for @zakatCropsMixedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Half natural and half paid irrigation'**
+  String get zakatCropsMixedSub;
+
+  /// No description provided for @zakatCropsPricePerKgLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: Price per kg'**
+  String get zakatCropsPricePerKgLabel;
+
+  /// No description provided for @zakatCropsPricePerKgTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the local market price per kg to also see the cash equivalent of your crop Zakat.'**
+  String get zakatCropsPricePerKgTip;
+
+  /// No description provided for @zakatCropsCashEquivalent.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash equivalent: {amount} {currency}'**
+  String zakatCropsCashEquivalent(String amount, String currency);
+
+  /// No description provided for @zakatLivestockFreeGrazingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free-grazing (Sa\'imah) most of the year?'**
+  String get zakatLivestockFreeGrazingTitle;
+
+  /// No description provided for @zakatLivestockFreeGrazingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'And not used for plowing, transport, or farm labor.'**
+  String get zakatLivestockFreeGrazingSub;
+
+  /// No description provided for @zakatLivestockNotGrazingNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Fed or commercial livestock held for trade/fattening are calculated as Business Trade Goods (2.5% of market value).'**
+  String get zakatLivestockNotGrazingNotice;
+
+  /// No description provided for @zakatLivestockSwitchToBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Business'**
+  String get zakatLivestockSwitchToBusiness;
+
+  /// No description provided for @zakatLivestockSheep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheep & Goats'**
+  String get zakatLivestockSheep;
+
+  /// No description provided for @zakatLivestockCows.
+  ///
+  /// In en, this message translates to:
+  /// **'Cows & Buffalo'**
+  String get zakatLivestockCows;
+
+  /// No description provided for @zakatLivestockCamels.
+  ///
+  /// In en, this message translates to:
+  /// **'Camels'**
+  String get zakatLivestockCamels;
+
+  /// No description provided for @zakatLivestockHeadcountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Headcount'**
+  String get zakatLivestockHeadcountLabel;
+
+  /// No description provided for @zakatLivestockReferenceTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference Fiqh Table'**
+  String get zakatLivestockReferenceTable;
+
+  /// No description provided for @zakatUnitKg.
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get zakatUnitKg;
+
+  /// No description provided for @zakatLivestockUnitSheep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sheep'**
+  String get zakatLivestockUnitSheep;
+
+  /// No description provided for @zakatLivestockUnitTabi.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabi\' (1-yr calf)'**
+  String get zakatLivestockUnitTabi;
+
+  /// No description provided for @zakatLivestockUnitMusinnah.
+  ///
+  /// In en, this message translates to:
+  /// **'Musinnah (2-yr cow)'**
+  String get zakatLivestockUnitMusinnah;
+
+  /// No description provided for @zakatLivestockUnitBintMakhad.
+  ///
+  /// In en, this message translates to:
+  /// **'Bint Makhad (1-yr)'**
+  String get zakatLivestockUnitBintMakhad;
+
+  /// No description provided for @zakatLivestockUnitBintLabun.
+  ///
+  /// In en, this message translates to:
+  /// **'Bint Labun (2-yr)'**
+  String get zakatLivestockUnitBintLabun;
+
+  /// No description provided for @zakatLivestockUnitHiqqah.
+  ///
+  /// In en, this message translates to:
+  /// **'Hiqqah (3-yr)'**
+  String get zakatLivestockUnitHiqqah;
+
+  /// No description provided for @zakatLivestockUnitJadhaah.
+  ///
+  /// In en, this message translates to:
+  /// **'Jadha\'ah (4-yr)'**
+  String get zakatLivestockUnitJadhaah;
+
+  /// No description provided for @zakatNoLivestockDue.
+  ///
+  /// In en, this message translates to:
+  /// **'No Zakat due (below Nisab)'**
+  String get zakatNoLivestockDue;
+
+  /// No description provided for @zakatRikazInfoPill.
+  ///
+  /// In en, this message translates to:
+  /// **'No Nisab and no Hawl required. 20% (One-Fifth) is due immediately.'**
+  String get zakatRikazInfoPill;
+
+  /// No description provided for @zakatRikazValueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated Value of Treasure'**
+  String get zakatRikazValueLabel;
+
+  /// No description provided for @zakatRikazValueTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Rikaz refers to pre-Islamic buried treasure found in the ground. One-fifth (20%) is due immediately without waiting a year.'**
+  String get zakatRikazValueTip;
+
+  /// No description provided for @zakatFitrFamilyMembersLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Members'**
+  String get zakatFitrFamilyMembersLabel;
+
+  /// No description provided for @zakatFitrFamilyMembersTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Include yourself and every dependent whose maintenance is your responsibility.'**
+  String get zakatFitrFamilyMembersTip;
+
+  /// No description provided for @zakatFitrUnitCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get zakatFitrUnitCash;
+
+  /// No description provided for @zakatFitrUnitFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food (kg)'**
+  String get zakatFitrUnitFood;
+
+  /// No description provided for @zakatFitrValuePerPersonCashLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash Value per Person'**
+  String get zakatFitrValuePerPersonCashLabel;
+
+  /// No description provided for @zakatFitrValuePerPersonFoodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Food Weight per Person (kg)'**
+  String get zakatFitrValuePerPersonFoodLabel;
+
+  /// No description provided for @zakatFitrValueTip.
+  ///
+  /// In en, this message translates to:
+  /// **'A Sa\' (~2.5 to 3 kg) of staple food per person. Paying its cash equivalent is permitted by the Hanafi school and Dar al-Ifta.'**
+  String get zakatFitrValueTip;
+
+  /// No description provided for @zakatBreakdownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat Breakdown'**
+  String get zakatBreakdownTitle;
+
+  /// No description provided for @zakatBreakdownSettingsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Fiqh Settings'**
+  String get zakatBreakdownSettingsHeader;
+
+  /// No description provided for @zakatBreakdownSaveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to History'**
+  String get zakatBreakdownSaveButton;
+
+  /// No description provided for @zakatBreakdownShareButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Summary'**
+  String get zakatBreakdownShareButton;
+
+  /// No description provided for @zakatBreakdownSavedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to Zakat history'**
+  String get zakatBreakdownSavedSuccess;
+
+  /// No description provided for @zakatLineCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash, Bank & E-Wallets'**
+  String get zakatLineCash;
+
+  /// No description provided for @zakatLineCdsPrincipal.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank Certificates (Principal + Profit)'**
+  String get zakatLineCdsPrincipal;
+
+  /// No description provided for @zakatLineCdsProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank Certificates Profit (10%)'**
+  String get zakatLineCdsProfit;
+
+  /// No description provided for @zakatLineGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakatable Gold (pure 24K)'**
+  String get zakatLineGold;
+
+  /// No description provided for @zakatLineSilver.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakatable Silver (pure 999)'**
+  String get zakatLineSilver;
+
+  /// No description provided for @zakatLineBusinessAssets.
+  ///
+  /// In en, this message translates to:
+  /// **'Business Zakatable Assets'**
+  String get zakatLineBusinessAssets;
+
+  /// No description provided for @zakatLineReceivables.
+  ///
+  /// In en, this message translates to:
+  /// **'Collectible Receivables'**
+  String get zakatLineReceivables;
+
+  /// No description provided for @zakatLinePayables.
+  ///
+  /// In en, this message translates to:
+  /// **'Deductible Debts & Liabilities'**
+  String get zakatLinePayables;
+
+  /// No description provided for @zakatLineZakatablePool.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Zakatable Pool'**
+  String get zakatLineZakatablePool;
+
+  /// No description provided for @zakatLineRateApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Applied'**
+  String get zakatLineRateApplied;
+
+  /// No description provided for @zakatLineStocksMarket.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares Market Value'**
+  String get zakatLineStocksMarket;
+
+  /// No description provided for @zakatLineStocksAaoifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares × Zakatable Assets/Share'**
+  String get zakatLineStocksAaoifi;
+
+  /// No description provided for @zakatLineStocksDividends.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual Dividends (10%)'**
+  String get zakatLineStocksDividends;
+
+  /// No description provided for @zakatLineRealEstateTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Property Market Value (Trade)'**
+  String get zakatLineRealEstateTrade;
+
+  /// No description provided for @zakatLineRealEstateRent.
+  ///
+  /// In en, this message translates to:
+  /// **'Rental Income'**
+  String get zakatLineRealEstateRent;
+
+  /// No description provided for @zakatLineHarvestWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest Weight (kg)'**
+  String get zakatLineHarvestWeight;
+
+  /// No description provided for @zakatLineRikazValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Treasure Value'**
+  String get zakatLineRikazValue;
+
+  /// No description provided for @zakatLineFitrMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Members × Rate'**
+  String get zakatLineFitrMembers;
+
+  /// No description provided for @zakatHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Zakat Records'**
+  String get zakatHistoryTitle;
+
+  /// No description provided for @zakatHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved calculations yet'**
+  String get zakatHistoryEmpty;
+
+  /// No description provided for @zakatHistoryEmptySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \'View Breakdown\' and \'Save to History\' to keep a record.'**
+  String get zakatHistoryEmptySub;
+
+  /// No description provided for @zakatHistoryDeleteTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete record'**
+  String get zakatHistoryDeleteTooltip;
+
+  /// No description provided for @zakatHistoryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Record deleted'**
+  String get zakatHistoryDeleted;
+
+  /// No description provided for @zakatShareHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Hojaty — Zakat Calculation Summary'**
+  String get zakatShareHeader;
+
+  /// No description provided for @zakatShareCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category: {category}'**
+  String zakatShareCategory(String category);
+
+  /// No description provided for @zakatShareBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakatable Pool: {base}'**
+  String zakatShareBase(String base);
+
+  /// No description provided for @zakatShareTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat Due: {total}'**
+  String zakatShareTotal(String total);
+
+  /// No description provided for @zakatSheepTableRow1.
+  ///
+  /// In en, this message translates to:
+  /// **'< 40: No Zakat'**
+  String get zakatSheepTableRow1;
+
+  /// No description provided for @zakatSheepTableRow2.
+  ///
+  /// In en, this message translates to:
+  /// **'40 – 120: 1 Sheep'**
+  String get zakatSheepTableRow2;
+
+  /// No description provided for @zakatSheepTableRow3.
+  ///
+  /// In en, this message translates to:
+  /// **'121 – 200: 2 Sheep'**
+  String get zakatSheepTableRow3;
+
+  /// No description provided for @zakatSheepTableRow4.
+  ///
+  /// In en, this message translates to:
+  /// **'201 – 399: 3 Sheep'**
+  String get zakatSheepTableRow4;
+
+  /// No description provided for @zakatSheepTableRow5.
+  ///
+  /// In en, this message translates to:
+  /// **'400+: 1 Sheep per 100'**
+  String get zakatSheepTableRow5;
+
+  /// No description provided for @zakatCowsTableRow1.
+  ///
+  /// In en, this message translates to:
+  /// **'< 30: No Zakat'**
+  String get zakatCowsTableRow1;
+
+  /// No description provided for @zakatCowsTableRow2.
+  ///
+  /// In en, this message translates to:
+  /// **'30 – 39: 1 Tabi\''**
+  String get zakatCowsTableRow2;
+
+  /// No description provided for @zakatCowsTableRow3.
+  ///
+  /// In en, this message translates to:
+  /// **'40 – 59: 1 Musinnah'**
+  String get zakatCowsTableRow3;
+
+  /// No description provided for @zakatCowsTableRow4.
+  ///
+  /// In en, this message translates to:
+  /// **'60 – 69: 2 Tabi\''**
+  String get zakatCowsTableRow4;
+
+  /// No description provided for @zakatCowsTableRow5.
+  ///
+  /// In en, this message translates to:
+  /// **'70+: 1 Tabi\' per 30 & 1 Musinnah per 40'**
+  String get zakatCowsTableRow5;
+
+  /// No description provided for @zakatCamelsTableRow1.
+  ///
+  /// In en, this message translates to:
+  /// **'< 5: No Zakat'**
+  String get zakatCamelsTableRow1;
+
+  /// No description provided for @zakatCamelsTableRow2.
+  ///
+  /// In en, this message translates to:
+  /// **'5 – 24: 1 Sheep per 5 camels'**
+  String get zakatCamelsTableRow2;
+
+  /// No description provided for @zakatCamelsTableRow3.
+  ///
+  /// In en, this message translates to:
+  /// **'25 – 35: 1 Bint Makhad'**
+  String get zakatCamelsTableRow3;
+
+  /// No description provided for @zakatCamelsTableRow4.
+  ///
+  /// In en, this message translates to:
+  /// **'36 – 45: 1 Bint Labun'**
+  String get zakatCamelsTableRow4;
+
+  /// No description provided for @zakatCamelsTableRow5.
+  ///
+  /// In en, this message translates to:
+  /// **'46 – 60: 1 Hiqqah'**
+  String get zakatCamelsTableRow5;
+
+  /// No description provided for @zakatCamelsTableRow6.
+  ///
+  /// In en, this message translates to:
+  /// **'61 – 75: 1 Jadha\'ah'**
+  String get zakatCamelsTableRow6;
+
+  /// No description provided for @zakatCamelsTableRow7.
+  ///
+  /// In en, this message translates to:
+  /// **'76 – 90: 2 Bint Labun'**
+  String get zakatCamelsTableRow7;
+
+  /// No description provided for @zakatCamelsTableRow8.
+  ///
+  /// In en, this message translates to:
+  /// **'91 – 120: 2 Hiqqah'**
+  String get zakatCamelsTableRow8;
+
+  /// No description provided for @zakatCamelsTableRow9.
+  ///
+  /// In en, this message translates to:
+  /// **'121+: 1 Bint Labun per 40 & 1 Hiqqah per 50'**
+  String get zakatCamelsTableRow9;
+
+  /// No description provided for @zakatCurrencyPickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Currency'**
+  String get zakatCurrencyPickerTitle;
+
+  /// No description provided for @zakatCurrencySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by code or name...'**
+  String get zakatCurrencySearchHint;
+
+  /// No description provided for @zakatCurrencyNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching currencies'**
+  String get zakatCurrencyNoResults;
+
+  /// No description provided for @zakatCurrencyClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get zakatCurrencyClearSearch;
+
+  /// No description provided for @zakatSettingsCurrencySelectTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to choose currency'**
+  String get zakatSettingsCurrencySelectTooltip;
+
+  /// No description provided for @zakatGoldLiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live 24K Gold Price / gram'**
+  String get zakatGoldLiveTitle;
+
+  /// No description provided for @zakatGoldLiveLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetching live 24K gold price...'**
+  String get zakatGoldLiveLoading;
+
+  /// No description provided for @zakatGoldSourceDaleelak.
+  ///
+  /// In en, this message translates to:
+  /// **'Daleelak'**
+  String get zakatGoldSourceDaleelak;
+
+  /// No description provided for @zakatGoldSourceFrankfurter.
+  ///
+  /// In en, this message translates to:
+  /// **'Frankfurter'**
+  String get zakatGoldSourceFrankfurter;
+
+  /// No description provided for @zakatGoldUpdatedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source} · {date}'**
+  String zakatGoldUpdatedLabel(String source, String date);
+
+  /// No description provided for @zakatGoldSourceOnlyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source}'**
+  String zakatGoldSourceOnlyLabel(String source);
+
+  /// No description provided for @zakatGoldRefreshTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh gold price'**
+  String get zakatGoldRefreshTooltip;
+
+  /// No description provided for @zakatGoldEditManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit manually'**
+  String get zakatGoldEditManually;
+
+  /// No description provided for @zakatGoldUseLivePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Use live price'**
+  String get zakatGoldUseLivePrice;
+
+  /// No description provided for @zakatGoldFetchFailedFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t fetch live gold price — enter it manually below.'**
+  String get zakatGoldFetchFailedFallback;
+
+  /// No description provided for @zakatGoldRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get zakatGoldRetry;
+
+  /// No description provided for @zakatGoldStaleWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing cached/stale price'**
+  String get zakatGoldStaleWarning;
+
+  /// No description provided for @zakatGoldConflictWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources disagree — verify price'**
+  String get zakatGoldConflictWarning;
+
+  /// No description provided for @zakatDaleelakAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices by Daleelak · Indicative rates, not financial advice'**
+  String get zakatDaleelakAttribution;
+
+  /// No description provided for @zakatSilverManualHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Entered manually (no live silver price API).'**
+  String get zakatSilverManualHelper;
+
+  /// No description provided for @zakatConvertAmountsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert entered amounts to {currency}'**
+  String zakatConvertAmountsTitle(String currency);
+
+  /// No description provided for @zakatConvertAmountsRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate: 1 {from} = {rate} {to}'**
+  String zakatConvertAmountsRate(String from, String rate, String to);
+
+  /// No description provided for @zakatConvertAmountsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetching exchange rate...'**
+  String get zakatConvertAmountsLoading;
+
+  /// No description provided for @zakatConvertAmountsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t fetch exchange rate — amounts will stay as entered.'**
+  String get zakatConvertAmountsFailed;
 }
 
 class _AppLocalizationsDelegate

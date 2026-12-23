@@ -27,10 +27,13 @@ class CalendarSubtabView extends StatelessWidget {
           prev.ramadanCheckData != curr.ramadanCheckData ||
           prev.currentLanguage != curr.currentLanguage,
       builder: (context, state) {
-        final hijriData = state.ramadanCheckData?.hijriDate;
-        final realHijriMonth = hijriData?.monthNumber ?? 3;
-        final realHijriYear = hijriData?.yearNumber ?? 1448;
-        final realHijriDay = hijriData?.dayNumber ?? 12;
+        final now = DateTime.now();
+        final hijriData =
+            state.ramadanCheckData?.hijriDate ??
+            HijriCalendarHelper.fromGregorian(now, language: lang);
+        final realHijriMonth = hijriData.monthNumber;
+        final realHijriYear = hijriData.yearNumber;
+        final realHijriDay = hijriData.dayNumber;
 
         final isCurrentHijri =
             state.activeHijriMonth == realHijriMonth &&
@@ -48,7 +51,6 @@ class CalendarSubtabView extends StatelessWidget {
           activeDay: isCurrentHijri ? realHijriDay : -1,
         );
 
-        final now = DateTime.now();
         final isCurrentGreg =
             state.activeGregorianMonth == now.month &&
             state.activeGregorianYear == now.year;

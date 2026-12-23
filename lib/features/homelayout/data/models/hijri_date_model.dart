@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:hojaty/features/homelayout/data/models/hijri_calendar_helper.dart';
 
 class HijriDayModel extends Equatable {
   final String title;
@@ -86,24 +87,18 @@ class HijriDateModel extends Equatable {
   }
 
   factory HijriDateModel.fallback({required String language}) {
-    final isArabic = language == 'ar';
-    return HijriDateModel(
-      date: '12-03-1448',
-      format: 'DD-MM-YYYY',
-      day: HijriDayModel(
-        title: isArabic ? 'الثلاثاء' : 'Al Thalaata',
-        number: 12,
-      ),
-      month: HijriMonthModel(
-        number: 3,
-        title: isArabic ? 'ربيع الأول' : 'Rabīʿ al-awwal',
-      ),
-      year: '1448',
+    return HijriCalendarHelper.fromGregorian(
+      DateTime.now(),
+      language: language,
     );
   }
 
   @override
   List<Object?> get props => [date, format, day, month, year];
 
-  String get formatted => '${day.title}، ${day.number} ${month.title} $year';
+  String get formatted {
+    final isArabic = RegExp(r'[\u0600-\u06FF]').hasMatch(month.title);
+    final comma = isArabic ? '،' : ',';
+    return '${day.title}$comma ${day.number} ${month.title} $year';
+  }
 }

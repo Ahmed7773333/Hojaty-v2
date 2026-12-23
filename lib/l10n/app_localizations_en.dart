@@ -2688,4 +2688,868 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mushafThreeQuartersLabel => 'ثلاثة أرباع';
+
+  @override
+  String get zakatQuickAccessTitle => 'Zakat Calculator';
+
+  @override
+  String get zakatQuickAccessSubtitle =>
+      'Cash, Gold, Business, Stocks, Crops & more';
+
+  @override
+  String get zakatQuickAccessAction => 'Calculate';
+
+  @override
+  String get zakatScreenTitle => 'Zakat Calculator';
+
+  @override
+  String get zakatSettingsTooltip => 'Fiqh & Nisab Settings';
+
+  @override
+  String get zakatHistoryTooltip => 'Saved Records';
+
+  @override
+  String zakatNisabBannerLabel(
+    String amount,
+    String currency,
+    String standard,
+  ) {
+    return 'Nisab: $amount $currency ($standard)';
+  }
+
+  @override
+  String get zakatNisabGoldShort => '85g Gold';
+
+  @override
+  String get zakatNisabSilverShort => '595g Silver';
+
+  @override
+  String get zakatEdit => 'Edit';
+
+  @override
+  String get zakatHijriShort => 'Hijri 2.5%';
+
+  @override
+  String get zakatGregorianShort => 'Gregorian 2.5775%';
+
+  @override
+  String get zakatCategoryCombined => 'Combined';
+
+  @override
+  String get zakatCategoryCash => 'Cash';
+
+  @override
+  String get zakatCategoryGoldSilver => 'Gold & Silver';
+
+  @override
+  String get zakatCategoryBusiness => 'Business';
+
+  @override
+  String get zakatCategoryStocks => 'Stocks';
+
+  @override
+  String get zakatCategoryRealEstate => 'Real Estate';
+
+  @override
+  String get zakatCategoryCrops => 'Crops';
+
+  @override
+  String get zakatCategoryLivestock => 'Livestock';
+
+  @override
+  String get zakatCategoryRikaz => 'Rikaz';
+
+  @override
+  String get zakatCategoryFitr => 'Fitr';
+
+  @override
+  String get zakatBelowNisabTitle => 'Below Nisab — No Zakat Due';
+
+  @override
+  String zakatBelowNisabSubtitle(String percent) {
+    return '$percent% of Nisab threshold';
+  }
+
+  @override
+  String get zakatNisabReached => 'Nisab Reached';
+
+  @override
+  String get zakatNoNisabRequired => 'No Nisab Required';
+
+  @override
+  String get zakatDueLabel => 'Zakat Due';
+
+  @override
+  String get zakatViewBreakdown => 'View Breakdown';
+
+  @override
+  String zakatOfNisab(String current, String nisab) {
+    return '$current / $nisab';
+  }
+
+  @override
+  String get zakatResetSection => 'Reset';
+
+  @override
+  String get zakatSettingsTitle => 'Fiqh & Nisab Settings';
+
+  @override
+  String get zakatSettingsCurrencyLabel => 'Currency Code';
+
+  @override
+  String get zakatSettingsCurrencyHint => 'e.g. EGP, SAR, USD';
+
+  @override
+  String get zakatSettingsGoldPriceLabel => '24K Gold Price / gram';
+
+  @override
+  String get zakatSettingsSilverPriceLabel => '999 Silver Price / gram';
+
+  @override
+  String get zakatSettingsNisabStandardTitle => 'Nisab Standard';
+
+  @override
+  String get zakatSettingsNisabGoldOption => 'Gold (85g)';
+
+  @override
+  String get zakatSettingsNisabSilverOption => 'Silver (595g)';
+
+  @override
+  String get zakatSettingsCalendarTitle => 'Calendar Year';
+
+  @override
+  String get zakatSettingsCalendarHijriOption => 'Hijri (2.5%)';
+
+  @override
+  String get zakatSettingsCalendarGregorianOption => 'Gregorian (2.5775%)';
+
+  @override
+  String get zakatSettingsJewelryTitle => 'Women\'s Personal Jewelry';
+
+  @override
+  String get zakatSettingsJewelryExempt =>
+      'Exempt (Majority: Shafi\'i, Maliki, Hanbali)';
+
+  @override
+  String get zakatSettingsJewelryIncluded => 'Included (Hanafi opinion)';
+
+  @override
+  String get zakatSettingsCdTitle => 'Bank Certificates (CDs)';
+
+  @override
+  String get zakatSettingsCdPrincipalPlusProfit =>
+      '2.5% on Principal + Remaining Profit';
+
+  @override
+  String get zakatSettingsCdPrincipalPlusProfitSub =>
+      'Majority & AAOIFI Standard 35';
+
+  @override
+  String get zakatSettingsCdProfitOnly => '10% on Profit Only';
+
+  @override
+  String get zakatSettingsCdProfitOnlySub =>
+      'Egyptian Dar al-Ifta (for living income)';
+
+  @override
+  String get zakatSettingsSave => 'Apply Settings';
+
+  @override
+  String get zakatSettingsResetDefaults => 'Reset Defaults';
+
+  @override
+  String get zakatFieldInfoTitle => 'Fiqh Ruling';
+
+  @override
+  String get zakatClose => 'Close';
+
+  @override
+  String get zakatDebtsSectionTitle => 'Debts (Receivables & Payables)';
+
+  @override
+  String get zakatDebtsSectionSubtitle =>
+      'Add money owed to you and current-year debts';
+
+  @override
+  String get zakatReceivablesLabel => 'Receivables (Owed to you)';
+
+  @override
+  String get zakatReceivablesTip =>
+      'Money others owe you. Only strong, collectible debts on solvent debtors are added to your Zakatable pool each year. Doubtful debts are Zakated for one year once actually collected.';
+
+  @override
+  String get zakatReceivablesCollectibleTitle =>
+      'Likely to be repaid (included)';
+
+  @override
+  String get zakatReceivablesDoubtfulSub =>
+      'Doubtful debt — excluded until collected';
+
+  @override
+  String get zakatPayablesLabel => 'Payables (Due within 12 months)';
+
+  @override
+  String get zakatPayablesHelper =>
+      'Include only immediate debts and installments due during the current Zakat year, not the full multi-year loan balance.';
+
+  @override
+  String get zakatPayablesTip =>
+      'Immediate obligations and only the next 12 months of long-term installments (mortgages, car loans) are deducted from your Zakatable pool per contemporary Fiqh councils.';
+
+  @override
+  String get zakatCombinedCashSection => 'Cash, Bank & Savings';
+
+  @override
+  String get zakatCombinedGoldSilverSection => 'Gold & Silver';
+
+  @override
+  String get zakatCombinedBusinessSection => 'Trade & Business Goods';
+
+  @override
+  String get zakatCashOnHandLabel => 'Cash on Hand';
+
+  @override
+  String get zakatCashOnHandTip =>
+      'Physical paper currency kept at home, wallet, or safe.';
+
+  @override
+  String get zakatBankBalancesLabel => 'Bank Accounts (Checking / Savings)';
+
+  @override
+  String get zakatBankBalancesTip =>
+      'Total available balance across all current and savings accounts.';
+
+  @override
+  String get zakatEWalletsLabel => 'E-Wallets & Digital Cash';
+
+  @override
+  String get zakatEWalletsTip =>
+      'Balances stored in mobile wallets, prepaid cards, or payment apps.';
+
+  @override
+  String get zakatCdPrincipalAndProfitLabel =>
+      'Certificates / CDs (Principal + Profit)';
+
+  @override
+  String get zakatCdProfitOnlyLabel => 'Annual CD Profit Received';
+
+  @override
+  String get zakatCdBadgePrincipal => 'Active: 2.5% Principal + Profit';
+
+  @override
+  String get zakatCdBadgeProfitOnly => 'Active: 10% Profit Only';
+
+  @override
+  String get zakatCdTip =>
+      'Tap the ruling badge to switch between the majority/AAOIFI ruling (2.5% on principal + remaining profit after Hawl) and the 10% on profit-only ruling.';
+
+  @override
+  String zakatPureGoldChip(String grams) {
+    return 'Pure 24K Gold: ${grams}g / 85g Nisab';
+  }
+
+  @override
+  String zakatPureSilverChip(String grams) {
+    return 'Pure 999 Silver: ${grams}g / 595g Nisab';
+  }
+
+  @override
+  String get zakatAddMetalButton => 'Add Gold / Silver';
+
+  @override
+  String get zakatNoMetalsYet => 'No gold or silver items added yet';
+
+  @override
+  String get zakatNoMetalsSubtitle =>
+      'Add bullion, coins, or jewelry and karat conversion is handled automatically.';
+
+  @override
+  String zakatMetalItemSummary(String weight, String karat, String pure) {
+    return '${weight}g ($karat) → ${pure}g pure';
+  }
+
+  @override
+  String get zakatMetalGoldLabel => 'Gold';
+
+  @override
+  String get zakatMetalSilverLabel => 'Silver';
+
+  @override
+  String get zakatMetalPurposeSavings => 'Savings / Bullion';
+
+  @override
+  String get zakatMetalPurposeJewelry => 'Personal Jewelry';
+
+  @override
+  String get zakatMetalExemptTag => 'Exempt per settings';
+
+  @override
+  String get zakatAddMetalTitle => 'Add Gold or Silver Item';
+
+  @override
+  String get zakatMetalTypeLabel => 'Metal';
+
+  @override
+  String get zakatKaratLabel => 'Karat / Purity';
+
+  @override
+  String get zakatWeightGramsLabel => 'Weight (grams)';
+
+  @override
+  String get zakatWeightGramsTip =>
+      'Enter the net weight of gold or silver excluding stones/gems when calculating Zakat value.';
+
+  @override
+  String get zakatPurposeLabel => 'Purpose';
+
+  @override
+  String get zakatSaveItem => 'Add Item';
+
+  @override
+  String get zakatInvalidWeightError =>
+      'Please enter a valid weight greater than zero.';
+
+  @override
+  String get zakatDeleteItemTooltip => 'Remove item';
+
+  @override
+  String get zakatBusinessFixedAssetsBanner =>
+      'Fixed assets (buildings, machinery, work vehicles, furniture) are exempt from Zakat — do not include them.';
+
+  @override
+  String get zakatBusinessAssetsTitle => 'Zakatable Business Assets';
+
+  @override
+  String get zakatBusinessLiabilitiesTitle => 'Deductible Business Liabilities';
+
+  @override
+  String get zakatBusinessCashLabel => 'Business Cash & Bank';
+
+  @override
+  String get zakatBusinessCashTip =>
+      'Cash register and corporate bank balances available on your Zakat date.';
+
+  @override
+  String get zakatBusinessInventoryLabel =>
+      'Inventory (at market selling price)';
+
+  @override
+  String get zakatBusinessInventoryTip =>
+      'Value finished goods held for sale at current wholesale/market selling price on the Zakat date — not original purchase cost.';
+
+  @override
+  String get zakatBusinessReceivablesLabel =>
+      'Collectible Customer Receivables';
+
+  @override
+  String get zakatBusinessReceivablesTip =>
+      'Confirmed amounts owed by creditworthy customers.';
+
+  @override
+  String get zakatBusinessPayablesLabel => 'Due Debts, Suppliers & Salaries';
+
+  @override
+  String get zakatBusinessPayablesTip =>
+      'Immediate supplier invoices, accrued wages, taxes due, and loan installments falling due within the current 12 months.';
+
+  @override
+  String get zakatStocksTraderMode => 'Trader';
+
+  @override
+  String get zakatStocksInvestorMode => 'Investor';
+
+  @override
+  String get zakatStocksMarketValueLabel => 'Current Market Value (Hawl Date)';
+
+  @override
+  String get zakatStocksMarketValueTip =>
+      'Shares bought for short-term trading are treated as trade goods: Zakat is due on their full market value on the Hawl date.';
+
+  @override
+  String get zakatStocksInvestorMethodTitle => 'Investor Calculation Method';
+
+  @override
+  String get zakatStocksAaoifiOption => 'Exact (AAOIFI Standard)';
+
+  @override
+  String get zakatStocksAaoifiSub =>
+      'Shares × Zakatable assets per share (2.5%)';
+
+  @override
+  String get zakatStocksPrecautionOption => 'Market Value (Precaution)';
+
+  @override
+  String get zakatStocksPrecautionSub =>
+      '2.5% of total market value when financials are unavailable';
+
+  @override
+  String get zakatStocksDividendsOption => 'Dividends Only (10%)';
+
+  @override
+  String get zakatStocksDividendsSub =>
+      '10% of annual dividends for pure industrial/service firms';
+
+  @override
+  String get zakatStocksSharesCountLabel => 'Number of Shares';
+
+  @override
+  String get zakatStocksSharesCountTip =>
+      'Total shares held for long-term investment.';
+
+  @override
+  String get zakatStocksAssetsPerShareLabel => 'Zakatable Assets per Share';
+
+  @override
+  String get zakatStocksAssetsPerShareTip =>
+      'Company\'s (Cash + Inventory + Receivables - Liabilities) divided by total issued shares, usually published in annual reports.';
+
+  @override
+  String get zakatStocksDividendsLabel => 'Annual Dividends Received';
+
+  @override
+  String get zakatStocksDividendsTip =>
+      'Total cash dividends received during the year.';
+
+  @override
+  String get zakatRealEstatePersonalTitle => 'Personal Residence / Use';
+
+  @override
+  String get zakatRealEstatePersonalSub => 'Owned for living or private use';
+
+  @override
+  String get zakatRealEstatePersonalEmpty =>
+      'No Zakat is due on properties owned for personal residence or private use.';
+
+  @override
+  String get zakatRealEstateTradeTitle => 'For Trade (Selling / Flipping)';
+
+  @override
+  String get zakatRealEstateTradeSub =>
+      'Bought with intent to resell for profit';
+
+  @override
+  String get zakatRealEstateTradeValueLabel => 'Current Market Value';
+
+  @override
+  String get zakatRealEstateTradeValueTip =>
+      'Properties held for sale are treated as trade goods and Zakated at their current market selling price on the Hawl date.';
+
+  @override
+  String get zakatRealEstateRentTitle => 'For Rent (Investment)';
+
+  @override
+  String get zakatRealEstateRentSub =>
+      'No Zakat on property value; Zakat is on rent';
+
+  @override
+  String get zakatRealEstateRentRulingTitle => 'Rental Income Ruling';
+
+  @override
+  String get zakatRealEstateRentMajority =>
+      'Majority: 2.5% on saved net rent after Hawl';
+
+  @override
+  String get zakatRealEstateRentImmediateNet =>
+      '10% on net rent immediately upon receipt';
+
+  @override
+  String get zakatRealEstateRentImmediateGross =>
+      '5% on gross rent immediately upon receipt';
+
+  @override
+  String get zakatRealEstateNetRentLabel => 'Net Rental Income';
+
+  @override
+  String get zakatRealEstateGrossRentLabel => 'Gross Rental Income';
+
+  @override
+  String get zakatRealEstateRentTip =>
+      'No Zakat is due on the value of a rented building itself. Zakat applies only to the rental income according to the selected opinion.';
+
+  @override
+  String get zakatCropsNoHawlBadge =>
+      'No Hawl required — Zakat is due on harvest day.';
+
+  @override
+  String get zakatCropsWeightLabel => 'Harvest Weight (kg)';
+
+  @override
+  String get zakatCropsWeightTip =>
+      'Applies to storable dry crops and fruits (wheat, rice, dates, raisins, corn). Nisab is 5 Awsuq ≈ 653 kg.';
+
+  @override
+  String zakatCropsNisabProgress(String weight) {
+    return '$weight kg / 653 kg Nisab';
+  }
+
+  @override
+  String get zakatCropsIrrigationTitle => 'Irrigation Method';
+
+  @override
+  String get zakatCropsNaturalTitle => 'Natural / Rain (10%)';
+
+  @override
+  String get zakatCropsNaturalSub =>
+      'Rain, rivers, or free-flowing water without cost';
+
+  @override
+  String get zakatCropsArtificialTitle => 'Artificial / Paid (5%)';
+
+  @override
+  String get zakatCropsArtificialSub =>
+      'Pumps, machinery, or purchased irrigation water';
+
+  @override
+  String get zakatCropsMixedTitle => 'Mixed Irrigation (7.5%)';
+
+  @override
+  String get zakatCropsMixedSub => 'Half natural and half paid irrigation';
+
+  @override
+  String get zakatCropsPricePerKgLabel => 'Optional: Price per kg';
+
+  @override
+  String get zakatCropsPricePerKgTip =>
+      'Enter the local market price per kg to also see the cash equivalent of your crop Zakat.';
+
+  @override
+  String zakatCropsCashEquivalent(String amount, String currency) {
+    return 'Cash equivalent: $amount $currency';
+  }
+
+  @override
+  String get zakatLivestockFreeGrazingTitle =>
+      'Free-grazing (Sa\'imah) most of the year?';
+
+  @override
+  String get zakatLivestockFreeGrazingSub =>
+      'And not used for plowing, transport, or farm labor.';
+
+  @override
+  String get zakatLivestockNotGrazingNotice =>
+      'Fed or commercial livestock held for trade/fattening are calculated as Business Trade Goods (2.5% of market value).';
+
+  @override
+  String get zakatLivestockSwitchToBusiness => 'Switch to Business';
+
+  @override
+  String get zakatLivestockSheep => 'Sheep & Goats';
+
+  @override
+  String get zakatLivestockCows => 'Cows & Buffalo';
+
+  @override
+  String get zakatLivestockCamels => 'Camels';
+
+  @override
+  String get zakatLivestockHeadcountLabel => 'Total Headcount';
+
+  @override
+  String get zakatLivestockReferenceTable => 'Reference Fiqh Table';
+
+  @override
+  String get zakatUnitKg => 'kg';
+
+  @override
+  String get zakatLivestockUnitSheep => 'Sheep';
+
+  @override
+  String get zakatLivestockUnitTabi => 'Tabi\' (1-yr calf)';
+
+  @override
+  String get zakatLivestockUnitMusinnah => 'Musinnah (2-yr cow)';
+
+  @override
+  String get zakatLivestockUnitBintMakhad => 'Bint Makhad (1-yr)';
+
+  @override
+  String get zakatLivestockUnitBintLabun => 'Bint Labun (2-yr)';
+
+  @override
+  String get zakatLivestockUnitHiqqah => 'Hiqqah (3-yr)';
+
+  @override
+  String get zakatLivestockUnitJadhaah => 'Jadha\'ah (4-yr)';
+
+  @override
+  String get zakatNoLivestockDue => 'No Zakat due (below Nisab)';
+
+  @override
+  String get zakatRikazInfoPill =>
+      'No Nisab and no Hawl required. 20% (One-Fifth) is due immediately.';
+
+  @override
+  String get zakatRikazValueLabel => 'Estimated Value of Treasure';
+
+  @override
+  String get zakatRikazValueTip =>
+      'Rikaz refers to pre-Islamic buried treasure found in the ground. One-fifth (20%) is due immediately without waiting a year.';
+
+  @override
+  String get zakatFitrFamilyMembersLabel => 'Family Members';
+
+  @override
+  String get zakatFitrFamilyMembersTip =>
+      'Include yourself and every dependent whose maintenance is your responsibility.';
+
+  @override
+  String get zakatFitrUnitCash => 'Cash';
+
+  @override
+  String get zakatFitrUnitFood => 'Food (kg)';
+
+  @override
+  String get zakatFitrValuePerPersonCashLabel => 'Cash Value per Person';
+
+  @override
+  String get zakatFitrValuePerPersonFoodLabel => 'Food Weight per Person (kg)';
+
+  @override
+  String get zakatFitrValueTip =>
+      'A Sa\' (~2.5 to 3 kg) of staple food per person. Paying its cash equivalent is permitted by the Hanafi school and Dar al-Ifta.';
+
+  @override
+  String get zakatBreakdownTitle => 'Zakat Breakdown';
+
+  @override
+  String get zakatBreakdownSettingsHeader => 'Active Fiqh Settings';
+
+  @override
+  String get zakatBreakdownSaveButton => 'Save to History';
+
+  @override
+  String get zakatBreakdownShareButton => 'Share Summary';
+
+  @override
+  String get zakatBreakdownSavedSuccess => 'Saved to Zakat history';
+
+  @override
+  String get zakatLineCash => 'Cash, Bank & E-Wallets';
+
+  @override
+  String get zakatLineCdsPrincipal => 'Bank Certificates (Principal + Profit)';
+
+  @override
+  String get zakatLineCdsProfit => 'Bank Certificates Profit (10%)';
+
+  @override
+  String get zakatLineGold => 'Zakatable Gold (pure 24K)';
+
+  @override
+  String get zakatLineSilver => 'Zakatable Silver (pure 999)';
+
+  @override
+  String get zakatLineBusinessAssets => 'Business Zakatable Assets';
+
+  @override
+  String get zakatLineReceivables => 'Collectible Receivables';
+
+  @override
+  String get zakatLinePayables => 'Deductible Debts & Liabilities';
+
+  @override
+  String get zakatLineZakatablePool => 'Net Zakatable Pool';
+
+  @override
+  String get zakatLineRateApplied => 'Rate Applied';
+
+  @override
+  String get zakatLineStocksMarket => 'Shares Market Value';
+
+  @override
+  String get zakatLineStocksAaoifi => 'Shares × Zakatable Assets/Share';
+
+  @override
+  String get zakatLineStocksDividends => 'Annual Dividends (10%)';
+
+  @override
+  String get zakatLineRealEstateTrade => 'Property Market Value (Trade)';
+
+  @override
+  String get zakatLineRealEstateRent => 'Rental Income';
+
+  @override
+  String get zakatLineHarvestWeight => 'Harvest Weight (kg)';
+
+  @override
+  String get zakatLineRikazValue => 'Treasure Value';
+
+  @override
+  String get zakatLineFitrMembers => 'Family Members × Rate';
+
+  @override
+  String get zakatHistoryTitle => 'Saved Zakat Records';
+
+  @override
+  String get zakatHistoryEmpty => 'No saved calculations yet';
+
+  @override
+  String get zakatHistoryEmptySub =>
+      'Tap \'View Breakdown\' and \'Save to History\' to keep a record.';
+
+  @override
+  String get zakatHistoryDeleteTooltip => 'Delete record';
+
+  @override
+  String get zakatHistoryDeleted => 'Record deleted';
+
+  @override
+  String get zakatShareHeader => 'Hojaty — Zakat Calculation Summary';
+
+  @override
+  String zakatShareCategory(String category) {
+    return 'Category: $category';
+  }
+
+  @override
+  String zakatShareBase(String base) {
+    return 'Zakatable Pool: $base';
+  }
+
+  @override
+  String zakatShareTotal(String total) {
+    return 'Zakat Due: $total';
+  }
+
+  @override
+  String get zakatSheepTableRow1 => '< 40: No Zakat';
+
+  @override
+  String get zakatSheepTableRow2 => '40 – 120: 1 Sheep';
+
+  @override
+  String get zakatSheepTableRow3 => '121 – 200: 2 Sheep';
+
+  @override
+  String get zakatSheepTableRow4 => '201 – 399: 3 Sheep';
+
+  @override
+  String get zakatSheepTableRow5 => '400+: 1 Sheep per 100';
+
+  @override
+  String get zakatCowsTableRow1 => '< 30: No Zakat';
+
+  @override
+  String get zakatCowsTableRow2 => '30 – 39: 1 Tabi\'';
+
+  @override
+  String get zakatCowsTableRow3 => '40 – 59: 1 Musinnah';
+
+  @override
+  String get zakatCowsTableRow4 => '60 – 69: 2 Tabi\'';
+
+  @override
+  String get zakatCowsTableRow5 => '70+: 1 Tabi\' per 30 & 1 Musinnah per 40';
+
+  @override
+  String get zakatCamelsTableRow1 => '< 5: No Zakat';
+
+  @override
+  String get zakatCamelsTableRow2 => '5 – 24: 1 Sheep per 5 camels';
+
+  @override
+  String get zakatCamelsTableRow3 => '25 – 35: 1 Bint Makhad';
+
+  @override
+  String get zakatCamelsTableRow4 => '36 – 45: 1 Bint Labun';
+
+  @override
+  String get zakatCamelsTableRow5 => '46 – 60: 1 Hiqqah';
+
+  @override
+  String get zakatCamelsTableRow6 => '61 – 75: 1 Jadha\'ah';
+
+  @override
+  String get zakatCamelsTableRow7 => '76 – 90: 2 Bint Labun';
+
+  @override
+  String get zakatCamelsTableRow8 => '91 – 120: 2 Hiqqah';
+
+  @override
+  String get zakatCamelsTableRow9 =>
+      '121+: 1 Bint Labun per 40 & 1 Hiqqah per 50';
+
+  @override
+  String get zakatCurrencyPickerTitle => 'Select Currency';
+
+  @override
+  String get zakatCurrencySearchHint => 'Search by code or name...';
+
+  @override
+  String get zakatCurrencyNoResults => 'No matching currencies';
+
+  @override
+  String get zakatCurrencyClearSearch => 'Clear search';
+
+  @override
+  String get zakatSettingsCurrencySelectTooltip => 'Tap to choose currency';
+
+  @override
+  String get zakatGoldLiveTitle => 'Live 24K Gold Price / gram';
+
+  @override
+  String get zakatGoldLiveLoading => 'Fetching live 24K gold price...';
+
+  @override
+  String get zakatGoldSourceDaleelak => 'Daleelak';
+
+  @override
+  String get zakatGoldSourceFrankfurter => 'Frankfurter';
+
+  @override
+  String zakatGoldUpdatedLabel(String source, String date) {
+    return 'Source: $source · $date';
+  }
+
+  @override
+  String zakatGoldSourceOnlyLabel(String source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String get zakatGoldRefreshTooltip => 'Refresh gold price';
+
+  @override
+  String get zakatGoldEditManually => 'Edit manually';
+
+  @override
+  String get zakatGoldUseLivePrice => 'Use live price';
+
+  @override
+  String get zakatGoldFetchFailedFallback =>
+      'Couldn\'t fetch live gold price — enter it manually below.';
+
+  @override
+  String get zakatGoldRetry => 'Retry';
+
+  @override
+  String get zakatGoldStaleWarning => 'Showing cached/stale price';
+
+  @override
+  String get zakatGoldConflictWarning => 'Sources disagree — verify price';
+
+  @override
+  String get zakatDaleelakAttribution =>
+      'Prices by Daleelak · Indicative rates, not financial advice';
+
+  @override
+  String get zakatSilverManualHelper =>
+      'Entered manually (no live silver price API).';
+
+  @override
+  String zakatConvertAmountsTitle(String currency) {
+    return 'Convert entered amounts to $currency';
+  }
+
+  @override
+  String zakatConvertAmountsRate(String from, String rate, String to) {
+    return 'Rate: 1 $from = $rate $to';
+  }
+
+  @override
+  String get zakatConvertAmountsLoading => 'Fetching exchange rate...';
+
+  @override
+  String get zakatConvertAmountsFailed =>
+      'Couldn\'t fetch exchange rate — amounts will stay as entered.';
 }

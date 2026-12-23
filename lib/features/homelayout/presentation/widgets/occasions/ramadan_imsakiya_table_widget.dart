@@ -4,6 +4,7 @@ import 'package:hojaty/core/local/user_hive_helper.dart';
 import 'package:hojaty/core/utils/app_colors.dart';
 import 'package:hojaty/core/utils/extensions/context_extensions.dart';
 import 'package:hojaty/core/utils/screen_util_like.dart';
+import 'package:hojaty/features/homelayout/data/models/hijri_calendar_helper.dart';
 import 'package:hojaty/features/homelayout/data/models/prayers_helper.dart';
 import 'package:hojaty/features/homelayout/data/models/ramadan_imsakiya_day_model.dart';
 import 'package:hojaty/features/homelayout/presentation/bloc/homelayout_bloc.dart';
@@ -59,11 +60,12 @@ class _RamadanImsakiyaTableWidgetState
           prev.ramadanCheckData != curr.ramadanCheckData ||
           prev.currentLanguage != curr.currentLanguage,
       builder: (context, state) {
-        final data = state.ramadanCheckData;
-        final nextRamadan = data?.nextRamadan;
-        final ramadanStart =
-            nextRamadan?.targetDateTime ?? DateTime(2027, 2, 8);
-        final hijriYear = data?.hijriDate.year ?? 1448;
+        final data =
+            state.ramadanCheckData ??
+            HijriCalendarHelper.calculateRamadanCheck(language: lang);
+        final nextRamadan = data.nextRamadan;
+        final ramadanStart = nextRamadan.targetDateTime;
+        final hijriYear = data.hijriDate.year;
         final imsakiyaDays = _getImsakiyaDays(ramadanStart);
 
         return RepaintBoundary(

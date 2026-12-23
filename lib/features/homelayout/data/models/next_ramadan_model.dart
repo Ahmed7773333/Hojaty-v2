@@ -1,13 +1,11 @@
 import 'package:equatable/equatable.dart';
+import 'package:hojaty/features/homelayout/data/models/hijri_calendar_helper.dart';
 
 class NextRamadanModel extends Equatable {
   final String date;
   final String timeLeft;
 
-  const NextRamadanModel({
-    required this.date,
-    required this.timeLeft,
-  });
+  const NextRamadanModel({required this.date, required this.timeLeft});
 
   /// Parse date format DD-MM-YYYY to DateTime
   DateTime get targetDateTime {
@@ -20,8 +18,9 @@ class NextRamadanModel extends Equatable {
         return DateTime(year, month, day);
       }
     } catch (_) {}
-    // Fallback: 2027-02-08
-    return DateTime(2027, 2, 8);
+    return HijriCalendarHelper.calculateRamadanCheck(
+      language: 'en',
+    ).nextRamadan.targetDateTime;
   }
 
   /// Formats remaining time in localized months and days (e.g. "5 أشهر و 12 يوم" or "5 months 12 days")
@@ -59,24 +58,25 @@ class NextRamadanModel extends Equatable {
   }
 
   factory NextRamadanModel.fromJson(Map<String, dynamic> json) {
+    final rawDate = json['date'] as String?;
     return NextRamadanModel(
-      date: json['date'] as String? ?? '08-02-2027',
+      date: (rawDate != null && rawDate.isNotEmpty)
+          ? rawDate
+          : HijriCalendarHelper.calculateRamadanCheck(
+              language: 'en',
+            ).nextRamadan.date,
       timeLeft: json['timeLeft'] as String? ?? '',
     );
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'date': date,
-      'timeLeft': timeLeft,
-    };
+    return {'date': date, 'timeLeft': timeLeft};
   }
 
   factory NextRamadanModel.fallback() {
-    return const NextRamadanModel(
-      date: '08-02-2027',
-      timeLeft: '5mo 17d left',
-    );
+    return HijriCalendarHelper.calculateRamadanCheck(
+      language: 'en',
+    ).nextRamadan;
   }
 
   @override

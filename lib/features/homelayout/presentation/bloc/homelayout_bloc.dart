@@ -7,14 +7,12 @@ import 'package:hojaty/core/local/user_hive_helper.dart';
 import 'package:hojaty/core/utils/local_notification_service.dart';
 import 'package:hojaty/core/utils/location_service.dart';
 import 'package:hojaty/data/mocks/home_mock_data.dart';
-import 'package:hojaty/features/homelayout/data/datasources/local/occasions_local_data_source_impl.dart';
 import 'package:hojaty/features/homelayout/data/models/adhan_setting_model.dart';
 import 'package:hojaty/features/homelayout/data/models/hijri_calendar_helper.dart';
 import 'package:hojaty/features/homelayout/data/models/hijri_date_model.dart';
 import 'package:hojaty/features/homelayout/data/models/occasion_item_model.dart';
 import 'package:hojaty/features/homelayout/data/models/prayer_time_model.dart';
 import 'package:hojaty/features/homelayout/data/models/prayers_helper.dart';
-import 'package:hojaty/features/homelayout/data/models/ramadan_check_response_model.dart';
 import 'package:hojaty/features/homelayout/domain/entities/active_adhkar_window.dart';
 import 'package:hojaty/features/homelayout/domain/usecases/get_banners_use_case.dart';
 import 'package:hojaty/features/homelayout/domain/usecases/get_homelayout.dart';
@@ -102,6 +100,33 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
 
   Timer? _adhkarBoundaryTimer;
 
+  static HomelayoutState _createInitialState() {
+    final lang = UserHiveHelper.localeNotifier.value;
+    final now = DateTime.now();
+    final ramadan = HijriCalendarHelper.calculateRamadanCheck(
+      language: lang,
+      now: now,
+    );
+    final occasions = HijriCalendarHelper.calculateOccasions(
+      ramadan.hijriDate,
+      language: lang,
+      now: now,
+    );
+    return HomelayoutState(
+      status: HomelayoutStatus.success,
+      notifications: HomeMockData.notifications,
+      banners: HomeMockData.banners,
+      currentLanguage: lang,
+      ramadanCheckData: ramadan,
+      occasionsList: occasions,
+      nextOccasion: occasions.firstOrNull,
+      activeHijriMonth: ramadan.hijriDate.monthNumber,
+      activeHijriYear: ramadan.hijriDate.yearNumber,
+      activeGregorianMonth: now.month,
+      activeGregorianYear: now.year,
+    );
+  }
+
   HomelayoutBloc({
     this.getHomelayout,
     this.getRamadanCheck,
@@ -112,36 +137,7 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
     this.syncPrayerWidget,
   }) : resolveActiveAdhkar =
            resolveActiveAdhkar ?? const ResolveActiveAdhkarUseCase(),
-       super(
-         HomelayoutState(
-           status: HomelayoutStatus.success,
-           notifications: HomeMockData.notifications,
-           banners: HomeMockData.banners,
-           ramadanCheckData:
-               OccasionsLocalDataSourceImpl.getCachedRamadanCheckSync(
-                 language: 'ar',
-               ) ??
-               RamadanCheckData.fallback(language: 'ar'),
-           occasionsList: HijriCalendarHelper.calculateOccasions(
-             (OccasionsLocalDataSourceImpl.getCachedRamadanCheckSync(
-                       language: 'ar',
-                     ) ??
-                     RamadanCheckData.fallback(language: 'ar'))
-                 .hijriDate,
-             language: 'ar',
-           ),
-           nextOccasion: HijriCalendarHelper.calculateOccasions(
-             (OccasionsLocalDataSourceImpl.getCachedRamadanCheckSync(
-                       language: 'ar',
-                     ) ??
-                     RamadanCheckData.fallback(language: 'ar'))
-                 .hijriDate,
-             language: 'ar',
-           ).firstOrNull,
-           activeGregorianMonth: DateTime.now().month,
-           activeGregorianYear: DateTime.now().year,
-         ),
-       ) {
+       super(_createInitialState()) {
     on<LoadHomelayoutEvent>(_onLoad);
     on<LoadOccasionsDataEvent>(_onLoadOccasions);
     on<SyncOccasionsDataEvent>(_onSyncOccasions);
@@ -794,11 +790,16 @@ class HomelayoutBloc extends Bloc<HomelayoutEvent, HomelayoutState> {
     ResetHijriMonthToCurrentEvent event,
     Emitter<HomelayoutState> emit,
   ) {
-    final hijri = state.ramadanCheckData?.hijriDate;
+    final hijri =
+        state.ramadanCheckData?.hijriDate ??
+        HijriCalendarHelper.fromGregorian(
+          DateTime.now(),
+          language: state.currentLanguage,
+        );
     emit(
       state.copyWith(
-        activeHijriMonth: hijri?.monthNumber ?? 3,
-        activeHijriYear: hijri?.yearNumber ?? 1448,
+        activeHijriMonth: hijri.monthNumber,
+        activeHijriYear: hijri.yearNumber,
       ),
     );
   }

@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:hojaty/features/homelayout/data/models/hijri_calendar_helper.dart';
 import 'package:hojaty/features/homelayout/data/models/hijri_date_model.dart';
 import 'package:hojaty/features/homelayout/data/models/next_ramadan_model.dart';
 
@@ -36,11 +37,7 @@ class RamadanCheckData extends Equatable {
   }
 
   factory RamadanCheckData.fallback({required String language}) {
-    return RamadanCheckData(
-      isRamadan: false,
-      hijriDate: HijriDateModel.fallback(language: language),
-      nextRamadan: NextRamadanModel.fallback(),
-    );
+    return HijriCalendarHelper.calculateRamadanCheck(language: language);
   }
 
   @override
@@ -69,12 +66,9 @@ class RamadanCheckResponseModel extends Equatable {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'status': status,
-      'message': message,
-      'data': data.toJson(),
-    };
+    return {'status': status, 'message': message, 'data': data.toJson()};
   }
+
   factory RamadanCheckResponseModel.fallback({required String language}) {
     return RamadanCheckResponseModel(
       status: 'success',

@@ -57,6 +57,7 @@ import 'package:hojaty/features/radio/presentation/pages/playlists_page.dart';
 import 'package:hojaty/features/radio/presentation/pages/radio_page.dart';
 import 'package:hojaty/features/radio/presentation/pages/reader_surahs_page.dart';
 import 'package:hojaty/features/radio/presentation/pages/surah_audio_page.dart';
+import 'package:hojaty/features/zakat/presentation/pages/zakat_screen.dart';
 
 class AppRoutes {
   static const String splash = '/';
@@ -103,6 +104,7 @@ class AppRoutes {
   static const String hifzSurahRoad = '/hifz-surah-road';
   static const String hifzStation = '/hifz-station';
   static const String hifzRecitation = '/hifz-recitation';
+  static const String zakat = '/zakat';
 }
 
 class AppRouter {
@@ -431,6 +433,11 @@ class AppRouter {
         final args = settings.arguments as HifzRecitationRouteArgs;
         return MaterialPageRoute(
           builder: (_) => HifzRecitationSessionScreen(args: args),
+          settings: settings,
+        );
+      case AppRoutes.zakat:
+        return MaterialPageRoute(
+          builder: (_) => const ZakatScreen(),
           settings: settings,
         );
       default:
