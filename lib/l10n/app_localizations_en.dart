@@ -1941,6 +1941,18 @@ class AppLocalizationsEn extends AppLocalizations {
       '3. Choose your preferred size and tap Add Widget.';
 
   @override
+  String get homeWidgetGuideStep1Macos =>
+      '1. Right-click on your Mac Desktop and choose Edit Widgets.';
+
+  @override
+  String get homeWidgetGuideStep2Macos =>
+      '2. Search for \"Hojaty\" in the widget gallery.';
+
+  @override
+  String get homeWidgetGuideStep3Macos =>
+      '3. Drag the Prayer Times widget onto your Desktop or Notification Center.';
+
+  @override
   String get azanSettingsShowcaseTitle => 'Customize Adhan & Alerts';
 
   @override

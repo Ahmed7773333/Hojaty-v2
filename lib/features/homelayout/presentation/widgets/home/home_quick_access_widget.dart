@@ -17,47 +17,105 @@ class HomeQuickAccessWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20.w),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            context.strings.quickAccess,
-            style: context.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-              fontSize: 18.sp,
-            ),
-          ),
-          14.ver,
-          const HomeQuranQuickAccessCard(),
-          12.ver,
-          const IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final isWide = constraints.maxWidth >= 720;
+
+          if (isWide) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(child: HomeOccasionQuickAccessCard()),
-                SizedBox(width: 12),
-                Expanded(child: HomeAthkarQuickAccessCard()),
+                Text(
+                  context.strings.quickAccess,
+                  style: context.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 18.sp,
+                  ),
+                ),
+                14.ver,
+                const IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(child: HomeQuranQuickAccessCard()),
+                      SizedBox(width: 14),
+                      Expanded(child: HomeHojatyAiQuickAccessCard()),
+                    ],
+                  ),
+                ),
+                14.ver,
+                const IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(child: HomeOccasionQuickAccessCard()),
+                      SizedBox(width: 12),
+                      Expanded(child: HomeAthkarQuickAccessCard()),
+                      SizedBox(width: 12),
+                      Expanded(child: HomeRadioQuickAccessCard()),
+                      SizedBox(width: 12),
+                      Expanded(child: HomeSebhaQuickAccessCard()),
+                    ],
+                  ),
+                ),
+                14.ver,
+                const IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(child: HomeHadithQuickAccessCard()),
+                      SizedBox(width: 14),
+                      Expanded(child: HomeZakatQuickAccessCard()),
+                    ],
+                  ),
+                ),
               ],
-            ),
-          ),
-          12.ver,
-          const IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: HomeRadioQuickAccessCard()),
-                SizedBox(width: 12),
-                Expanded(child: HomeSebhaQuickAccessCard()),
-              ],
-            ),
-          ),
-          12.ver,
-          const HomeHadithQuickAccessCard(),
-          12.ver,
-          const HomeZakatQuickAccessCard(),
-          12.ver,
-          const HomeHojatyAiQuickAccessCard(),
-        ],
+            );
+          }
+
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                context.strings.quickAccess,
+                style: context.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 18.sp,
+                ),
+              ),
+              14.ver,
+              const HomeQuranQuickAccessCard(),
+              12.ver,
+              const IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(child: HomeOccasionQuickAccessCard()),
+                    SizedBox(width: 12),
+                    Expanded(child: HomeAthkarQuickAccessCard()),
+                  ],
+                ),
+              ),
+              12.ver,
+              const IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(child: HomeRadioQuickAccessCard()),
+                    SizedBox(width: 12),
+                    Expanded(child: HomeSebhaQuickAccessCard()),
+                  ],
+                ),
+              ),
+              12.ver,
+              const HomeHadithQuickAccessCard(),
+              12.ver,
+              const HomeZakatQuickAccessCard(),
+              12.ver,
+              const HomeHojatyAiQuickAccessCard(),
+            ],
+          );
+        },
       ),
     );
   }

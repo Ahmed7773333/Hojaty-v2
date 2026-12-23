@@ -109,7 +109,8 @@ class RagDatabaseService {
     }
 
     // 4. If asset pack is on-demand and download is needed
-    if (!info.isDownloaded && (Platform.isAndroid || Platform.isIOS)) {
+    if (!info.isDownloaded &&
+        (Platform.isAndroid || Platform.isIOS || Platform.isMacOS)) {
       debugPrint('RagDatabaseService [PROD]: Asset pack "hojaty_rag" is not yet downloaded. Requesting download...');
       final started = await PlayAssetDeliveryService.startDownload('hojaty_rag');
       if (started) {

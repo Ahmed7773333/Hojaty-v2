@@ -33,7 +33,7 @@ class LocalNotificationService {
     if (!isSupportedPlatform) return;
     try {
       log('Initializing Native LocalNotificationService...');
-      if (Platform.isAndroid || Platform.isIOS) {
+      if (isSupportedPlatform) {
         await _notifChannel.invokeMethod('init');
 
         _flipChannel.setMethodCallHandler((call) async {
@@ -43,7 +43,7 @@ class LocalNotificationService {
           }
         });
 
-        if (Platform.isIOS) {
+        if (Platform.isIOS || Platform.isMacOS) {
           await requestPermission();
         }
       }
@@ -57,11 +57,8 @@ class LocalNotificationService {
   static Future<bool> requestPermission() async {
     if (!isSupportedPlatform) return false;
     try {
-      if (Platform.isAndroid || Platform.isIOS) {
-        final res = await _notifChannel.invokeMethod<bool>('requestPermission');
-        return res ?? true;
-      }
-      return true;
+      final res = await _notifChannel.invokeMethod<bool>('requestPermission');
+      return res ?? true;
     } catch (e) {
       log('Error requesting permissions: $e');
       return false;
@@ -70,7 +67,7 @@ class LocalNotificationService {
 
   /// Stop all playing alarm/notification audio
   static Future<void> stopAllAudio() async {
-    if (!Platform.isAndroid && !Platform.isIOS) return;
+    if (!isSupportedPlatform) return;
     try {
       await _notifChannel.invokeMethod('stopAllAudio');
     } catch (_) {}
@@ -146,7 +143,7 @@ class LocalNotificationService {
           } catch (_) {}
         }
 
-        if (Platform.isAndroid || Platform.isIOS) {
+        if (isSupportedPlatform) {
           await _notifChannel.invokeMethod('schedulePrayer', {
             'id': id,
             'triggerTimeMillis': targetTime.millisecondsSinceEpoch,
@@ -199,7 +196,7 @@ class LocalNotificationService {
   static Future<void> cancelPrayerNotifications() async {
     if (!isSupportedPlatform) return;
     try {
-      if (Platform.isAndroid || Platform.isIOS) {
+      if (isSupportedPlatform) {
         await _notifChannel.invokeMethod('cancelAllPrayers');
         await _notifChannel.invokeMethod('cancelAllPrePrayers');
       }
@@ -239,7 +236,7 @@ class LocalNotificationService {
           ? 'حان الآن وقت صلاة الظهر - حي على الصلاة'
           : 'It is now time for Dhuhr prayer - Come to prayer';
 
-      if (Platform.isAndroid || Platform.isIOS) {
+      if (isSupportedPlatform) {
         await _notifChannel.invokeMethod('showTestNotification', {
           'isFullAdhan': isFullAdhan,
           'soundId': isFullAdhan ? effectiveSoundId : 'short_reminder',
@@ -275,7 +272,7 @@ class LocalNotificationService {
           ? 'فاضل $minutes دقائق على صلاة $prayerName، استعد للصلاة'
           : 'Remaining $minutes minutes until $prayerName prayer. Prepare for prayer.';
 
-      if (Platform.isAndroid || Platform.isIOS) {
+      if (isSupportedPlatform) {
         await _notifChannel.invokeMethod('showTestPreAdhanNotification', {
           'title': title,
           'body': body,
@@ -295,7 +292,7 @@ class LocalNotificationService {
   }) async {
     if (!isSupportedPlatform) return;
     try {
-      if (Platform.isAndroid || Platform.isIOS) {
+      if (isSupportedPlatform) {
         await _notifChannel.invokeMethod('scheduleSalawat', {
           'enabled': enabled,
           'intervalMinutes': intervalMinutes,
@@ -323,7 +320,7 @@ class LocalNotificationService {
   }) async {
     if (!isSupportedPlatform) return;
     try {
-      if (!Platform.isAndroid && !Platform.isIOS) return;
+      if (!isSupportedPlatform) return;
 
       if (!enabled) {
         await _notifChannel.invokeMethod('scheduleAyahReminder', {
@@ -390,7 +387,7 @@ class LocalNotificationService {
           ? 'اللهم صلِّ وسلِّم وبارك على سيدنا محمد وعلى آله وصحبه أجمعين'
           : 'O Allah, bestow peace and blessings upon our Master Muhammad';
 
-      if (Platform.isAndroid || Platform.isIOS) {
+      if (isSupportedPlatform) {
         await _notifChannel.invokeMethod('showTestSalawatNotification', {
           'title': title,
           'body': body,
@@ -436,7 +433,7 @@ class LocalNotificationService {
               ? 'غداً يوافق ${occasion.title} (${occasion.hijriDate})'
               : 'Tomorrow is ${occasion.title} (${occasion.hijriDate})';
 
-          if (Platform.isAndroid || Platform.isIOS) {
+          if (isSupportedPlatform) {
             await _notifChannel.invokeMethod('scheduleOccasion', {
               'id': id * 10 + 1,
               'triggerTimeMillis': dayBeforeTime.millisecondsSinceEpoch,
@@ -462,7 +459,7 @@ class LocalNotificationService {
               ? 'كل عام وأنتم بخير بمناسبة ${occasion.title}'
               : 'Blessed ${occasion.title} to you and your family';
 
-          if (Platform.isAndroid || Platform.isIOS) {
+          if (isSupportedPlatform) {
             await _notifChannel.invokeMethod('scheduleOccasion', {
               'id': id * 10 + 2,
               'triggerTimeMillis': morningTime.millisecondsSinceEpoch,
@@ -482,7 +479,7 @@ class LocalNotificationService {
   static Future<void> cancelOccasionNotifications() async {
     if (!isSupportedPlatform) return;
     try {
-      if (Platform.isAndroid || Platform.isIOS) {
+      if (isSupportedPlatform) {
         await _notifChannel.invokeMethod('cancelAllOccasions');
       }
       log('Occasion notifications cancelled.');
@@ -502,7 +499,7 @@ class LocalNotificationService {
     if (!isSupportedPlatform) return;
     if (!triggerTime.isAfter(DateTime.now())) return;
     try {
-      if (Platform.isAndroid || Platform.isIOS) {
+      if (isSupportedPlatform) {
         await _notifChannel.invokeMethod('scheduleHifz', {
           'id': id,
           'triggerTimeMillis': triggerTime.millisecondsSinceEpoch,
@@ -520,7 +517,7 @@ class LocalNotificationService {
   static Future<void> cancelHifzNotifications() async {
     if (!isSupportedPlatform) return;
     try {
-      if (Platform.isAndroid || Platform.isIOS) {
+      if (isSupportedPlatform) {
         await _notifChannel.invokeMethod('cancelAllHifz');
       }
     } catch (e) {

@@ -39,12 +39,32 @@ class ScreenUtil {
     designHeight = designH;
     _screenWidth = mq.width;
     _screenHeight = mq.height;
-    _scaleWidth = _screenWidth / designWidth;
-    _scaleHeight = _screenHeight / designHeight;
-    // text scaling uses the smaller scale (keeps fonts proportional)
-    _scaleText = math.min(_scaleWidth, _scaleHeight);
+    _recomputeScales();
     _inited = true;
   }
+
+  static void _recomputeScales() {
+    // On wide/desktop windows (> 540 logical px), cap the reference canvas so
+    // mobile `.w/.h/.sp/.r` tokens remain proportional instead of stretching 3-4x.
+    if (_screenWidth > 540.0) {
+      final effectiveWidth = math.min(_screenWidth, 430.0);
+      final effectiveHeight = math.min(_screenHeight, 932.0);
+      _scaleWidth = (effectiveWidth / designWidth).clamp(0.85, 1.18);
+      _scaleHeight = (effectiveHeight / designHeight).clamp(0.85, 1.18);
+      _scaleText = math.min(_scaleWidth, _scaleHeight);
+    } else {
+      _scaleWidth = _screenWidth / designWidth;
+      _scaleHeight = _screenHeight / designHeight;
+      // text scaling uses the smaller scale (keeps fonts proportional)
+      _scaleText = math.min(_scaleWidth, _scaleHeight);
+    }
+  }
+
+  /// Exposed for unit testing and desktop layout checks.
+  static bool get isCompact => screenWidth < 600.0;
+  static bool get isMedium => screenWidth >= 600.0 && screenWidth < 1024.0;
+  static bool get isExpanded => screenWidth >= 1024.0;
+  static bool get isDesktopLayout => screenWidth >= 760.0;
 
   // ensure initialized; try to init from navigatorKey if not done.
   static void _ensureInit() {
@@ -59,9 +79,7 @@ class ScreenUtil {
       if (physical.isEmpty) return;
       _screenWidth = physical.width / window.devicePixelRatio;
       _screenHeight = physical.height / window.devicePixelRatio;
-      _scaleWidth = _screenWidth / designWidth;
-      _scaleHeight = _screenHeight / designHeight;
-      _scaleText = math.min(_scaleWidth, _scaleHeight);
+      _recomputeScales();
       _inited = true;
     }
   }

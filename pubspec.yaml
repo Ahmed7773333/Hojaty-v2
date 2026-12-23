@@ -84,6 +84,9 @@ flutter:
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
+  macos:
+    generate: true
+    image_path: "assets/icons/logo.png"
   adaptive_icon_background: "#f7f6f0"
   adaptive_icon_foreground_inset: 10
   adaptive_icon_foreground: "assets/icons/logo.png"

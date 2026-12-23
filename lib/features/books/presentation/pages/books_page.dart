@@ -207,38 +207,52 @@ class _BooksPageState extends State<BooksPage> {
                     );
                   }
 
-                  return GridView.builder(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                      vertical: 8.h,
-                    ),
-                    itemCount: books.length,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      crossAxisSpacing: 12.w,
-                      mainAxisSpacing: 12.h,
-                      childAspectRatio: 0.72,
-                    ),
-                    itemBuilder: (context, index) {
-                      final book = books[index];
-                      final progress = kDebugMode
-                          ? BookDownloadProgress(
-                              bookId: book.id,
-                              status: BookDownloadStatus.downloaded,
-                              progress: 1.0,
-                              localFilePath:
-                                  book.category == BookCategory.ibnBaz
-                                  ? 'assets/debug/elbaz/${book.assetName}'
-                                  : 'assets/debug/${book.assetName}',
+                  return LayoutBuilder(
+                    builder: (context, constraints) {
+                      final isWide = constraints.maxWidth >= 560;
+                      final gridDelegate = isWide
+                          ? const SliverGridDelegateWithMaxCrossAxisExtent(
+                              maxCrossAxisExtent: 230,
+                              childAspectRatio: 0.74,
+                              crossAxisSpacing: 14,
+                              mainAxisSpacing: 14,
                             )
-                          : state.getDownloadStatus(book.id);
+                          : SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              crossAxisSpacing: 12.w,
+                              mainAxisSpacing: 12.h,
+                              childAspectRatio: 0.72,
+                            );
 
-                      return BookCardWidget(
-                        book: book,
-                        downloadProgress: progress,
-                        onTap: () => _onBookCardTap(context, book),
-                        onDownload: () => _onDownload(book),
-                        onDelete: () => _onDelete(book),
+                      return GridView.builder(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 16.w,
+                          vertical: 8.h,
+                        ),
+                        itemCount: books.length,
+                        gridDelegate: gridDelegate,
+                        itemBuilder: (context, index) {
+                          final book = books[index];
+                          final progress = kDebugMode
+                              ? BookDownloadProgress(
+                                  bookId: book.id,
+                                  status: BookDownloadStatus.downloaded,
+                                  progress: 1.0,
+                                  localFilePath:
+                                      book.category == BookCategory.ibnBaz
+                                      ? 'assets/debug/elbaz/${book.assetName}'
+                                      : 'assets/debug/${book.assetName}',
+                                )
+                              : state.getDownloadStatus(book.id);
+
+                          return BookCardWidget(
+                            book: book,
+                            downloadProgress: progress,
+                            onTap: () => _onBookCardTap(context, book),
+                            onDownload: () => _onDownload(book),
+                            onDelete: () => _onDelete(book),
+                          );
+                        },
                       );
                     },
                   );

@@ -126,12 +126,15 @@ class PlayAssetDeliveryService {
     return _progressController.stream;
   }
 
+  static bool get _isNativeAssetDeliveryPlatform =>
+      Platform.isAndroid || Platform.isIOS || Platform.isMacOS;
+
   /// Checks the current status of an asset pack (e.g. 'quran_hafs').
   static Future<AssetPackInfo> getAssetPackStatus(String packName) async {
     _initHandler();
 
-    if (!Platform.isAndroid && !Platform.isIOS) {
-      // On non-supported platforms (e.g. desktop), consider ready if dev assets or fallback exist
+    if (!_isNativeAssetDeliveryPlatform) {
+      // On non-supported platforms (e.g. Windows/Linux), consider ready if dev assets or fallback exist
       return AssetPackInfo(
         packName: packName,
         status: AssetPackStateStatus.completed,
@@ -159,10 +162,10 @@ class PlayAssetDeliveryService {
     );
   }
 
-  /// Initiates fetching/downloading an on-demand asset pack from Google Play or Apple ODR.
+  /// Initiates fetching/downloading an on-demand asset pack from Google Play, Apple ODR, or macOS Background Assets.
   static Future<bool> startDownload(String packName) async {
     _initHandler();
-    if (!Platform.isAndroid && !Platform.isIOS) return true;
+    if (!_isNativeAssetDeliveryPlatform) return true;
 
     try {
       final bool? success = await _channel.invokeMethod<bool>('startDownload', {
@@ -178,7 +181,7 @@ class PlayAssetDeliveryService {
   /// Cancels an active asset pack download.
   static Future<bool> cancelDownload(String packName) async {
     _initHandler();
-    if (!Platform.isAndroid && !Platform.isIOS) return true;
+    if (!_isNativeAssetDeliveryPlatform) return true;
 
     try {
       final bool? success = await _channel.invokeMethod<bool>(
@@ -195,7 +198,7 @@ class PlayAssetDeliveryService {
   /// Removes/deletes an installed asset pack to free up storage space.
   static Future<bool> removeAssetPack(String packName) async {
     _initHandler();
-    if (!Platform.isAndroid && !Platform.isIOS) return true;
+    if (!_isNativeAssetDeliveryPlatform) return true;
 
     try {
       final bool? success = await _channel.invokeMethod<bool>('removeAssetPack', {
@@ -210,7 +213,7 @@ class PlayAssetDeliveryService {
 
   /// Returns the absolute directory path where the asset pack is installed, or null.
   static Future<String?> getAssetPackPath(String packName) async {
-    if (!Platform.isAndroid && !Platform.isIOS) return null;
+    if (!_isNativeAssetDeliveryPlatform) return null;
     try {
       return await _channel.invokeMethod<String>('getAssetPackPath', {
         'packName': packName,
@@ -221,9 +224,9 @@ class PlayAssetDeliveryService {
     }
   }
 
-  /// Opens a local PDF file using native viewer (Android Intent.ACTION_VIEW or iOS UIDocumentInteractionController).
+  /// Opens a local PDF file using native viewer (Android Intent, iOS UIDocumentInteractionController, or macOS NSWorkspace).
   static Future<bool> openPdf(String filePath) async {
-    if (!Platform.isAndroid && !Platform.isIOS) return false;
+    if (!_isNativeAssetDeliveryPlatform) return false;
     try {
       final bool? success = await _channel.invokeMethod<bool>('openPdf', {
         'filePath': filePath,

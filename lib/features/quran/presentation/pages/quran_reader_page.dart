@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hojaty/features/quran/constants/quran_text_helper.dart';
@@ -95,10 +96,33 @@ class _QuranReaderPageState extends State<QuranReaderPage> {
   Widget build(BuildContext context) {
     final isDark = context.isDark;
 
-    return Scaffold(
-      backgroundColor: isDark
-          ? AppColors.mushafNightBackground
-          : AppColors.mushafLightBackground,
+    return CallbackShortcuts(
+      bindings: <ShortcutActivator, VoidCallback>{
+        const SingleActivator(LogicalKeyboardKey.arrowLeft): () {
+          final bloc = context.read<QuranBloc>();
+          final next = (bloc.state.currentPage + 1).clamp(1, 604);
+          bloc.add(JumpToPageEvent(next));
+        },
+        const SingleActivator(LogicalKeyboardKey.arrowRight): () {
+          final bloc = context.read<QuranBloc>();
+          final prev = (bloc.state.currentPage - 1).clamp(1, 604);
+          bloc.add(JumpToPageEvent(prev));
+        },
+        const SingleActivator(LogicalKeyboardKey.space): () {
+          context.read<QuranBloc>().add(const ToggleOverlayEvent());
+        },
+        const SingleActivator(LogicalKeyboardKey.escape): () {
+          if (Navigator.of(context).canPop()) {
+            Navigator.of(context).pop();
+          }
+        },
+      },
+      child: Focus(
+        autofocus: true,
+        child: Scaffold(
+          backgroundColor: isDark
+              ? AppColors.mushafNightBackground
+              : AppColors.mushafLightBackground,
       body: BlocListener<QuranBloc, QuranState>(
         listenWhen: (prev, curr) =>
             curr.status == QuranStatus.error &&
@@ -288,6 +312,8 @@ class _QuranReaderPageState extends State<QuranReaderPage> {
           },
         ),
       ),
-    );
+    ),
+  ),
+);
   }
 }

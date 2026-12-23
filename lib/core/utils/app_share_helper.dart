@@ -15,7 +15,7 @@ class AppShareHelper {
   static const String companyWebsiteUrl = 'https://saddaq.com';
 
   static String get appStoreUrl {
-    if (Platform.isIOS) {
+    if (Platform.isIOS || Platform.isMacOS) {
       return iosAppStoreUrl;
     }
     return androidPlayStoreUrl;

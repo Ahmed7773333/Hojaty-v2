@@ -41,21 +41,46 @@ class _QuranTabViewState extends State<QuranTabView> {
           children: [
           const QuranTabHeaderWidget(),
           Expanded(
-            child: ListView.separated(
-              padding: EdgeInsets.fromLTRB(
-                20.w,
-                16.h,
-                20.w,
-                16.h + MediaQuery.paddingOf(context).bottom,
-              ),
-              itemCount: QiratType.values.length,
-              separatorBuilder: (_, __) => 12.ver,
-              itemBuilder: (context, index) {
-                final qirat = QiratType.values[index];
-                return QuranQiratCardWidget(qirat: qirat);
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final isWide = constraints.maxWidth >= 760;
+                final padding = EdgeInsets.fromLTRB(
+                  20.w,
+                  16.h,
+                  20.w,
+                  16.h + MediaQuery.paddingOf(context).bottom,
+                );
+
+                if (isWide) {
+                  return GridView.builder(
+                    padding: padding,
+                    itemCount: QiratType.values.length,
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          mainAxisExtent: 122,
+                          crossAxisSpacing: 14,
+                          mainAxisSpacing: 14,
+                        ),
+                    itemBuilder: (context, index) {
+                      final qirat = QiratType.values[index];
+                      return QuranQiratCardWidget(qirat: qirat);
+                    },
+                  );
+                }
+
+                return ListView.separated(
+                  padding: padding,
+                  itemCount: QiratType.values.length,
+                  separatorBuilder: (_, __) => 12.ver,
+                  itemBuilder: (context, index) {
+                    final qirat = QiratType.values[index];
+                    return QuranQiratCardWidget(qirat: qirat);
+                  },
+                );
               },
             ),
-            ),
+          ),
           ],
         ),
       ),

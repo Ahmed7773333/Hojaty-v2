@@ -1,0 +1,159 @@
+name: macOS TestFlight Deployment
+
+on:
+  push:
+    branches: [ dev, zakah ]
+  workflow_dispatch:
+
+concurrency:
+  group: macos-testflight-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build_and_upload:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Validate required secrets
+        env:
+          GEMINI_KEYS: ${{ secrets.GEMINI_KEYS }}
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_KEY_BASE64 }}
+          MACOS_APP_DIST_CERT_BASE64: ${{ secrets.MACOS_APP_DIST_CERT_BASE64 }}
+          MACOS_APP_DIST_CERT_PASSWORD: ${{ secrets.MACOS_APP_DIST_CERT_PASSWORD }}
+          MACOS_INSTALLER_CERT_BASE64: ${{ secrets.MACOS_INSTALLER_CERT_BASE64 }}
+          MACOS_INSTALLER_CERT_PASSWORD: ${{ secrets.MACOS_INSTALLER_CERT_PASSWORD }}
+          MACOS_APP_PROFILE_BASE64: ${{ secrets.MACOS_APP_PROFILE_BASE64 }}
+          MACOS_DOWNLOADER_PROFILE_BASE64: ${{ secrets.MACOS_DOWNLOADER_PROFILE_BASE64 }}
+          MACOS_WIDGET_PROFILE_BASE64: ${{ secrets.MACOS_WIDGET_PROFILE_BASE64 }}
+        run: |
+          missing=0
+          for var in \
+            GEMINI_KEYS \
+            APP_STORE_CONNECT_KEY_ID \
+            APP_STORE_CONNECT_ISSUER_ID \
+            APP_STORE_CONNECT_KEY_BASE64 \
+            MACOS_APP_DIST_CERT_BASE64 \
+            MACOS_APP_DIST_CERT_PASSWORD \
+            MACOS_INSTALLER_CERT_BASE64 \
+            MACOS_INSTALLER_CERT_PASSWORD \
+            MACOS_APP_PROFILE_BASE64 \
+            MACOS_DOWNLOADER_PROFILE_BASE64 \
+            MACOS_WIDGET_PROFILE_BASE64; do
+            if [ -z "${!var}" ]; then
+              echo "🚨 Missing GitHub Secret: $var"
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            exit 1
+          fi
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+          working-directory: macos
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Flutter Pub Get
+        run: flutter pub get
+
+      - name: Generate api_keys.json from GitHub Secrets
+        env:
+          GEMINI_KEYS: ${{ secrets.GEMINI_KEYS }}
+        run: |
+          CLEAN_KEYS=$(printf '%s' "$GEMINI_KEYS" | tr '\r\n' ',' | tr -d '[:space:]' | tr -s ',' | sed 's/^,//; s/,$//')
+          if [ -z "$CLEAN_KEYS" ]; then
+            echo "🚨 Error: GEMINI_KEYS secret is empty or not set in GitHub Secrets!"
+            exit 1
+          fi
+          jq -n --arg keys "$CLEAN_KEYS" '{"GEMINI_KEYS": $keys}' > api_keys.json
+
+      - name: Install macOS Distribution & Installer Certificates and Provisioning Profiles
+        env:
+          MACOS_APP_DIST_CERT_BASE64: ${{ secrets.MACOS_APP_DIST_CERT_BASE64 }}
+          MACOS_APP_DIST_CERT_PASSWORD: ${{ secrets.MACOS_APP_DIST_CERT_PASSWORD }}
+          MACOS_INSTALLER_CERT_BASE64: ${{ secrets.MACOS_INSTALLER_CERT_BASE64 }}
+          MACOS_INSTALLER_CERT_PASSWORD: ${{ secrets.MACOS_INSTALLER_CERT_PASSWORD }}
+          MACOS_APP_PROFILE_BASE64: ${{ secrets.MACOS_APP_PROFILE_BASE64 }}
+          MACOS_DOWNLOADER_PROFILE_BASE64: ${{ secrets.MACOS_DOWNLOADER_PROFILE_BASE64 }}
+          MACOS_WIDGET_PROFILE_BASE64: ${{ secrets.MACOS_WIDGET_PROFILE_BASE64 }}
+        run: |
+          set -euo pipefail
+
+          KEYCHAIN_PATH="$RUNNER_TEMP/build.keychain-db"
+          KEYCHAIN_PASSWORD="$(openssl rand -base64 32)"
+          APP_CERT_PATH="$RUNNER_TEMP/macos_app_dist.p12"
+          INSTALLER_CERT_PATH="$RUNNER_TEMP/macos_installer_dist.p12"
+
+          printf '%s' "$MACOS_APP_DIST_CERT_BASE64" | tr -d '[:space:]' | base64 --decode > "$APP_CERT_PATH"
+          printf '%s' "$MACOS_INSTALLER_CERT_BASE64" | tr -d '[:space:]' | base64 --decode > "$INSTALLER_CERT_PATH"
+
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security import "$APP_CERT_PATH" -P "$MACOS_APP_DIST_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security import "$INSTALLER_CERT_PATH" -P "$MACOS_INSTALLER_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security list-keychains -d user -s "$KEYCHAIN_PATH" $(security list-keychains -d user | tr -d '"')
+          security default-keychain -d user -s "$KEYCHAIN_PATH"
+          security find-identity -v -p codesigning "$KEYCHAIN_PATH"
+          rm -f "$APP_CERT_PATH" "$INSTALLER_CERT_PATH"
+
+          # Install into both legacy and modern Xcode macOS provisioning profile directories
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          mkdir -p "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
+
+          install_profile() {
+            local b64="$1"
+            local env_name="$2"
+            local tmp_profile tmp_plist uuid name
+            tmp_profile="$(mktemp "$RUNNER_TEMP/profile.XXXXXX.provisionprofile")"
+            tmp_plist="$(mktemp "$RUNNER_TEMP/profile.XXXXXX.plist")"
+
+            printf '%s' "$b64" | tr -d '[:space:]' | base64 --decode > "$tmp_profile"
+            security cms -D -i "$tmp_profile" > "$tmp_plist"
+            uuid="$(/usr/libexec/PlistBuddy -c "Print :UUID" "$tmp_plist")"
+            name="$(/usr/libexec/PlistBuddy -c "Print :Name" "$tmp_plist")"
+
+            cp "$tmp_profile" "$HOME/Library/MobileDevice/Provisioning Profiles/${uuid}.provisionprofile"
+            cp "$tmp_profile" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles/${uuid}.provisionprofile"
+            rm -f "$tmp_profile" "$tmp_plist"
+
+            echo "Installed macOS profile for $env_name: $name ($uuid)"
+            printf '%s=%s\n' "$env_name" "$name" >> "$GITHUB_ENV"
+          }
+
+          install_profile "$MACOS_APP_PROFILE_BASE64" "MACOS_APP_PROFILE_NAME"
+          install_profile "$MACOS_DOWNLOADER_PROFILE_BASE64" "MACOS_DOWNLOADER_PROFILE_NAME"
+          install_profile "$MACOS_WIDGET_PROFILE_BASE64" "MACOS_WIDGET_PROFILE_NAME"
+
+      - name: Run Fastlane
+        env:
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_BASE64: ${{ secrets.APP_STORE_CONNECT_KEY_BASE64 }}
+        run: |
+          cd macos
+          bundle exec fastlane mac deploy
+
+      - name: Clean up signing artifacts
+        if: always()
+        run: |
+          security delete-keychain "$RUNNER_TEMP/build.keychain-db" 2>/dev/null || true
+          rm -f api_keys.json
+          rm -rf "$HOME/Library/MobileDevice/Provisioning Profiles"/*.provisionprofile
+          rm -rf "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"/*.provisionprofile

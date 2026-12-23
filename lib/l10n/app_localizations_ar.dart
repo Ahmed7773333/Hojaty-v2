@@ -1922,6 +1922,18 @@ class AppLocalizationsAr extends AppLocalizations {
       '3. اختر الحجم المناسب واضغط «إضافة أداة» (Add Widget).';
 
   @override
+  String get homeWidgetGuideStep1Macos =>
+      '1. اضغط بزر الفأرة الأيمن على سطح المكتب واختر «تعديل الأدوات» (Edit Widgets).';
+
+  @override
+  String get homeWidgetGuideStep2Macos =>
+      '2. ابحث عن «حُجَّتي» في قائمة الأدوات.';
+
+  @override
+  String get homeWidgetGuideStep3Macos =>
+      '3. اسحب ويدجت «مواقيت الصلاة» وضعها على سطح المكتب أو في مركز الإشعارات.';
+
+  @override
   String get azanSettingsShowcaseTitle => 'تخصيص الأذان والتنبيهات';
 
   @override

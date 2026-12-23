@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:hojaty/core/utils/app_colors.dart';
 import 'package:hojaty/core/utils/extensions/context_extensions.dart';
@@ -19,7 +21,7 @@ class HojatyAiBotBubbleWidget extends StatelessWidget {
       alignment: AlignmentDirectional.centerStart,
       child: Container(
         constraints: BoxConstraints(
-          maxWidth: MediaQuery.of(context).size.width * 0.88,
+          maxWidth: math.min(MediaQuery.sizeOf(context).width * 0.88, 680.0),
         ),
         margin: EdgeInsets.only(bottom: 14.h),
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),

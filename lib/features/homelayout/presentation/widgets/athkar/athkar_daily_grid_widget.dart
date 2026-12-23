@@ -15,22 +15,36 @@ class AthkarDailyGridWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      padding: EdgeInsets.zero,
-      itemCount: dailyCategories.length,
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: 12.w,
-        mainAxisSpacing: 12.h,
-        childAspectRatio: 1.15,
-      ),
-      itemBuilder: (context, index) {
-        final category = dailyCategories[index];
-        return AthkarCategoryCardWidget(
-          category: category,
-          onTap: () => onCategoryTap(category),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final isWide = constraints.maxWidth >= 560;
+        final delegate = isWide
+            ? const SliverGridDelegateWithMaxCrossAxisExtent(
+                maxCrossAxisExtent: 260,
+                mainAxisExtent: 158,
+                crossAxisSpacing: 14,
+                mainAxisSpacing: 14,
+              )
+            : SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 12.w,
+                mainAxisSpacing: 12.h,
+                childAspectRatio: 1.15,
+              );
+
+        return GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          padding: EdgeInsets.zero,
+          itemCount: dailyCategories.length,
+          gridDelegate: delegate,
+          itemBuilder: (context, index) {
+            final category = dailyCategories[index];
+            return AthkarCategoryCardWidget(
+              category: category,
+              onTap: () => onCategoryTap(category),
+            );
+          },
         );
       },
     );

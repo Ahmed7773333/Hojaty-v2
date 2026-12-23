@@ -3632,6 +3632,24 @@ abstract class AppLocalizations {
   /// **'3. Choose your preferred size and tap Add Widget.'**
   String get homeWidgetGuideStep3Ios;
 
+  /// No description provided for @homeWidgetGuideStep1Macos.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Right-click on your Mac Desktop and choose Edit Widgets.'**
+  String get homeWidgetGuideStep1Macos;
+
+  /// No description provided for @homeWidgetGuideStep2Macos.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Search for \"Hojaty\" in the widget gallery.'**
+  String get homeWidgetGuideStep2Macos;
+
+  /// No description provided for @homeWidgetGuideStep3Macos.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Drag the Prayer Times widget onto your Desktop or Notification Center.'**
+  String get homeWidgetGuideStep3Macos;
+
   /// No description provided for @azanSettingsShowcaseTitle.
   ///
   /// In en, this message translates to:

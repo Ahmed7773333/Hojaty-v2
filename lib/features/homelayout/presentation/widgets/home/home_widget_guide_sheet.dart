@@ -13,7 +13,14 @@ class HomeWidgetGuideSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = context.isDark;
     final isIos = !kIsWeb && Platform.isIOS;
-    final steps = isIos
+    final isMacOS = !kIsWeb && Platform.isMacOS;
+    final steps = isMacOS
+        ? [
+            context.strings.homeWidgetGuideStep1Macos,
+            context.strings.homeWidgetGuideStep2Macos,
+            context.strings.homeWidgetGuideStep3Macos,
+          ]
+        : isIos
         ? [
             context.strings.homeWidgetGuideStep1Ios,
             context.strings.homeWidgetGuideStep2Ios,

@@ -20,7 +20,10 @@ class LiquidGlassAmbientPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
 
-    canvas.drawColor(baseColor, BlendMode.src);
+    final bounds = Offset.zero & size;
+    canvas.save();
+    canvas.clipRect(bounds);
+    canvas.drawRect(bounds, Paint()..color = baseColor);
 
     final shortest = size.shortestSide;
     _drawOrb(
@@ -41,6 +44,7 @@ class LiquidGlassAmbientPainter extends CustomPainter {
       radius: shortest * 0.85,
       color: bottomOrbColor,
     );
+    canvas.restore();
   }
 
   void _drawOrb({

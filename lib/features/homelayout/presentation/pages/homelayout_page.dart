@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,6 +21,7 @@ import 'package:hojaty/features/homelayout/presentation/widgets/athkar/athkar_gr
 import 'package:hojaty/features/homelayout/presentation/widgets/shared/app_upgrader_messages.dart';
 import 'package:hojaty/features/homelayout/presentation/widgets/shared/exit_app_dialog.dart';
 import 'package:hojaty/features/homelayout/presentation/widgets/home/home_bottom_nav_bar_widget.dart';
+import 'package:hojaty/features/homelayout/presentation/widgets/home/home_desktop_nav_rail_widget.dart';
 import 'package:hojaty/features/homelayout/presentation/widgets/home/home_dashboard_view.dart';
 import 'package:hojaty/hojaty_app.dart';
 import 'package:hojaty/shared/widgets/app_mini_player_widget.dart';
@@ -143,6 +146,165 @@ class _HomelayoutPageState extends State<HomelayoutPage>
           _visitedTabs[currentIndex] = true;
         }
 
+        final isMacOS = !kIsWeb && Platform.isMacOS;
+        final indexedBody = IndexedStack(
+          index: currentIndex,
+          children: [
+            for (int i = 0; i < _tabViews.length; i++)
+              _visitedTabs[i] ? _tabViews[i] : const SizedBox.shrink(),
+          ],
+        );
+
+        final adaptiveShell = LayoutBuilder(
+          builder: (context, constraints) {
+            final isDesktopWidth = constraints.maxWidth >= 760;
+            if (!isDesktopWidth) {
+              return Scaffold(
+                extendBody: context.isLiquidGlassEnabled,
+                body: indexedBody,
+                bottomNavigationBar: BackdropGroup(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const AppMiniPlayerWidget(),
+                      HomeBottomNavBarWidget(
+                        currentIndex: currentIndex,
+                        onTabSelected: (index) {
+                          context.read<HomelayoutBloc>().add(
+                            ChangeBottomNavTabEvent(index),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }
+
+            final isExtendedRail = constraints.maxWidth >= 1100;
+            return Scaffold(
+              body: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  HomeDesktopNavRailWidget(
+                    currentIndex: currentIndex,
+                    isExtended: isExtendedRail,
+                    onTabSelected: (index) {
+                      context.read<HomelayoutBloc>().add(
+                        ChangeBottomNavTabEvent(index),
+                      );
+                    },
+                  ),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(
+                                maxWidth: 1120,
+                              ),
+                              child: indexedBody,
+                            ),
+                          ),
+                        ),
+                        const AppMiniPlayerWidget(),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+
+        if (isMacOS) {
+          final strings = context.strings;
+          return PlatformMenuBar(
+            menus: [
+              PlatformMenu(
+                label: strings.anaOsalyTitle,
+                menus: [
+                  PlatformMenuItem(
+                    label: strings.navMore,
+                    shortcut: const SingleActivator(
+                      LogicalKeyboardKey.comma,
+                      meta: true,
+                    ),
+                    onSelected: () {
+                      context.read<HomelayoutBloc>().add(
+                        const ChangeBottomNavTabEvent(4),
+                      );
+                    },
+                  ),
+                  if (PlatformProvidedMenuItem.hasMenu(
+                    PlatformProvidedMenuItemType.quit,
+                  ))
+                    const PlatformProvidedMenuItem(
+                      type: PlatformProvidedMenuItemType.quit,
+                    ),
+                ],
+              ),
+              PlatformMenu(
+                label: strings.navHome,
+                menus: [
+                  PlatformMenuItem(
+                    label: strings.navHome,
+                    shortcut: const SingleActivator(
+                      LogicalKeyboardKey.digit1,
+                      meta: true,
+                    ),
+                    onSelected: () => context.read<HomelayoutBloc>().add(
+                      const ChangeBottomNavTabEvent(0),
+                    ),
+                  ),
+                  PlatformMenuItem(
+                    label: strings.navQuran,
+                    shortcut: const SingleActivator(
+                      LogicalKeyboardKey.digit2,
+                      meta: true,
+                    ),
+                    onSelected: () => context.read<HomelayoutBloc>().add(
+                      const ChangeBottomNavTabEvent(1),
+                    ),
+                  ),
+                  PlatformMenuItem(
+                    label: strings.navHifz,
+                    shortcut: const SingleActivator(
+                      LogicalKeyboardKey.digit3,
+                      meta: true,
+                    ),
+                    onSelected: () => context.read<HomelayoutBloc>().add(
+                      const ChangeBottomNavTabEvent(2),
+                    ),
+                  ),
+                  PlatformMenuItem(
+                    label: strings.navAthkar,
+                    shortcut: const SingleActivator(
+                      LogicalKeyboardKey.digit4,
+                      meta: true,
+                    ),
+                    onSelected: () => context.read<HomelayoutBloc>().add(
+                      const ChangeBottomNavTabEvent(3),
+                    ),
+                  ),
+                  PlatformMenuItem(
+                    label: strings.navMore,
+                    shortcut: const SingleActivator(
+                      LogicalKeyboardKey.digit5,
+                      meta: true,
+                    ),
+                    onSelected: () => context.read<HomelayoutBloc>().add(
+                      const ChangeBottomNavTabEvent(4),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+            child: adaptiveShell,
+          );
+        }
+
         return PopScope(
           canPop: false,
           onPopInvokedWithResult: (bool didPop, dynamic result) async {
@@ -164,32 +326,7 @@ class _HomelayoutPageState extends State<HomelayoutPage>
           child: UpgradeAlert(
             upgrader: _upgrader,
             barrierDismissible: true,
-            child: Scaffold(
-              extendBody: context.isLiquidGlassEnabled,
-              body: IndexedStack(
-                index: currentIndex,
-                children: [
-                  for (int i = 0; i < _tabViews.length; i++)
-                    _visitedTabs[i] ? _tabViews[i] : const SizedBox.shrink(),
-                ],
-              ),
-              bottomNavigationBar: BackdropGroup(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const AppMiniPlayerWidget(),
-                    HomeBottomNavBarWidget(
-                      currentIndex: currentIndex,
-                      onTabSelected: (index) {
-                        context.read<HomelayoutBloc>().add(
-                          ChangeBottomNavTabEvent(index),
-                        );
-                      },
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            child: adaptiveShell,
           ),
         );
       },

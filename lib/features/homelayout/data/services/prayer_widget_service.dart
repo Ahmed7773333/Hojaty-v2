@@ -1,8 +1,10 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:hojaty/features/homelayout/domain/entities/prayer_widget_data.dart';
 
@@ -13,6 +15,10 @@ class PrayerWidgetService {
   static const String iosWidgetName = 'HojatyPrayerWidget';
   static const String deepLinkScheme = 'hojaty';
   static const String deepLinkPrayerTimesHost = 'prayer_times';
+
+  static const MethodChannel _macOSWidgetChannel = MethodChannel(
+    'com.wolfdev.hojaty/macos_widget',
+  );
 
   static const String keyNextPrayerKey = 'prayer_key';
   static const String keyNextPrayerNameAr = 'next_prayer_name_ar';
@@ -26,14 +32,29 @@ class PrayerWidgetService {
   static const String keyIsInitialized = 'is_initialized';
 
   bool _isConfigured = false;
+  final StreamController<Uri?> _macOSClickController =
+      StreamController<Uri?>.broadcast();
 
-  bool get _isSupportedPlatform =>
+  bool get _isMobileWidgetPlatform =>
       !kIsWeb && (Platform.isAndroid || Platform.isIOS);
+
+  bool get _isMacOS => !kIsWeb && Platform.isMacOS;
+
+  bool get _isSupportedPlatform => _isMobileWidgetPlatform || _isMacOS;
 
   Future<void> _ensureConfigured() async {
     if (_isConfigured || !_isSupportedPlatform) return;
     if (Platform.isIOS) {
       await HomeWidget.setAppGroupId(appGroupId);
+    } else if (_isMacOS) {
+      _macOSWidgetChannel.setMethodCallHandler((call) async {
+        if (call.method == 'onWidgetClicked') {
+          final raw = call.arguments as String?;
+          if (raw != null && raw.isNotEmpty) {
+            _macOSClickController.add(Uri.tryParse(raw));
+          }
+        }
+      });
     }
     _isConfigured = true;
   }
@@ -46,6 +67,22 @@ class PrayerWidgetService {
       final scheduleJson = jsonEncode(
         data.schedule.map((slot) => slot.toJson()).toList(),
       );
+
+      if (_isMacOS) {
+        await _macOSWidgetChannel.invokeMethod<bool>('syncPrayerWidget', {
+          keyNextPrayerKey: data.nextPrayerKey,
+          keyNextPrayerNameAr: data.nextPrayerNameAr,
+          keyNextPrayerNameEn: data.nextPrayerNameEn,
+          keyNextPrayerTimeFormatted: data.nextPrayerTimeFormatted,
+          keyNextPrayerTimestampMs: data.nextPrayerTimestampMs,
+          keyLocationName: data.locationName,
+          keyHijriDate: data.hijriDate,
+          keyLanguage: data.language,
+          keyPrayerScheduleJson: scheduleJson,
+          keyIsInitialized: true,
+        });
+        return;
+      }
 
       await Future.wait([
         HomeWidget.saveWidgetData<String>(keyNextPrayerKey, data.nextPrayerKey),
@@ -85,6 +122,12 @@ class PrayerWidgetService {
     if (!_isSupportedPlatform) return null;
     try {
       await _ensureConfigured();
+      if (_isMacOS) {
+        final raw = await _macOSWidgetChannel.invokeMethod<String>(
+          'getInitialWidgetLaunchUri',
+        );
+        return (raw != null && raw.isNotEmpty) ? Uri.tryParse(raw) : null;
+      }
       return await HomeWidget.initiallyLaunchedFromHomeWidget();
     } catch (e) {
       log('PrayerWidgetService.getInitialWidgetLaunchUri error: $e');
@@ -95,6 +138,9 @@ class PrayerWidgetService {
   Stream<Uri?> get widgetClickStream {
     if (!_isSupportedPlatform) {
       return const Stream<Uri?>.empty();
+    }
+    if (_isMacOS) {
+      return _macOSClickController.stream;
     }
     return HomeWidget.widgetClicked;
   }

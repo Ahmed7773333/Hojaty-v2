@@ -146,7 +146,7 @@ class BooksRepository {
       return false;
     }
 
-    if (Platform.isAndroid || Platform.isIOS) {
+    if (Platform.isAndroid || Platform.isIOS || Platform.isMacOS) {
       final opened = await PlayAssetDeliveryService.openPdf(file.path);
       if (opened) return true;
       try {
@@ -154,7 +154,7 @@ class BooksRepository {
           ShareParams(
             files: [XFile(file.path)],
             text: book.titleAr,
-            sharePositionOrigin: Platform.isIOS
+            sharePositionOrigin: (Platform.isIOS || Platform.isMacOS)
                 ? const Rect.fromLTWH(0, 0, 1, 1)
                 : null,
           ),
@@ -166,13 +166,6 @@ class BooksRepository {
     } else if (Platform.isWindows) {
       try {
         await Process.run('cmd', ['/c', 'start', '', file.path]);
-        return true;
-      } catch (_) {
-        return false;
-      }
-    } else if (Platform.isMacOS) {
-      try {
-        await Process.run('open', [file.path]);
         return true;
       } catch (_) {
         return false;

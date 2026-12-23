@@ -646,12 +646,14 @@ class UserHiveHelper {
 
   static bool resolveDefaultLiquidGlassEnabled({
     required bool isIOS,
+    bool isMacOS = false,
     bool isWeb = false,
-  }) => !isWeb && isIOS;
+  }) => !isWeb && (isIOS || isMacOS);
 
   static bool getLiquidGlassEnabled() {
     final platformDefault = resolveDefaultLiquidGlassEnabled(
       isIOS: !kIsWeb && Platform.isIOS,
+      isMacOS: !kIsWeb && Platform.isMacOS,
       isWeb: kIsWeb,
     );
     try {
