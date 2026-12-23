@@ -284,19 +284,7 @@ final class BackgroundAssetDeliveryHandler: NSObject {
   }
 
   private func fetchAssetPack(packName: String) async throws -> AssetPack {
-    if #available(macOS 27.0, *) {
-      let manifest = try await AssetPackManager.shared.manifest
-      if let pack = manifest.assetPack(withID: packName) {
-        return pack
-      }
-      throw NSError(
-        domain: "com.wolfdev.hojaty.background_assets",
-        code: -2,
-        userInfo: [NSLocalizedDescriptionKey: "Asset pack '\(packName)' not found in manifest"]
-      )
-    } else {
-      return try await AssetPackManager.shared.assetPack(withID: packName)
-    }
+    return try await AssetPackManager.shared.assetPack(withID: packName)
   }
 
   // MARK: - Cancel
