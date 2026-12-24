@@ -331,13 +331,10 @@ final class BackgroundAssetDeliveryHandler: NSObject {
   }
 
   /// Maps internal pack name (e.g. `quran_hafs`, `book_elbaz_001`) to Apple's
-  /// reverse-DNS `assetPackID` format (`com.wolfdev.hojaty.pack.quran.hafs`)
-  /// because App Store Connect rejects underscores in asset pack identifiers.
+  /// allowed `assetPackID` format (`quran-hafs`, `book-elbaz-001`):
+  /// ITMS-91133 only allows Roman letters (A-Z, a-z), digits (0-9), and hyphens (-).
   private func assetPackID(for packName: String) -> String {
-    let suffix = packName
-      .lowercased()
-      .replacingOccurrences(of: "_", with: ".")
-    return "com.wolfdev.hojaty.pack.\(suffix)"
+    return packName.replacingOccurrences(of: "_", with: "-")
   }
 
   private var isManagedAssetPackRuntimeAvailable: Bool {

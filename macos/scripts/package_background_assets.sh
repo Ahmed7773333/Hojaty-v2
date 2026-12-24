@@ -50,8 +50,7 @@ for dir in "$REPO_ROOT"/android/quran_* "$REPO_ROOT"/android/book_* "$REPO_ROOT"
 
   manifest_path="$MANIFEST_DIR/${pack_name}.json"
   archive_path="$OUT_DIR/${pack_name}.aar"
-  pack_id_suffix="$(printf '%s' "$pack_name" | tr '[:upper:]_' '[:lower:].')"
-  apple_asset_pack_id="com.wolfdev.hojaty.pack.${pack_id_suffix}"
+  apple_asset_pack_id="$(printf '%s' "$pack_name" | tr '_' '-')"
 
   cat > "$manifest_path" <<EOF
 {
