@@ -150,9 +150,10 @@ final class BackgroundAssetDeliveryHandler: NSObject {
       return
     }
 
+    let applePackID = assetPackID(for: packName)
     let statusTask = Task { [weak self] in
       guard let self = self else { return }
-      let updates = AssetPackManager.shared.statusUpdates(forAssetPackWithID: packName)
+      let updates = AssetPackManager.shared.statusUpdates(forAssetPackWithID: applePackID)
       for await update in updates {
         if Task.isCancelled { break }
         switch update {
@@ -284,7 +285,7 @@ final class BackgroundAssetDeliveryHandler: NSObject {
   }
 
   private func fetchAssetPack(packName: String) async throws -> AssetPack {
-    return try await AssetPackManager.shared.assetPack(withID: packName)
+    return try await AssetPackManager.shared.assetPack(withID: assetPackID(for: packName))
   }
 
   // MARK: - Cancel
@@ -307,7 +308,7 @@ final class BackgroundAssetDeliveryHandler: NSObject {
 
     Task {
       if isManagedAssetPackRuntimeAvailable {
-        try? await AssetPackManager.shared.remove(assetPackWithID: packName)
+        try? await AssetPackManager.shared.remove(assetPackWithID: assetPackID(for: packName))
       }
 
       // Clean any local fallback folder if present.
@@ -327,6 +328,16 @@ final class BackgroundAssetDeliveryHandler: NSObject {
         result(true)
       }
     }
+  }
+
+  /// Maps internal pack name (e.g. `quran_hafs`, `book_elbaz_001`) to Apple's
+  /// reverse-DNS `assetPackID` format (`com.wolfdev.hojaty.pack.quran.hafs`)
+  /// because App Store Connect rejects underscores in asset pack identifiers.
+  private func assetPackID(for packName: String) -> String {
+    let suffix = packName
+      .lowercased()
+      .replacingOccurrences(of: "_", with: ".")
+    return "com.wolfdev.hojaty.pack.\(suffix)"
   }
 
   private var isManagedAssetPackRuntimeAvailable: Bool {
@@ -366,8 +377,9 @@ final class BackgroundAssetDeliveryHandler: NSObject {
 
     // 3. Apple-Hosted Background Assets (macOS 26+ Release / TestFlight, or Debug with ENABLE_MACOS_BACKGROUND_ASSETS=1)
     if isManagedAssetPackRuntimeAvailable {
+      let applePackID = assetPackID(for: packName)
       if #available(macOS 26.4, *) {
-        if AssetPackManager.shared.assetPackIsAvailableLocally(withID: packName),
+        if AssetPackManager.shared.assetPackIsAvailableLocally(withID: applePackID),
            let url = try? AssetPackManager.shared.url(for: FilePath(packName)),
            fm.fileExists(atPath: url.path) {
           return url.path
